@@ -1,3 +1,10 @@
+# [@appland/appmap-v3.207.1](https://github.com/getappmap/appmap-js/compare/@appland/appmap-v3.207.0...@appland/appmap-v3.207.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **cli:** Direct links into `appmap query ui` pages load again ([60682eb](https://github.com/getappmap/appmap-js/commit/60682ebf7e51633cbfdadae4d1877a114d1edfc3))
+
 # [@appland/appmap-v3.207.0](https://github.com/getappmap/appmap-js/compare/@appland/appmap-v3.206.0...@appland/appmap-v3.207.0) (2026-11-24)
 
 
