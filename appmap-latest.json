@@ -1,30 +1,30 @@
 {
-  "tag_name": "@appland/appmap-v3.207.0",
+  "tag_name": "@appland/appmap-v3.207.1",
   "assets": [
     {
       "name": "appmap-linux-arm64",
-      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/appmap-v3.207.0/appmap-linux-arm64",
-      "digest": "sha256:6b51397544837a85e8d293c5681faf38bf313422ea1a2f88c05d8ab1015b98f0"
+      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/appmap-v3.207.1/appmap-linux-arm64",
+      "digest": "sha256:659f231c1a173f098d7b9f1e03cea10a7dd34ebcfccab3a93b836efdba3dab0a"
     },
     {
       "name": "appmap-linux-x64",
-      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/appmap-v3.207.0/appmap-linux-x64",
-      "digest": "sha256:d7bd527c12b0287d2697d9a3046cdaf6849e48b8346e967dde46e854cc6d570f"
+      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/appmap-v3.207.1/appmap-linux-x64",
+      "digest": "sha256:df098815fd389e8bc28a00d53aa8d9f75134c3a1930cc6aff7d374a5bdcf42a4"
     },
     {
       "name": "appmap-macos-arm64",
-      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/appmap-v3.207.0/appmap-macos-arm64",
-      "digest": "sha256:a6477b9a5835a4fc5bab5b1595cc937cead4d4bdcb10572351e29bf32a51e6b3"
+      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/appmap-v3.207.1/appmap-macos-arm64",
+      "digest": "sha256:6b747046bb1516e497c90690a08befa0fe8359961f2ef0967d8394f2cf548cb2"
     },
     {
       "name": "appmap-macos-x64",
-      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/appmap-v3.207.0/appmap-macos-x64",
-      "digest": "sha256:01f904925822e65c85c6f8f8afc169507cc0cabc1745088f3b8a9d1dafed15f5"
+      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/appmap-v3.207.1/appmap-macos-x64",
+      "digest": "sha256:2ae798e91a52be489311ddfa06161fcec8683e7e2a5dabb20ba5a393cfc5a8b9"
     },
     {
       "name": "appmap-win-x64.exe",
-      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/appmap-v3.207.0/appmap-win-x64.exe",
-      "digest": "sha256:32f4c854cf294cbb72aea1f6adc95c1130d07ae0a62e3db7a453e0f99554e288"
+      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/appmap-v3.207.1/appmap-win-x64.exe",
+      "digest": "sha256:e514c4098f31886618a5d6a181175e57a4f2d4f114c441b2d8e5c71bb4c686bc"
     }
   ]
 }
