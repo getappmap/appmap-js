@@ -53,8 +53,6 @@ function defaultBaseUrlForProvider(provider: string): string | undefined {
       return openAIBaseURL();
     case 'anthropic':
       return 'https://api.anthropic.com/v1/';
-    case 'vertex-ai':
-      return 'https://googleapis.com';
     case 'ollama':
       return 'http://localhost:11434';
     default:

@@ -1,6 +1,5 @@
 import createCompletionService from '../../src/services/completion-service-factory';
 import AnthropicCompletionService from '../../src/services/anthropic-completion-service';
-import GoogleVertexAICompletionService from '../../src/services/google-vertexai-completion-service';
 import OllamaCompletionService from '../../src/services/ollama-completion-service';
 import OpenAICompletionService from '../../src/services/openai-completion-service';
 import Trajectory from '../../src/lib/trajectory';
@@ -33,7 +32,6 @@ describe('CompletionServiceFactory', () => {
       { id: 'gpt-4o', provider: 'openai', expected: OpenAICompletionService },
       { id: 'claude-2', provider: 'anthropic', expected: AnthropicCompletionService },
       { id: 'deepseek-r1:8b', provider: 'ollama', expected: OllamaCompletionService },
-      { id: 'gemini-1.5-turbo', provider: 'vertex-ai', expected: GoogleVertexAICompletionService },
     ] as const;
     examples.forEach(({ id, provider, expected }) => {
       const service = createCompletionService({
@@ -44,5 +42,29 @@ describe('CompletionServiceFactory', () => {
       });
       expect(service).toBeInstanceOf(expected);
     });
+  });
+
+  it('rejects the removed Vertex AI backend', () => {
+    const trajectory = new Trajectory();
+    expect(() =>
+      createCompletionService({
+        modelName: 'overridden',
+        temperature: 1,
+        trajectory,
+        selectedModel: { id: 'gemini-1.5-pro-002', provider: 'vertex-ai' },
+      })
+    ).toThrow(/Vertex AI backend has been removed/);
+
+    process.env.APPMAP_NAVIE_COMPLETION_BACKEND = 'vertex-ai';
+    expect(() => createCompletionService({ modelName: 'test', temperature: 1, trajectory })).toThrow(
+      /Vertex AI backend has been removed/
+    );
+  });
+
+  it('no longer picks a backend from GOOGLE_WEB_CREDENTIALS', () => {
+    process.env.GOOGLE_WEB_CREDENTIALS = '{}';
+    const trajectory = new Trajectory();
+    const service = createCompletionService({ modelName: 'test', temperature: 1, trajectory });
+    expect(service).toBeInstanceOf(OpenAICompletionService);
   });
 });

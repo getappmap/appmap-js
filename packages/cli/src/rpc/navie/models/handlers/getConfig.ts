@@ -26,10 +26,6 @@ export function navieModelsGetConfigV1(): RpcHandler<
         apiKey: formatSecret(process.env.ANTHROPIC_API_KEY),
       },
       {
-        provider: 'google',
-        apiKey: formatSecret(process.env.GOOGLE_WEB_CREDENTIALS),
-      },
-      {
         provider: 'ollama',
         endpoint: process.env.OLLAMA_BASE_URL,
       },
