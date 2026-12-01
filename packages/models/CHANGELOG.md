@@ -1,3 +1,10 @@
+# [@appland/models-v2.10.5](https://github.com/getappmap/appmap-js/compare/@appland/models-v2.10.4...@appland/models-v2.10.5) (2026-12-01)
+
+
+### Bug Fixes
+
+* **models:** Handle calls returning out of order ([4d0f0c8](https://github.com/getappmap/appmap-js/commit/4d0f0c8745248d9b59d2e396e763866a49aaecc0)), closes [#2430](https://github.com/getappmap/appmap-js/issues/2430) [#2399](https://github.com/getappmap/appmap-js/issues/2399)
+
 # [@appland/models-v2.10.4](https://github.com/getappmap/appmap-js/compare/@appland/models-v2.10.3...@appland/models-v2.10.4) (2026-01-04)
 
 
