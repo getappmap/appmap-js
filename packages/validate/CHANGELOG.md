@@ -1,3 +1,10 @@
+# [@appland/appmap-validate-v2.5.2](https://github.com/getappmap/appmap-js/compare/@appland/appmap-validate-v2.5.1...@appland/appmap-validate-v2.5.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **validate:** Accept array item schemas without a name ([d42d4d1](https://github.com/getappmap/appmap-js/commit/d42d4d176c6f17cd7c08b79c138201e249f278e2)), closes [getappmap/appmap-node#263](https://github.com/getappmap/appmap-node/issues/263)
+
 # [@appland/appmap-validate-v2.5.1](https://github.com/getappmap/appmap-js/compare/@appland/appmap-validate-v2.5.0...@appland/appmap-validate-v2.5.1) (2026-01-04)
 
 
