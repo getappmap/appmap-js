@@ -1,3 +1,15 @@
+# [@appland/components-v4.51.0](https://github.com/getappmap/appmap-js/compare/@appland/components-v4.50.0...@appland/components-v4.51.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* **components:** Show a usable path to the Java agent in install guide ([9e94573](https://github.com/getappmap/appmap-js/commit/9e94573c0911901b28f343361b381f3ff1610d4e))
+
+
+### Features
+
+* **components:** remove Navie from the AppMap viewer ([d5da310](https://github.com/getappmap/appmap-js/commit/d5da310590f5b162f2c333ea8026c5abebe38477))
+
 # [@appland/components-v4.50.0](https://github.com/getappmap/appmap-js/compare/@appland/components-v4.49.1...@appland/components-v4.50.0) (2026-09-18)
 
 
