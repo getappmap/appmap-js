@@ -1,3 +1,10 @@
+# [@appland/scanner-v1.93.0](https://github.com/getappmap/appmap-js/compare/@appland/scanner-v1.92.1...@appland/scanner-v1.93.0) (2026-12-01)
+
+
+### Features
+
+* **scanner:** Report stack traces against the TypeScript sources ([b0e8aa9](https://github.com/getappmap/appmap-js/commit/b0e8aa9b7280a1ccd7df2cda58d0fddeee0ceda1))
+
 # [@appland/scanner-v1.92.1](https://github.com/getappmap/appmap-js/compare/@appland/scanner-v1.92.0...@appland/scanner-v1.92.1) (2026-11-24)
 
 
