@@ -2,7 +2,6 @@ import { NavieRpc } from '@appland/rpc';
 import { verbose } from '../../../utils';
 import { getLLMConfiguration } from '../../llmConfiguration';
 
-import { fetchAnthropicModels } from './providers/anthropic';
 import { fetchOllamaModels } from './providers/ollama';
 import { fetchOpenAIModels } from './providers/openai';
 
@@ -150,11 +149,7 @@ export default class ModelRegistry {
 
   async refresh() {
     const promises: Promise<NavieRpc.V1.Models.Model[]>[] = [];
-    const { ANTHROPIC_API_KEY, OPENAI_API_KEY, OPENAI_BASE_URL } = process.env;
-
-    if (ANTHROPIC_API_KEY) {
-      promises.push(fetchAnthropicModels(ANTHROPIC_API_KEY));
-    }
+    const { OPENAI_API_KEY, OPENAI_BASE_URL } = process.env;
 
     if (OPENAI_API_KEY && (!OPENAI_BASE_URL || OPENAI_BASE_URL === 'https://api.openai.com')) {
       promises.push(fetchOpenAIModels(OPENAI_API_KEY));

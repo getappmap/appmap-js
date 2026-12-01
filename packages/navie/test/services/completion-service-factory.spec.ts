@@ -1,5 +1,4 @@
 import createCompletionService from '../../src/services/completion-service-factory';
-import AnthropicCompletionService from '../../src/services/anthropic-completion-service';
 import OllamaCompletionService from '../../src/services/ollama-completion-service';
 import OpenAICompletionService from '../../src/services/openai-completion-service';
 import Trajectory from '../../src/lib/trajectory';
@@ -18,19 +17,17 @@ describe('CompletionServiceFactory', () => {
     expect(service).toBeInstanceOf(OpenAICompletionService);
   });
 
-  it('creates an AnthropicCompletionService when ANTHROPIC_API_KEY is set', () => {
+  it('no longer picks a backend from ANTHROPIC_API_KEY', () => {
     process.env.ANTHROPIC_API_KEY = 'anthropic-key';
     const trajectory = new Trajectory();
     const service = createCompletionService({ modelName: 'test', temperature: 1, trajectory });
-    expect(service).toBeInstanceOf(AnthropicCompletionService);
+    expect(service).toBeInstanceOf(OpenAICompletionService);
   });
 
   it("abides by the selected model's provider", () => {
-    process.env.ANTHROPIC_API_KEY = 'anthropic-key';
     const trajectory = new Trajectory();
     const examples = [
       { id: 'gpt-4o', provider: 'openai', expected: OpenAICompletionService },
-      { id: 'claude-2', provider: 'anthropic', expected: AnthropicCompletionService },
       { id: 'deepseek-r1:8b', provider: 'ollama', expected: OllamaCompletionService },
     ] as const;
     examples.forEach(({ id, provider, expected }) => {
@@ -42,6 +39,18 @@ describe('CompletionServiceFactory', () => {
       });
       expect(service).toBeInstanceOf(expected);
     });
+  });
+
+  it('rejects the removed Anthropic backend', () => {
+    const trajectory = new Trajectory();
+    expect(() =>
+      createCompletionService({
+        modelName: 'overridden',
+        temperature: 1,
+        trajectory,
+        selectedModel: { id: 'claude-sonnet-4-5', provider: 'Anthropic' },
+      })
+    ).toThrow(/Anthropic backend has been removed/);
   });
 
   it('rejects the removed Vertex AI backend', () => {
