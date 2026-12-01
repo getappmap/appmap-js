@@ -2,8 +2,10 @@
   <section>
     <p>
       Ensure that your application runs with the JVM option
-      <code class="inline">-javaagent:~/.appmap/lib/java/appmap.jar</code>. This option is required
-      to record AppMap trace data.
+      <code class="inline">-javaagent:$HOME/.appmap/lib/java/appmap.jar</code>. This option is
+      required to record AppMap trace data. The path must be absolute: if
+      <code class="inline">$HOME</code>
+      isn't expanded where you set the option, replace it with the full path to your home directory.
     </p>
 
     <h3>Choose an option</h3>

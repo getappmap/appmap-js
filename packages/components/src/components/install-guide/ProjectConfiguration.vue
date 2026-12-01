@@ -213,8 +213,8 @@
             <p>
               In Java applications, AppMap runs as an instrumentation agent within the JVM. This is
               accomplished by providing the
-              <code class="inline">-javaagent:<wbr />~/.appmap/lib/java/appmap.jar</code> option to
-              the JVM running your application. The sections below describe different ways to run
+              <code class="inline">-javaagent:<wbr />$HOME/.appmap/lib/java/appmap.jar</code> option
+              to the JVM running your application. The sections below describe different ways to run
               your application with the AppMap recording agent attached.
             </p>
             <section class="significant">
@@ -300,7 +300,9 @@
                 If you're using a different build tool, you can still record AppMap data by manually
                 adding the AppMap agent to your application. To accomplish this, make sure the JVM
                 is provided with the
-                <code class="inline">-javaagent:~/.appmap/lib/java/appmap.jar</code> option. See the
+                <code class="inline">-javaagent:$HOME/.appmap/lib/java/appmap.jar</code> option (the
+                path must be absolute: if <code class="inline">$HOME</code> isn't expanded where you
+                set the option, replace it with the full path to your home directory). See the
                 <a href="https://appmap.io/docs/reference/appmap-java" target="_blank">
                   documentation
                 </a>
