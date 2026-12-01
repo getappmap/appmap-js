@@ -62,7 +62,7 @@ const telemetryConstants = {
     // The base URL for the Navie model used for the response
     NavieModelBaseUrl: 'appmap.navie.model.base_url',
 
-    // The provider of the Navie model used for the response (e.g., OpenAI, Anthropic)
+    // The provider of the Navie model used for the response (e.g., OpenAI, Copilot)
     NavieModelProvider: 'appmap.navie.model.provider',
 
     // The name of the Navie agent used for the response

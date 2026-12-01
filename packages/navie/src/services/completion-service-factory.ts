@@ -1,7 +1,6 @@
 import { warn } from 'node:console';
 
 import CompletionService from './completion-service';
-import AnthropicCompletionService from './anthropic-completion-service';
 import OllamaCompletionService from './ollama-completion-service';
 import OpenAICompletionService from './openai-completion-service';
 import Trajectory from '../lib/trajectory';
@@ -16,7 +15,6 @@ interface Options {
 }
 
 const BACKENDS = {
-  anthropic: AnthropicCompletionService,
   openai: OpenAICompletionService,
   ollama: OllamaCompletionService,
 } as const;
@@ -26,6 +24,9 @@ type Backend = keyof typeof BACKENDS;
 // Backends that used to exist. Selecting one explicitly is an error rather
 // than a silent fallback to OpenAI, which would fail in a confusing way.
 const REMOVED_BACKENDS: Record<string, string> = {
+  anthropic:
+    "The Anthropic backend has been removed. Use Claude through Anthropic's OpenAI-compatible endpoint instead: " +
+    'https://appmap.io/docs/using-navie-ai/choose-llm-provider.html#anthropic-claude',
   'vertex-ai':
     'The Google Vertex AI backend has been removed. Use Gemini through its OpenAI-compatible endpoint instead: ' +
     'https://appmap.io/docs/using-navie-ai/choose-llm-provider.html#google-gemini',
@@ -38,14 +39,12 @@ function requestedProvider(selectedModel?: NavieModel): string | undefined {
 function determineCompletionBackend(selectedModel?: NavieModel): Backend {
   const provider = requestedProvider(selectedModel);
   switch (provider) {
-    case 'anthropic':
     case 'openai':
     case 'ollama':
       return provider;
     default:
     // pass
   }
-  if ('ANTHROPIC_API_KEY' in process.env) return 'anthropic';
   if ('OPENAI_API_KEY' in process.env) return 'openai';
   return 'openai'; // fallback
 }

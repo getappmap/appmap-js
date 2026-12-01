@@ -22,10 +22,6 @@ export function navieModelsGetConfigV1(): RpcHandler<
         endpoint: process.env.OPENAI_BASE_URL,
       },
       {
-        provider: 'anthropic',
-        apiKey: formatSecret(process.env.ANTHROPIC_API_KEY),
-      },
-      {
         provider: 'ollama',
         endpoint: process.env.OLLAMA_BASE_URL,
       },

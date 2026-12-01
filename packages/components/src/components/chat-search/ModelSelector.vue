@@ -37,24 +37,6 @@
             </div>
           </div>
           <div class="model-selector-config__group">
-            <h3>Anthropic</h3>
-            <div class="model-selector-config__item">
-              <span class="model-selector-config__item--title">API Key</span>
-              <input
-                class="model-selector-config__text-input"
-                type="password"
-                @click.prevent.stop
-                @input="onInput"
-                @change="onChangeValue($event, 'ANTHROPIC_API_KEY')"
-                @focus="selectAll($event.target)"
-                placeholder="Anthropic API Key"
-                data-secret
-                :data-clear="Boolean(configMap.anthropic && configMap.anthropic.apiKey)"
-                :value="configMap.anthropic && configMap.anthropic.apiKey"
-              />
-            </div>
-          </div>
-          <div class="model-selector-config__group">
             <h3>Ollama</h3>
             <div class="model-selector-config__item">
               <span class="model-selector-config__item--title">Ollama Host URL</span>
@@ -108,12 +90,8 @@
             <h2>No models are available</h2>
             <p>
               To get started, click the gear icon <v-cog-solid class="icon-inline" /> to configure
-              your API keys for:
+              your OpenAI API key.
             </p>
-            <ul>
-              <li>OpenAI</li>
-              <li>Anthropic</li>
-            </ul>
             <p>
               If you're using Ollama, make sure it is running. If your Ollama service runs on a
               non-default port, change the Ollama Host URL in the configuration menu.
@@ -388,12 +366,6 @@ export default Vue.extend({
   p {
     font-size: 1em;
     margin: 0.5em 0;
-  }
-
-  ul {
-    margin-top: 0.5em;
-    margin-left: 0;
-    padding-left: 1.5em;
   }
 }
 
