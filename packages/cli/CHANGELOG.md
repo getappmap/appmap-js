@@ -1,3 +1,24 @@
+# [@appland/appmap-v3.208.0](https://github.com/getappmap/appmap-js/compare/@appland/appmap-v3.207.1...@appland/appmap-v3.208.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* **cli:** distinguish unreadable and missing AppMaps on open ([7e7c665](https://github.com/getappmap/appmap-js/commit/7e7c665f86217131a62dab977c29aba337601874))
+* **cli:** Don't run a command after rejecting its arguments ([a5b24e9](https://github.com/getappmap/appmap-js/commit/a5b24e9a440878e0be052677139c958209ede7ba))
+* **cli:** Keep drawing sequence diagrams after one file fails ([726b17b](https://github.com/getappmap/appmap-js/commit/726b17b9b1521e01f2e8a5b2437373acf1661617))
+* **cli:** Keep viewer-only packages out of the native binary ([df71135](https://github.com/getappmap/appmap-js/commit/df71135695473c3df8d247c540ed675b156a320c))
+* **cli:** serve only the opened file and the viewer's own assets ([8c0af2b](https://github.com/getappmap/appmap-js/commit/8c0af2bfdb3081753923114566ea8c59d9c46b4c))
+* **cli:** Trim eventUpdates as well as events ([a4d62d4](https://github.com/getappmap/appmap-js/commit/a4d62d4195e2ac94a4aa55be06608cd59e29fcf4))
+* **models:** Handle calls returning out of order ([4d0f0c8](https://github.com/getappmap/appmap-js/commit/4d0f0c8745248d9b59d2e396e763866a49aaecc0)), closes [#2430](https://github.com/getappmap/appmap-js/issues/2430) [#2399](https://github.com/getappmap/appmap-js/issues/2399)
+* **query:** Apply eventUpdates when importing an AppMap ([f80db3b](https://github.com/getappmap/appmap-js/commit/f80db3b6bcac054ea5804ef3cf303e664c89f2de))
+
+
+### Features
+
+* **cli:** Name the sequence-diagram output file with --output ([d03119e](https://github.com/getappmap/appmap-js/commit/d03119ec0998312774fb7da01327ddccdb249f23))
+* **cli:** Name the sequence-diagram-diff output file with --output ([6df2013](https://github.com/getappmap/appmap-js/commit/6df201378180040c53074575056c03c54a211ac4))
+* **cli:** Report stack traces against the TypeScript sources ([4494d93](https://github.com/getappmap/appmap-js/commit/4494d935dc4fd5575995dcb47ef4453b279630f1))
+
 # [@appland/appmap-v3.207.1](https://github.com/getappmap/appmap-js/compare/@appland/appmap-v3.207.0...@appland/appmap-v3.207.1) (2026-11-30)
 
 
