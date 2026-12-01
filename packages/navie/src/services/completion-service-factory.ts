@@ -2,7 +2,6 @@ import { warn } from 'node:console';
 
 import CompletionService from './completion-service';
 import AnthropicCompletionService from './anthropic-completion-service';
-import GoogleVertexAICompletionService from './google-vertexai-completion-service';
 import OllamaCompletionService from './ollama-completion-service';
 import OpenAICompletionService from './openai-completion-service';
 import Trajectory from '../lib/trajectory';
@@ -20,25 +19,33 @@ const BACKENDS = {
   anthropic: AnthropicCompletionService,
   openai: OpenAICompletionService,
   ollama: OllamaCompletionService,
-  'vertex-ai': GoogleVertexAICompletionService,
 } as const;
 
 type Backend = keyof typeof BACKENDS;
 
+// Backends that used to exist. Selecting one explicitly is an error rather
+// than a silent fallback to OpenAI, which would fail in a confusing way.
+const REMOVED_BACKENDS: Record<string, string> = {
+  'vertex-ai':
+    'The Google Vertex AI backend has been removed. Use Gemini through its OpenAI-compatible endpoint instead: ' +
+    'https://appmap.io/docs/using-navie-ai/choose-llm-provider.html#google-gemini',
+};
+
+function requestedProvider(selectedModel?: NavieModel): string | undefined {
+  return selectedModel?.provider.toLowerCase() ?? process.env.APPMAP_NAVIE_COMPLETION_BACKEND;
+}
+
 function determineCompletionBackend(selectedModel?: NavieModel): Backend {
-  const provider =
-    selectedModel?.provider.toLowerCase() ?? process.env.APPMAP_NAVIE_COMPLETION_BACKEND;
+  const provider = requestedProvider(selectedModel);
   switch (provider) {
     case 'anthropic':
     case 'openai':
-    case 'vertex-ai':
     case 'ollama':
       return provider;
     default:
     // pass
   }
   if ('ANTHROPIC_API_KEY' in process.env) return 'anthropic';
-  if ('GOOGLE_WEB_CREDENTIALS' in process.env) return 'vertex-ai';
   if ('OPENAI_API_KEY' in process.env) return 'openai';
   return 'openai'; // fallback
 }
@@ -52,6 +59,8 @@ export default function createCompletionService({
   selectedModel,
   backend = determineCompletionBackend(selectedModel),
 }: Options): CompletionService {
+  const removed = REMOVED_BACKENDS[requestedProvider(selectedModel) ?? ''];
+  if (removed) throw new Error(removed);
   warn(`Using completion service ${backend}`);
   return new BACKENDS[backend](
     selectedModel?.id ?? modelName,

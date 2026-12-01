@@ -425,7 +425,6 @@ __metadata:
     "@appland/rpc": "workspace:^"
     "@langchain/anthropic": "npm:^0.3.1"
     "@langchain/core": "npm:^0.2.27"
-    "@langchain/google-vertexai-web": "npm:^0.1.0"
     "@langchain/openai": "npm:^0.2.7"
     "@tsconfig/node-lts": "npm:^20.1.3"
     "@types/jest": "npm:^29.5.14"
@@ -3941,41 +3940,6 @@ __metadata:
     zod: "npm:^3.22.4"
     zod-to-json-schema: "npm:^3.22.3"
   checksum: 10c0/2206ae7bce2ec3abfa4535460db8b835fa63b28f422d193e322a9270493c5dd0662fbdeeeb06733d7736badf90df8e45c6ceca212e2fd4c79d24202e90950ad6
-  languageName: node
-  linkType: hard
-
-"@langchain/google-common@npm:~0.1.0":
-  version: 0.1.1
-  resolution: "@langchain/google-common@npm:0.1.1"
-  dependencies:
-    uuid: "npm:^10.0.0"
-    zod-to-json-schema: "npm:^3.22.4"
-  peerDependencies:
-    "@langchain/core": ">=0.2.21 <0.4.0"
-  checksum: 10c0/712c32e279c1dc39d2e6af57c644b1d56cc5bd0b17a47d3be256e722c8b4392c9d9df213935dbe94d5aae1e89dae48828c879eea4cc48ef3fa562b49eb35f976
-  languageName: node
-  linkType: hard
-
-"@langchain/google-vertexai-web@npm:^0.1.0":
-  version: 0.1.0
-  resolution: "@langchain/google-vertexai-web@npm:0.1.0"
-  dependencies:
-    "@langchain/google-webauth": "npm:~0.1.0"
-  peerDependencies:
-    "@langchain/core": ">=0.2.21 <0.4.0"
-  checksum: 10c0/89a639ee8f744b64f4ab5c6151a78e5a70994c17d43be0500d67a3473a4f95fe3f0b0e951484ef41748f7b82715aed0a6d8a7dffd28246f8ee72f5ed4659aadb
-  languageName: node
-  linkType: hard
-
-"@langchain/google-webauth@npm:~0.1.0":
-  version: 0.1.0
-  resolution: "@langchain/google-webauth@npm:0.1.0"
-  dependencies:
-    "@langchain/google-common": "npm:~0.1.0"
-    web-auth-library: "npm:^1.0.3"
-  peerDependencies:
-    "@langchain/core": ">=0.2.21 <0.4.0"
-  checksum: 10c0/bd7b7c6b27474bc3633ba2deb1b9c0549492aaacd432e5010459f15a2e47c2886b1efb14db8c1180deb7c73133419168741feeb93e52ecfbfb51a9dd64744c0f
   languageName: node
   linkType: hard
 
@@ -21753,13 +21717,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jose@npm:>= 4.12.0 < 5.0.0":
-  version: 4.15.9
-  resolution: "jose@npm:4.15.9"
-  checksum: 10c0/4ed4ddf4a029db04bd167f2215f65d7245e4dc5f36d7ac3c0126aab38d66309a9e692f52df88975d99429e357e5fd8bab340ff20baab544d17684dd1d940a0f4
-  languageName: node
-  linkType: hard
-
 "joycon@npm:^3.1.1":
   version: 3.1.1
   resolution: "joycon@npm:3.1.1"
@@ -28857,13 +28814,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rfc4648@npm:^1.5.2":
-  version: 1.5.3
-  resolution: "rfc4648@npm:1.5.3"
-  checksum: 10c0/0ddc47a752b7c0bda45f26e099ac39752562af0962895b86f2861f38e083630bd7215dd09637380e0446e6f60acf4fdbc93330d728772d431e6f4c638795cb4c
-  languageName: node
-  linkType: hard
-
 "rfdc@npm:^1.3.0":
   version: 1.3.0
   resolution: "rfdc@npm:1.3.0"
@@ -33452,16 +33402,6 @@ __metadata:
   dependencies:
     defaults: "npm:^1.0.3"
   checksum: 10c0/5b61ca583a95e2dd85d7078400190efd452e05751a64accb8c06ce4db65d7e0b0cde9917d705e826a2e05cc2548f61efde115ffa374c3e436d04be45c889e5b4
-  languageName: node
-  linkType: hard
-
-"web-auth-library@getappmap/web-auth-library#v1.0.3-cjs":
-  version: 1.0.3
-  resolution: "web-auth-library@https://github.com/getappmap/web-auth-library.git#commit=f60401541b00795465224c5da786fd273dbc9459"
-  dependencies:
-    jose: "npm:>= 4.12.0 < 5.0.0"
-    rfc4648: "npm:^1.5.2"
-  checksum: 10c0/c2cf62a8acf84b5355dfcfbb4e215e473e36a8b6bff7d70865a6dab99e0bba45d112ed4f7a7734a1d5ab4449175d8718d4ebe93cef3336d62674ece0a4adc931
   languageName: node
   linkType: hard
 
