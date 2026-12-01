@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Telemetry } from '@appland/telemetry';
 
-import * as AIEnvVar from '../../../src/cmds/index/aiEnvVar';
 import createConversationThread from '../../../src/lib/createConversationThread';
 import * as Config from '../../../src/rpc/configuration';
 import * as LLMConfiguration from '../../../src/rpc/llmConfiguration';
@@ -20,7 +19,6 @@ describe('createConversationThread', () => {
         appmapDirectories: jest.fn().mockResolvedValue([]),
       } as unknown as Config.Configuration);
       jest.spyOn(LLMConfiguration, 'getLLMConfiguration').mockReturnValue({provider: 'openai'});
-      jest.spyOn(AIEnvVar, 'default').mockReturnValue(undefined);
 
       await createConversationThread();
 
