@@ -51,8 +51,6 @@ function defaultBaseUrlForProvider(provider: string): string | undefined {
     case 'azure':
     case 'openai':
       return openAIBaseURL();
-    case 'anthropic':
-      return 'https://api.anthropic.com/v1/';
     case 'ollama':
       return 'http://localhost:11434';
     default:
