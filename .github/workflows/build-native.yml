@@ -24,6 +24,7 @@ jobs:
     outputs:
       package_name: ${{ steps.determine.outputs.name }}
       package_dir: ${{ steps.determine.outputs.dir }}
+      workspace: ${{ steps.determine.outputs.workspace }}
     steps:
       - name: Determine package
         id: determine
@@ -34,14 +35,17 @@ jobs:
           if [[ "$ref" =~ refs/tags/@appland/scanner-v[0-9] ]]; then
             name=scanner
             dir=packages/scanner
+            workspace=@appland/scanner
           # Match appmap tags: @appland/appmap-v<digit> (not appmap-<something>-v)
           elif [[ "$ref" =~ refs/tags/@appland/appmap-v[0-9] ]]; then
             name=appmap
             dir=packages/cli
+            workspace=@appland/appmap
           # For PR builds with label, default to appmap
           elif [[ "${{ github.event_name }}" == "pull_request" ]]; then
             name=appmap
             dir=packages/cli
+            workspace=@appland/appmap
           else
             echo "ERROR: Tag does not match expected pattern" >&2
             exit 1
@@ -50,6 +54,7 @@ jobs:
           {
             echo "name=$name"
             echo "dir=$dir"
+            echo "workspace=$workspace"
           } >> "$GITHUB_OUTPUT"
 
   sync-builder:
@@ -134,7 +139,7 @@ jobs:
       - name: Build
         run: |
           yarn install --immutable
-          yarn build
+          yarn workspaces foreach -R -t -v --from ${{ needs.setup.outputs.workspace }} run build
           cd ${{ needs.setup.outputs.package_dir }}
           yarn build-native linux x64
 
@@ -182,7 +187,7 @@ jobs:
       - name: Build
         run: |
           yarn install --immutable
-          yarn build
+          yarn workspaces foreach -R -t -v --from ${{ needs.setup.outputs.workspace }} run build
           cd ${{ needs.setup.outputs.package_dir }}
           yarn build-native linux arm64
 
@@ -219,7 +224,7 @@ jobs:
 
       - name: Build binary
         run: |
-          yarn build
+          yarn workspaces foreach -R -t -v --from ${{ needs.setup.outputs.workspace }} run build
           cd ${{ needs.setup.outputs.package_dir }}
           yarn build-native macos x64
 
@@ -263,7 +268,7 @@ jobs:
 
       - name: Build binary
         run: |
-          yarn build
+          yarn workspaces foreach -R -t -v --from ${{ needs.setup.outputs.workspace }} run build
           cd ${{ needs.setup.outputs.package_dir }}
           yarn build-native macos arm64
 
@@ -298,7 +303,7 @@ jobs:
         shell: bash
         run: |
           choco install rsync
-          yarn build
+          yarn workspaces foreach -R -t -v --from ${{ needs.setup.outputs.workspace }} run build
           cd ${{ needs.setup.outputs.package_dir }}
           yarn build-native win x64
 
