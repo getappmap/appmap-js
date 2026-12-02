@@ -70,7 +70,7 @@ describe('v2.configuration.get', () => {
     it('returns the expected config', async () => {
       const result = getConfigurationV2().handler(undefined);
       expect(result).toStrictEqual({
-        baseUrl: 'https://api.openai.com',
+        baseUrl: 'https://api.openai.com/v1',
         model: undefined,
         projectDirectories: [],
         appmapConfigFiles: [],
