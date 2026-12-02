@@ -2,7 +2,7 @@ import { debug as makeDebug } from 'node:util';
 import { isNativeError } from 'node:util/types';
 
 import { getModelNameForTiktoken } from '@langchain/core/language_models/base';
-import { ChatOpenAI } from '@langchain/openai';
+import { AzureChatOpenAICompletions, ChatOpenAICompletions } from '@langchain/openai';
 import type { ChatCompletion, ChatCompletionChunk } from 'openai/resources/index';
 import { z } from 'zod';
 import { zodResponseFormat } from 'openai/helpers/zod';
@@ -202,16 +202,23 @@ export default class OpenAICompletionService extends CompletionService {
     private apiKey?: string
   ) {
     super(modelName, temperature, trajectory);
-    this.model = new ChatOpenAI({
-      modelName: this.modelName,
+    const fields = {
+      model: this.modelName,
       temperature: this.temperature,
       streaming: true,
       onFailedAttempt,
-      // If the `apiKey` or `apiUrl` are `undefined`, LangChain will fall back to use the default
-      // environment variables for OpenAI.
-      configuration: { baseURL: this.apiUrl },
-      apiKey: this.apiKey,
-    });
+    };
+    this.model = process.env.AZURE_OPENAI_API_KEY
+      ? // Azure is configured entirely through the AZURE_OPENAI_* environment variables, which
+        // take precedence over any base URL or key, as they did in @langchain/openai 0.2.
+        new AzureChatOpenAICompletions(fields)
+      : new ChatOpenAICompletions({
+          ...fields,
+          // If the `apiKey` or `apiUrl` are `undefined`, LangChain will fall back to use the
+          // default environment variables for OpenAI.
+          configuration: { baseURL: this.apiUrl },
+          apiKey: this.apiKey,
+        });
     try {
       getEncodingNameForModel(getModelNameForTiktoken(modelName));
     } catch {
@@ -222,7 +229,7 @@ export default class OpenAICompletionService extends CompletionService {
     this.countMessageTokens = this.model.getNumTokens.bind(this.model);
     this.maxTokens = contextWindowSize(modelName);
   }
-  model: ChatOpenAI;
+  model: ChatOpenAICompletions;
 
   get miniModelName(): string {
     const miniModel = process.env.APPMAP_NAVIE_MINI_MODEL;
@@ -253,9 +260,8 @@ export default class OpenAICompletionService extends CompletionService {
     schema: Schema,
     options?: CompleteOptions
   ): Promise<z.infer<Schema> | undefined> {
-    const jsonSchema = zodResponseFormat(schema, 'requestedObject').json_schema.schema;
-    if (!jsonSchema)
-      throw new Error(`Unable to generate JSON schema for ${schema.constructor.name}`);
+    const jsonSchema = z.toJSONSchema(schema, { target: 'draft-7' }) as Record<string, unknown>;
+    const responseFormat = strictResponseFormat(schema, jsonSchema);
 
     // If using a local model, provide the JSON schema to the model in the system prompt.
     // This method is more likely to generate failure cases, but will be retried.
@@ -275,9 +281,8 @@ export default class OpenAICompletionService extends CompletionService {
     // If using the OpenAI API, use the structured output response format.
     // This method unlikely to generate failure cases.
     const generateOpenAi = () => {
-      const schemaSupported = !isSchemaUnsupported(jsonSchema);
       const sentMessages = mergeSystemMessages(messages);
-      if (!schemaSupported) sentMessages.push(schemaPrompt(jsonSchema));
+      if (!responseFormat) sentMessages.push(schemaPrompt(jsonSchema));
       for (const message of sentMessages) this.trajectory.logSentMessage(message);
 
       return this.model.completionWithRetry({
@@ -285,9 +290,9 @@ export default class OpenAICompletionService extends CompletionService {
         model: options?.model ?? this.miniModelName,
         stream: false,
         temperature: options?.temperature,
-        response_format: schemaSupported
-          ? zodResponseFormat(schema, 'requestedObject')
-          : { type: jsonSchema.type === 'object' ? 'json_object' : 'text' },
+        response_format: responseFormat ?? {
+          type: jsonSchema.type === 'object' ? 'json_object' : 'text',
+        },
       });
     };
 
@@ -336,7 +341,7 @@ export default class OpenAICompletionService extends CompletionService {
         try {
           const parsed = tryParseJson(completion.content, trimFences, findObject);
           schema.parse(parsed);
-          return parsed;
+          return parsed as z.infer<Schema>;
         } catch (e) {
           warn(`Failed to parse JSON: ${String(e)}`);
           // fall through
@@ -351,7 +356,7 @@ export default class OpenAICompletionService extends CompletionService {
 
   async *_complete(messages: readonly Message[], options?: CompleteOptions): Completion {
     const tokens = new Array<string>();
-    const model = options?.model ?? this.model.modelName;
+    const model = options?.model ?? this.model.model;
     const isO1 = this.modelName.startsWith('o1-');
     const usage = new Usage(COST_PER_M_TOKEN[model]);
     const sentMessages: Message[] = mergeSystemMessages(messages);
@@ -480,6 +485,20 @@ export default class OpenAICompletionService extends CompletionService {
  */
 function isSchemaUnsupported(schema: Record<string, unknown>): boolean {
   return schema.type !== 'object' || !!schema.additionalProperties;
+}
+
+// The response format for strict Structured Outputs, or undefined if the schema can't use them.
+// Besides our own check, zodResponseFormat rejects schemas strict mode can't express, such as
+// optional fields that aren't also nullable; those fall back to describing the schema in the
+// prompt, like schemas we already knew to be unsupported.
+function strictResponseFormat(schema: z.ZodType, jsonSchema: Record<string, unknown>) {
+  if (isSchemaUnsupported(jsonSchema)) return undefined;
+  try {
+    return zodResponseFormat(schema, 'requestedObject');
+  } catch (e) {
+    debug(`Schema not supported by Structured Outputs: ${String(e)}`);
+    return undefined;
+  }
 }
 
 function schemaPrompt(jsonSchema: Record<string, unknown>): Message {

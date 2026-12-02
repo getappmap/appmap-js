@@ -168,10 +168,7 @@
       "node22-macos-arm64"
     ],
     "scripts": [
-      "built/cmds/record/state/record_*.js",
-      "node_modules/openai/_shims/auto/runtime-node.js",
-      "../../node_modules/openai/_shims/auto/runtime-node.js",
-      "../../node_modules/@langchain/openai/node_modules/openai/_shims/auto/runtime-node.js"
+      "built/cmds/record/state/record_*.js"
     ],
     "assets": [
       "package.json",

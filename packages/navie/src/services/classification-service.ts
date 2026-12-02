@@ -173,7 +173,8 @@ export default class ClassificationService {
       },
     ];
 
-    const schema = z.record(
+    // A partial record: the model only lists the labels that apply.
+    const schema = z.partialRecord(
       z.enum(Object.keys(LABELS) as [string, ...string[]]),
       z.enum(Object.keys(SCORES) as [string, ...string[]])
     );
