@@ -2,7 +2,7 @@ import assert from 'assert';
 import EventEmitter from 'events';
 import { warn } from 'node:console';
 
-import { LangchainMemoryService, NaiveMemoryService } from './services/memory-service';
+import { CompletionMemoryService } from './services/memory-service';
 import VectorTermsService from './services/vector-terms-service';
 import InteractionHistory, {
   AgentSelectionEvent,
@@ -154,9 +154,7 @@ export default function navie(
       applyContextService,
       mermaidFixerService
     );
-    const memoryService = completionService.model
-      ? new LangchainMemoryService(completionService.model)
-      : NaiveMemoryService;
+    const memoryService = new CompletionMemoryService(completionService);
 
     return new ExplainCommand(
       options,
