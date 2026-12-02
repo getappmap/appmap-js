@@ -267,6 +267,18 @@ describe(ModelRegistry, () => {
     });
   });
 
+  it('gives the default OpenAI model a usable base URL', () => {
+    const originalEnv = process.env;
+    process.env = { ...originalEnv, OPENAI_API_KEY: 'test-key', APPMAP_NAVIE_MODEL: 'gpt-4o-mini' };
+    delete process.env.OPENAI_BASE_URL;
+    delete process.env.APPMAP_NAVIE_COMPLETION_BACKEND;
+    expect(ModelRegistry.instance.selectedModel).toMatchObject({
+      id: 'gpt-4o-mini',
+      baseUrl: 'https://api.openai.com/v1',
+    });
+    process.env = originalEnv;
+  });
+
   it('uses the default model from the environment if none is selected', () => {
     const originalEnv = process.env;
     process.env = { ...originalEnv, APPMAP_NAVIE_MODEL: 'test-model', APPMAP_NAVIE_COMPLETION_BACKEND: 'ollama' };
