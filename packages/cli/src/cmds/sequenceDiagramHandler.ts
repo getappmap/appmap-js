@@ -76,6 +76,12 @@ export default async function handler(argv: any) {
 
     const specification = Specification.build(appmap, specOptions);
 
+    // An --expand value that names no package in the recording has no effect, and the name has to
+    // be the one the recording uses ('package:content', not 'package:src/content'). Say so, rather
+    // than drawing one lane per package and leaving the reader to wonder why.
+    for (const codeObjectId of specification.unmatchedExpand)
+      console.warn(`${appmapFileName}: --expand ${codeObjectId} matches no package in it`);
+
     const diagram = buildDiagram(appmapFileName, appmap, specification);
 
     const printDiagram = async (format: FormatType, outputPath?: string): Promise<string> => {
