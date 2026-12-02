@@ -3,7 +3,7 @@ import { Help } from '@appland/navie';
 import { processFiles, verbose } from '../../utils';
 import { log, warn } from 'console';
 import { readFile } from 'fs/promises';
-import { MarkdownTextSplitter } from 'langchain/text_splitter';
+import { MarkdownTextSplitter } from '@langchain/textsplitters';
 import { join } from 'path';
 import { existsSync } from 'fs';
 import assert from 'assert';

@@ -1,7 +1,7 @@
 import {
   RecursiveCharacterTextSplitter,
-  SupportedTextSplitterLanguage,
-} from 'langchain/text_splitter';
+  type SupportedTextSplitterLanguage,
+} from '@langchain/textsplitters';
 import makeDebug from 'debug';
 
 export type Chunk = {

@@ -44,11 +44,12 @@
     "typescript-eslint": "^8.38.0"
   },
   "dependencies": {
+    "@langchain/core": "^1.5.1",
+    "@langchain/textsplitters": "^1.0.2",
     "better-sqlite3": "^12.0.0",
     "cachedir": "^2.4.0",
     "debug": "^4.3.6",
     "isbinaryfile": "^5.0.4",
-    "langchain": "^0.2.12",
     "uuid": "^11.1.1",
     "yargs": "^17.7.2"
   }
