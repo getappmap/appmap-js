@@ -196,7 +196,7 @@ __metadata:
     tsc: "npm:^2.0.3"
     tsyringe: "npm:^4.8.0"
     type-fest: "npm:^3.1.0"
-    typescript: "npm:^4.9.5"
+    typescript: "npm:^5.8.3"
     typescript-eslint: "npm:^7.7.0"
     validator: "npm:^13.15.35"
     ws: "npm:^8.21.3"
