@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 
-import { ZodType } from 'zod';
+import type { z } from 'zod';
 
 import type { Message } from '../../src';
 import CompletionService, { type Completion, Usage } from '../../src/services/completion-service';
@@ -50,7 +50,10 @@ export default class MockCompletionService extends CompletionService {
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await
-  async _json<T>(messages: Message[], schema: ZodType<T>): Promise<T | undefined> {
+  async _json<Schema extends z.ZodType>(
+    messages: readonly Message[],
+    schema: Schema
+  ): Promise<z.infer<Schema> | undefined> {
     const completion = this.completion(messages).join('');
     return schema.parse(JSON.parse(completion));
   }
