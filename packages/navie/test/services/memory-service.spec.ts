@@ -1,34 +1,28 @@
 import assert from 'node:assert';
 
-import { ChatOpenAI } from '@langchain/openai';
-
 import { PromptInteractionEvent, ContextItemEvent } from '../../src/interaction-history';
 import type Message from '../../src/message';
-import MemoryService, { LangchainMemoryService } from '../../src/services/memory-service';
-import { ConversationSummaryMemory } from 'langchain/memory';
+import { CompletionMemoryService } from '../../src/services/memory-service';
 import { PromptType } from '../../src/prompt';
+import MockCompletionService from './mock-completion-service';
 
-jest.mock('@langchain/openai');
-jest.mock('langchain/memory');
-
-describe('LangchainMemoryService', () => {
+describe('CompletionMemoryService', () => {
   describe('predictSummary', () => {
-    let memoryService: MemoryService;
     const messages: Message[] = [
       { role: 'user', content: 'What is your name?' },
       { role: 'system', content: 'I am a bot.' },
-      { role: 'user', content: 'How are you?' },
+      { role: 'assistant', content: 'How are you?' },
     ];
+    let completionService: MockCompletionService;
+    let memoryService: CompletionMemoryService;
 
     beforeEach(() => {
-      memoryService = new LangchainMemoryService(new ChatOpenAI());
+      completionService = new MockCompletionService();
+      completionService.mock('This is', ' a summary.');
+      memoryService = new CompletionMemoryService(completionService);
     });
 
     it('should add the conversation summary to the context', async () => {
-      jest
-        .spyOn(ConversationSummaryMemory.prototype, 'predictNewSummary')
-        .mockResolvedValue('This is a summary.');
-
       const events = await memoryService.predictSummary(messages);
       expect(events.length).toBe(2);
 
@@ -42,6 +36,26 @@ describe('LangchainMemoryService', () => {
       expect(context.type).toEqual('contextItem');
       expect(context.promptType).toEqual(PromptType.ConversationSummary);
       expect(context.content).toEqual('This is a summary.');
+    });
+
+    it('asks for the summary in a single user message', async () => {
+      await memoryService.predictSummary(messages);
+
+      expect(completionService.completion).toHaveBeenCalledTimes(1);
+      const [sent] = completionService.completion.mock.calls[0];
+      expect(sent).toHaveLength(1);
+      expect(sent[0].role).toEqual('user');
+      expect(sent[0].content).toContain('Progressively summarize the lines of conversation');
+      expect(sent[0].content).toContain(
+        [
+          'New lines of conversation:',
+          'Human: What is your name?',
+          'System: I am a bot.',
+          'AI: How are you?',
+          '',
+          'New summary:',
+        ].join('\n')
+      );
     });
   });
 });

@@ -429,7 +429,6 @@ __metadata:
     jest: "npm:^29.7.0"
     js-tiktoken: "npm:^1.0.18"
     js-yaml: "npm:^4.3.2"
-    langchain: "npm:^0.2.16"
     mermaid-parser-bundle: "npm:^0.2.0"
     openai: "npm:^4.56.0"
     p-retry: "npm:4"
@@ -22330,7 +22329,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"langchain@npm:^0.2.12, langchain@npm:^0.2.16":
+"langchain@npm:^0.2.12":
   version: 0.2.16
   resolution: "langchain@npm:0.2.16"
   dependencies:
