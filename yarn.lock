@@ -547,10 +547,12 @@ __metadata:
   resolution: "@appland/search@workspace:packages/search"
   dependencies:
     "@types/better-sqlite3": "npm:^7.6.13"
+    "@types/debug": "npm:^4.1.12"
     "@types/jest": "npm:^29.5.4"
     "@types/node": "npm:^22"
     better-sqlite3: "npm:^12.0.0"
     cachedir: "npm:^2.4.0"
+    debug: "npm:^4.3.6"
     eslint: "npm:^9"
     eslint-config-prettier: "npm:^9"
     eslint-plugin-eslint-comments: "npm:^3.2.0"
@@ -560,11 +562,13 @@ __metadata:
     eslint-plugin-promise: "npm:^7.1.0"
     isbinaryfile: "npm:^5.0.4"
     jest: "npm:^29.7.0"
+    langchain: "npm:^0.2.12"
     prettier: "npm:^3.3.3"
     ts-jest: "npm:^29.2.5"
     tsc: "npm:^2.0.4"
     typescript: "npm:^5"
     typescript-eslint: "npm:^8.38.0"
+    uuid: "npm:^11.1.1"
     yargs: "npm:^17.7.2"
   bin:
     search: built/cli.js
@@ -6855,6 +6859,15 @@ __metadata:
   dependencies:
     "@types/ms": "npm:*"
   checksum: 10c0/5dcd465edbb5a7f226e9a5efd1f399c6172407ef5840686b73e3608ce135eeca54ae8037dcd9f16bdb2768ac74925b820a8b9ecc588a58ca09eca6acabe33e2f
+  languageName: node
+  linkType: hard
+
+"@types/debug@npm:^4.1.12":
+  version: 4.1.13
+  resolution: "@types/debug@npm:4.1.13"
+  dependencies:
+    "@types/ms": "npm:*"
+  checksum: 10c0/e5e124021bbdb23a82727eee0a726ae0fc8a3ae1f57253cbcc47497f259afb357de7f6941375e773e1abbfa1604c1555b901a409d762ec2bb4c1612131d4afb7
   languageName: node
   linkType: hard
 
