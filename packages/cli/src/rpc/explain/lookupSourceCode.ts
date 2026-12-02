@@ -3,7 +3,7 @@ import { warn } from 'console';
 import { readFile } from 'fs/promises';
 import { glob } from 'glob';
 
-import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
+import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
 import { exists, verbose } from '../../utils';
 import { promisify } from 'util';
 import parseLocation from './parseLocation';
