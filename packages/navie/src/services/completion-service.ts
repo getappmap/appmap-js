@@ -1,7 +1,6 @@
 import assert from 'node:assert';
 
-import type { BaseLanguageModelInterface, TokenUsage } from '@langchain/core/language_models/base';
-import { AIMessage, BaseMessage, HumanMessage, SystemMessage } from '@langchain/core/messages';
+import type { TokenUsage } from '@langchain/core/language_models/base';
 import { z } from 'zod';
 import Message, { CHARACTERS_PER_TOKEN } from '../message';
 import type Trajectory from '../lib/trajectory';
@@ -154,7 +153,6 @@ export default abstract class CompletionService {
     }
   }
   abstract readonly miniModelName: string;
-  readonly model?: BaseLanguageModelInterface;
   maxTokens: number = Infinity;
 
   /**
@@ -270,25 +268,6 @@ export function mergeSystemMessages(
     content: systemMessages.map((message) => message.content).join('\n'),
   } as const;
   return [mergedSystemMessage, ...nonSystemMessages];
-}
-
-const MESSAGE_CONSTRUCTORS = {
-  assistant: AIMessage,
-  system: SystemMessage,
-  user: HumanMessage,
-  tool: SystemMessage,
-  function: SystemMessage,
-};
-
-export function convertToMessage(message: Message): BaseMessage {
-  const Cons = MESSAGE_CONSTRUCTORS[message.role];
-  let content = '';
-  if (Array.isArray(message.content)) {
-    content = message.content.join('\n');
-  } else if (typeof message.content === 'string') {
-    content = message.content;
-  }
-  return new Cons({ content });
 }
 
 // Number of retries to attempt a completion before giving up

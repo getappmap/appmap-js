@@ -1,6 +1,3 @@
-import { ConversationSummaryMemory } from 'langchain/memory';
-import { BaseLanguageModelInterface } from '@langchain/core/language_models/base';
-
 import {
   ContextItemEvent,
   ContextItemRequestor,
@@ -9,24 +6,58 @@ import {
 } from '../interaction-history';
 import Message from '../message';
 import { PromptType, buildPromptDescriptor } from '../prompt';
-import { convertToMessage } from './completion-service';
+import type CompletionService from './completion-service';
 
 export default interface MemoryService {
   predictSummary(messages: Message[]): Promise<InteractionEvent[]>;
 }
 
-export class LangchainMemoryService implements MemoryService {
-  constructor(public readonly model: BaseLanguageModelInterface) {}
+// The prompt of LangChain's ConversationSummaryMemory (langchain 0.2,
+// memory/prompt.ts), which this service replaces. Kept verbatim so that
+// summaries come out the same.
+function summarizerPrompt(summary: string, newLines: string): string {
+  return `Progressively summarize the lines of conversation provided, adding onto the previous summary returning a new summary.
+
+EXAMPLE
+Current summary:
+The human asks what the AI thinks of artificial intelligence. The AI thinks artificial intelligence is a force for good.
+
+New lines of conversation:
+Human: Why do you think artificial intelligence is a force for good?
+AI: Because artificial intelligence will help humans reach their full potential.
+
+New summary:
+The human asks what the AI thinks of artificial intelligence. The AI thinks artificial intelligence is a force for good because it will help humans reach their full potential.
+END OF EXAMPLE
+
+Current summary:
+${summary}
+
+New lines of conversation:
+${newLines}
+
+New summary:`;
+}
+
+// The speaker labels LangChain's getBufferString uses.
+const SPEAKERS: Record<Message['role'], string> = {
+  user: 'Human',
+  assistant: 'AI',
+  system: 'System',
+};
+
+export class CompletionMemoryService implements MemoryService {
+  constructor(public readonly completionService: CompletionService) {}
 
   async predictSummary(messages: Message[]) {
-    const memory = new ConversationSummaryMemory({
-      memoryKey: 'chat_history',
-      llm: this.model,
-    });
+    const newLines = messages.map(({ role, content }) => `${SPEAKERS[role]}: ${content}`).join('\n');
+    const chunks: string[] = [];
+    for await (const chunk of this.completionService.complete([
+      { role: 'user', content: summarizerPrompt('', newLines) },
+    ]))
+      chunks.push(chunk);
+    const summary = chunks.join('');
 
-    const lcMessages = messages.map(convertToMessage);
-
-    const summary = await memory.predictNewSummary(lcMessages, '');
     return [
       new PromptInteractionEvent(
         PromptType.AppMapStats,
@@ -37,22 +68,3 @@ export class LangchainMemoryService implements MemoryService {
     ];
   }
 }
-
-export const NaiveMemoryService: MemoryService = {
-  // eslint-disable-next-line @typescript-eslint/require-await
-  async predictSummary(messages: Message[]) {
-    const concatenatedMessages = messages.map((message) => message.content).join('\n');
-    return [
-      new PromptInteractionEvent(
-        PromptType.AppMapStats,
-        'system',
-        buildPromptDescriptor(PromptType.ConversationSummary)
-      ),
-      new ContextItemEvent(
-        PromptType.ConversationSummary,
-        ContextItemRequestor.Memory,
-        concatenatedMessages
-      ),
-    ];
-  },
-};
