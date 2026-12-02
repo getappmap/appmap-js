@@ -95,6 +95,8 @@ __metadata:
     "@appland/telemetry": "workspace:^1.2.0"
     "@craftamap/esbuild-plugin-html": "npm:^0.9.0"
     "@eslint/js": "npm:~8.57.0"
+    "@langchain/core": "npm:^1.5.1"
+    "@langchain/textsplitters": "npm:^1.0.2"
     "@octokit/rest": "npm:^20.0.1"
     "@octokit/types": "npm:^11.1.0"
     "@sidvind/better-ajv-errors": "npm:^7.0.0"
@@ -158,7 +160,6 @@ __metadata:
     jest: "npm:^29.7.0"
     jest-sinon: "npm:^1.1.0"
     js-yaml: "npm:^4.3.2"
-    langchain: "npm:^0.2.12"
     lint-staged: "npm:^10.5.4"
     lru-cache: "npm:^10.2.2"
     lunr: "npm:^2.3.9"
@@ -546,6 +547,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@appland/search@workspace:packages/search"
   dependencies:
+    "@langchain/core": "npm:^1.5.1"
+    "@langchain/textsplitters": "npm:^1.0.2"
     "@types/better-sqlite3": "npm:^7.6.13"
     "@types/debug": "npm:^4.1.12"
     "@types/jest": "npm:^29.5.4"
@@ -562,7 +565,6 @@ __metadata:
     eslint-plugin-promise: "npm:^7.1.0"
     isbinaryfile: "npm:^5.0.4"
     jest: "npm:^29.7.0"
-    langchain: "npm:^0.2.12"
     prettier: "npm:^3.3.3"
     ts-jest: "npm:^29.2.5"
     tsc: "npm:^2.0.4"
@@ -2164,6 +2166,13 @@ __metadata:
   version: 6.0.4
   resolution: "@braintree/sanitize-url@npm:6.0.4"
   checksum: 10c0/5d7bac57f3e49931db83f65aaa4fd22f96caa323bf0c7fcf6851fdbed179a8cf29eaa5dd372d340fc51ca5f44345ea5bc0196b36c8b16179888a7c9044313420
+  languageName: node
+  linkType: hard
+
+"@cfworker/json-schema@npm:^4.1.4":
+  version: 4.1.7
+  resolution: "@cfworker/json-schema@npm:4.1.7"
+  checksum: 10c0/eb17b3a65ee2b94935915df9f876c24d3d736f72fe583a54fdc56e4213bdf7a9236bd5877ba70e784fe76f824ad54326c61bc153910fe628b7922efa5e206cbc
   languageName: node
   linkType: hard
 
@@ -3897,7 +3906,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@langchain/core@npm:>0.2.0 <0.3.0, @langchain/core@npm:>=0.2.21 <0.3.0, @langchain/core@npm:>=0.2.26 <0.3.0, @langchain/core@npm:^0.2.27":
+"@langchain/core@npm:>=0.2.26 <0.3.0, @langchain/core@npm:^0.2.27":
   version: 0.2.27
   resolution: "@langchain/core@npm:0.2.27"
   dependencies:
@@ -3916,7 +3925,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@langchain/openai@npm:>=0.1.0 <0.3.0, @langchain/openai@npm:^0.2.7":
+"@langchain/core@npm:^1.5.1":
+  version: 1.5.1
+  resolution: "@langchain/core@npm:1.5.1"
+  dependencies:
+    "@cfworker/json-schema": "npm:^4.1.4"
+    "@standard-schema/spec": "npm:^1.1.0"
+    js-tiktoken: "npm:^1.0.12"
+    langsmith: "npm:>=0.11.0 <1.0.0"
+    mustache: "npm:^4.2.0"
+    p-queue: "npm:^6.6.2"
+    zod: "npm:^4.6.6"
+  checksum: 10c0/1a485a10c2b5ba4df7a336ceb7c82872f18cc219efca2c919446256995ddc35fce48b11147e4893060926cbbfe831cc3a906586ae1a840b5d07ff335f523c5e8
+  languageName: node
+  linkType: hard
+
+"@langchain/openai@npm:^0.2.7":
   version: 0.2.7
   resolution: "@langchain/openai@npm:0.2.7"
   dependencies:
@@ -3929,13 +3953,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@langchain/textsplitters@npm:~0.0.0":
-  version: 0.0.3
-  resolution: "@langchain/textsplitters@npm:0.0.3"
+"@langchain/textsplitters@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "@langchain/textsplitters@npm:1.0.2"
   dependencies:
-    "@langchain/core": "npm:>0.2.0 <0.3.0"
     js-tiktoken: "npm:^1.0.12"
-  checksum: 10c0/3297b48f636a8a6acbd65f1465624741e6d557512ea8020a208cc6b2aa6e8d752cd08511a92ef980a06ed95858b7750a1126a4e6acfbb75fd4733e050651f405
+  peerDependencies:
+    "@langchain/core": ^1.0.0
+  checksum: 10c0/9a6bb8cdfd9c86e3aadfcc810fe5a7cfa58ca4ce2c5271c71e94711efabd5b73c1059eaef7e26e7cdf9b5de2bd0aa812d7c90e1b386b7bcd9ef89e5fc07ec930
   languageName: node
   linkType: hard
 
@@ -5735,6 +5760,13 @@ __metadata:
   version: 1.0.2
   resolution: "@soda/get-current-script@npm:1.0.2"
   checksum: 10c0/f073459aa472ec2e0bc6e393586201334e9cddbe663e39b6ec4ca555e34412b1fd892f288b89e3b8f368bd78b2634ee5d7b58a6bd2843d5c10e64b53c6a9b2fb
+  languageName: node
+  linkType: hard
+
+"@standard-schema/spec@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "@standard-schema/spec@npm:1.1.0"
+  checksum: 10c0/d90f55acde4b2deb983529c87e8025fa693de1a5e8b49ecc6eb84d1fd96328add0e03d7d551442156c7432fd78165b2c26ff561b970a9a881f046abb78d6a526
   languageName: node
   linkType: hard
 
@@ -22190,13 +22222,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jsonpointer@npm:^5.0.1":
-  version: 5.0.1
-  resolution: "jsonpointer@npm:5.0.1"
-  checksum: 10c0/89929e58b400fcb96928c0504fcf4fc3f919d81e9543ceb055df125538470ee25290bb4984251e172e6ef8fcc55761eb998c118da763a82051ad89d4cb073fe7
-  languageName: node
-  linkType: hard
-
 "jsprim@npm:^1.2.2":
   version: 1.4.2
   resolution: "jsprim@npm:1.4.2"
@@ -22342,207 +22367,33 @@ __metadata:
   languageName: node
   linkType: hard
 
-"langchain@npm:^0.2.12":
-  version: 0.2.16
-  resolution: "langchain@npm:0.2.16"
+"langsmith@npm:>=0.11.0 <1.0.0":
+  version: 0.14.0
+  resolution: "langsmith@npm:0.14.0"
   dependencies:
-    "@langchain/core": "npm:>=0.2.21 <0.3.0"
-    "@langchain/openai": "npm:>=0.1.0 <0.3.0"
-    "@langchain/textsplitters": "npm:~0.0.0"
-    binary-extensions: "npm:^2.2.0"
-    js-tiktoken: "npm:^1.0.12"
-    js-yaml: "npm:^4.1.0"
-    jsonpointer: "npm:^5.0.1"
-    langsmith: "npm:~0.1.40"
-    openapi-types: "npm:^12.1.3"
-    p-retry: "npm:4"
-    uuid: "npm:^10.0.0"
-    yaml: "npm:^2.2.1"
-    zod: "npm:^3.22.4"
-    zod-to-json-schema: "npm:^3.22.3"
+    p-queue: "npm:6.6.2"
   peerDependencies:
-    "@aws-sdk/client-s3": "*"
-    "@aws-sdk/client-sagemaker-runtime": "*"
-    "@aws-sdk/client-sfn": "*"
-    "@aws-sdk/credential-provider-node": "*"
-    "@azure/storage-blob": "*"
-    "@browserbasehq/sdk": "*"
-    "@gomomento/sdk": "*"
-    "@gomomento/sdk-core": "*"
-    "@gomomento/sdk-web": ^1.51.1
-    "@langchain/anthropic": "*"
-    "@langchain/aws": "*"
-    "@langchain/cohere": "*"
-    "@langchain/community": "*"
-    "@langchain/google-genai": "*"
-    "@langchain/google-vertexai": "*"
-    "@langchain/groq": "*"
-    "@langchain/mistralai": "*"
-    "@langchain/ollama": "*"
-    "@mendable/firecrawl-js": "*"
-    "@notionhq/client": "*"
-    "@pinecone-database/pinecone": "*"
-    "@supabase/supabase-js": "*"
-    "@vercel/kv": "*"
-    "@xata.io/client": "*"
-    apify-client: "*"
-    assemblyai: "*"
-    axios: "*"
-    cheerio: "*"
-    chromadb: "*"
-    convex: "*"
-    couchbase: "*"
-    d3-dsv: "*"
-    epub2: "*"
-    fast-xml-parser: "*"
-    handlebars: ^4.7.8
-    html-to-text: "*"
-    ignore: "*"
-    ioredis: "*"
-    jsdom: "*"
-    mammoth: "*"
-    mongodb: "*"
-    node-llama-cpp: "*"
-    notion-to-md: "*"
-    officeparser: "*"
-    pdf-parse: "*"
-    peggy: ^3.0.2
-    playwright: "*"
-    puppeteer: "*"
-    pyodide: ^0.24.1
-    redis: "*"
-    sonix-speech-recognition: "*"
-    srt-parser-2: "*"
-    typeorm: "*"
-    weaviate-ts-client: "*"
-    web-auth-library: "*"
-    ws: "*"
-    youtube-transcript: "*"
-    youtubei.js: "*"
+    "@opentelemetry/api": "*"
+    "@opentelemetry/exporter-trace-otlp-proto": "*"
+    "@opentelemetry/sdk-trace-base": "*"
+    openai: "*"
+    ws: ">=7"
   peerDependenciesMeta:
-    "@aws-sdk/client-s3":
+    "@opentelemetry/api":
       optional: true
-    "@aws-sdk/client-sagemaker-runtime":
+    "@opentelemetry/exporter-trace-otlp-proto":
       optional: true
-    "@aws-sdk/client-sfn":
+    "@opentelemetry/sdk-trace-base":
       optional: true
-    "@aws-sdk/credential-provider-node":
-      optional: true
-    "@azure/storage-blob":
-      optional: true
-    "@browserbasehq/sdk":
-      optional: true
-    "@gomomento/sdk":
-      optional: true
-    "@gomomento/sdk-core":
-      optional: true
-    "@gomomento/sdk-web":
-      optional: true
-    "@langchain/anthropic":
-      optional: true
-    "@langchain/aws":
-      optional: true
-    "@langchain/cohere":
-      optional: true
-    "@langchain/community":
-      optional: true
-    "@langchain/google-genai":
-      optional: true
-    "@langchain/google-vertexai":
-      optional: true
-    "@langchain/groq":
-      optional: true
-    "@langchain/mistralai":
-      optional: true
-    "@langchain/ollama":
-      optional: true
-    "@mendable/firecrawl-js":
-      optional: true
-    "@notionhq/client":
-      optional: true
-    "@pinecone-database/pinecone":
-      optional: true
-    "@supabase/supabase-js":
-      optional: true
-    "@vercel/kv":
-      optional: true
-    "@xata.io/client":
-      optional: true
-    apify-client:
-      optional: true
-    assemblyai:
-      optional: true
-    axios:
-      optional: true
-    cheerio:
-      optional: true
-    chromadb:
-      optional: true
-    convex:
-      optional: true
-    couchbase:
-      optional: true
-    d3-dsv:
-      optional: true
-    epub2:
-      optional: true
-    faiss-node:
-      optional: true
-    fast-xml-parser:
-      optional: true
-    handlebars:
-      optional: true
-    html-to-text:
-      optional: true
-    ignore:
-      optional: true
-    ioredis:
-      optional: true
-    jsdom:
-      optional: true
-    mammoth:
-      optional: true
-    mongodb:
-      optional: true
-    node-llama-cpp:
-      optional: true
-    notion-to-md:
-      optional: true
-    officeparser:
-      optional: true
-    pdf-parse:
-      optional: true
-    peggy:
-      optional: true
-    playwright:
-      optional: true
-    puppeteer:
-      optional: true
-    pyodide:
-      optional: true
-    redis:
-      optional: true
-    sonix-speech-recognition:
-      optional: true
-    srt-parser-2:
-      optional: true
-    typeorm:
-      optional: true
-    weaviate-ts-client:
-      optional: true
-    web-auth-library:
+    openai:
       optional: true
     ws:
       optional: true
-    youtube-transcript:
-      optional: true
-    youtubei.js:
-      optional: true
-  checksum: 10c0/18964f1b23b5add0cb0da1b6ea561ad5f74da9d1f700d57ba24daa2d45dfa3b6dbc51b1f9217136bf1650062bf16f44da052bf424b2f67f372520568b4c650f2
+  checksum: 10c0/b93e060da67cd9a5cf728b0e5da591fc6566dbc41a5b446c9f935ef60139b322bf7a2b0dc7053f50020461c20e23133c53c4563e0699773d0acd306ec1da3076
   languageName: node
   linkType: hard
 
-"langsmith@npm:~0.1.39, langsmith@npm:~0.1.40":
+"langsmith@npm:~0.1.39":
   version: 0.1.42
   resolution: "langsmith@npm:0.1.42"
   dependencies:
@@ -25868,7 +25719,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"p-queue@npm:^6.6.2":
+"p-queue@npm:6.6.2, p-queue@npm:^6.6.2":
   version: 6.6.2
   resolution: "p-queue@npm:6.6.2"
   dependencies:
@@ -34144,7 +33995,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yaml@npm:^2.2.1, yaml@npm:^2.3.4":
+"yaml@npm:^2.3.4":
   version: 2.9.1
   resolution: "yaml@npm:2.9.1"
   bin:
@@ -34339,5 +34190,12 @@ __metadata:
   version: 3.23.8
   resolution: "zod@npm:3.23.8"
   checksum: 10c0/8f14c87d6b1b53c944c25ce7a28616896319d95bc46a9660fe441adc0ed0a81253b02b5abdaeffedbeb23bdd25a0bf1c29d2c12dd919aef6447652dd295e3e69
+  languageName: node
+  linkType: hard
+
+"zod@npm:^4.6.6":
+  version: 4.6.7
+  resolution: "zod@npm:4.6.7"
+  checksum: 10c0/4ce2eb14034317b7254e347ca37b5ad591cf8333147030cf05b9b5d31692d45073f7f2747aa50cf8c6b29012194d2b22978cecc89969cf34a0d18e89d0ee7d7b
   languageName: node
   linkType: hard

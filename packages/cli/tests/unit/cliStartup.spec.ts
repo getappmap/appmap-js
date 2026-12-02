@@ -18,7 +18,6 @@ const HEAVY_PACKAGES = [
   'express',
   'inquirer',
   'jsdom',
-  'langchain',
   'mermaid',
 ];
 

@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
+import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
 import { fs, vol } from 'memfs';
 
 import lookupSourceCode from '../../../../src/rpc/explain/lookupSourceCode';
