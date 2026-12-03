@@ -10,6 +10,7 @@
     "noImplicitAny": false,
     "outDir": "./built",
     "resolveJsonModule": true,
+    "skipLibCheck": true,
     "sourceMap": true,
     "strict": true,
     "target": "es2017",

@@ -202,7 +202,7 @@ describe(ModelRegistry, () => {
     beforeEach(() => {
       const timestamp = new Date().toISOString();
       fetchMock = jest.spyOn(global, 'fetch').mockImplementation((url) => {
-        // This mocks a union response of Ollama, Anthropic, and OpenAI
+        // This mocks a union response of Ollama and OpenAI
         const models = [
           {
             id: 'example',
@@ -229,7 +229,6 @@ describe(ModelRegistry, () => {
     });
 
     it('always attempts to fetch ollama models', async () => {
-      delete process.env.ANTHROPIC_API_KEY;
       delete process.env.OPENAI_API_KEY;
       await modelRegistry.refresh();
       expect(fetchMock).toHaveBeenCalledWith('http://localhost:11434/api/tags', expect.anything());
@@ -238,26 +237,8 @@ describe(ModelRegistry, () => {
       );
     });
 
-    it('fetches anthropic models when ANTHROPIC_API_KEY is set', async () => {
-      process.env.ANTHROPIC_API_KEY = 'dummy';
-      delete process.env.OPENAI_API_KEY;
-      await modelRegistry.refresh();
-      expect(fetchMock).toHaveBeenCalledWith('http://localhost:11434/api/tags', expect.anything());
-      expect(fetchMock).toHaveBeenCalledWith(
-        'https://api.anthropic.com/v1/models?limit=100',
-        expect.anything()
-      );
-      expect(modelRegistry.list()).toStrictEqual(
-        expect.arrayContaining([
-          expect.objectContaining({ provider: 'Anthropic' }),
-          expect.objectContaining({ provider: 'Ollama' }),
-        ])
-      );
-    });
-
     it('fetches openai models when OPENAI_API_KEY is set', async () => {
       process.env.OPENAI_API_KEY = 'dummy';
-      delete process.env.ANTHROPIC_API_KEY;
       await modelRegistry.refresh();
       expect(fetchMock).toHaveBeenCalledWith('http://localhost:11434/api/tags', expect.anything());
       expect(fetchMock).toHaveBeenCalledWith('https://api.openai.com/v1/models', expect.anything());
@@ -276,7 +257,6 @@ describe(ModelRegistry, () => {
     });
 
     it('selects a pending model if it did not exist before', async () => {
-      delete process.env.ANTHROPIC_API_KEY;
       delete process.env.OPENAI_API_KEY;
 
       modelRegistry.select('Ollama:example');
@@ -285,6 +265,18 @@ describe(ModelRegistry, () => {
       await modelRegistry.refresh();
       expect(modelRegistry.selectedModel?.id).toEqual('example');
     });
+  });
+
+  it('gives the default OpenAI model a usable base URL', () => {
+    const originalEnv = process.env;
+    process.env = { ...originalEnv, OPENAI_API_KEY: 'test-key', APPMAP_NAVIE_MODEL: 'gpt-4o-mini' };
+    delete process.env.OPENAI_BASE_URL;
+    delete process.env.APPMAP_NAVIE_COMPLETION_BACKEND;
+    expect(ModelRegistry.instance.selectedModel).toMatchObject({
+      id: 'gpt-4o-mini',
+      baseUrl: 'https://api.openai.com/v1',
+    });
+    process.env = originalEnv;
   });
 
   it('uses the default model from the environment if none is selected', () => {

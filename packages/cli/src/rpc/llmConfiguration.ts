@@ -41,7 +41,8 @@ function openAIBaseURL(): string | undefined {
   }
 
   if (!baseUrl && process.env.OPENAI_API_KEY) {
-    baseUrl = 'https://api.openai.com';
+    // The model registry passes this on to Navie as the API base URL, so it must include /v1.
+    baseUrl = 'https://api.openai.com/v1';
   }
   return baseUrl;
 }
@@ -51,10 +52,6 @@ function defaultBaseUrlForProvider(provider: string): string | undefined {
     case 'azure':
     case 'openai':
       return openAIBaseURL();
-    case 'anthropic':
-      return 'https://api.anthropic.com/v1/';
-    case 'vertex-ai':
-      return 'https://googleapis.com';
     case 'ollama':
       return 'http://localhost:11434';
     default:

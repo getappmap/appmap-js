@@ -183,7 +183,6 @@ describe('tree', () => {
       seed(db);
       const nodes = tree(db, 'orders_create_42');
       const fn = nodes.find((n) => n.kind === 'function')!;
-      // @ts-expect-error narrowing not visible here without further check
       expect(fn.fqid).toBe('app/OrdersController#create');
     } finally {
       db.close();

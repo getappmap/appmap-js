@@ -31,6 +31,30 @@ describe('OpenAICompletionService', () => {
     it('has the correct temperature', () => {
       expect(service.temperature).toEqual(temperature);
     });
+
+    describe('with Azure OpenAI configured', () => {
+      const originalEnv = process.env;
+      afterEach(() => {
+        process.env = originalEnv;
+      });
+
+      it('uses Azure regardless of the base URL and key it is given', () => {
+        process.env = { ...originalEnv, AZURE_OPENAI_API_KEY: 'azure-key' };
+        service = new OpenAICompletionService(
+          modelName,
+          temperature,
+          trajectory,
+          'https://contoso.openai.azure.com',
+          'some-other-key'
+        );
+
+        const azure = jest.mocked(OpenAI.AzureChatOpenAICompletions);
+        expect(azure).toHaveBeenCalledTimes(1);
+        // The AZURE_OPENAI_* variables must win, so neither is passed on.
+        expect(azure.mock.calls[0][0]).not.toHaveProperty('apiKey');
+        expect(azure.mock.calls[0][0]).not.toHaveProperty('configuration');
+      });
+    });
   });
 
   describe('when the completion service is used', () => {
@@ -58,7 +82,7 @@ describe('OpenAICompletionService', () => {
       expect(openAI).toHaveBeenCalled();
       expect(openAI).toHaveBeenCalledWith(
         expect.objectContaining({
-          modelName,
+          model: modelName,
           temperature,
           streaming: true,
         })
@@ -246,6 +270,40 @@ describe('OpenAICompletionService', () => {
       expect(result).toEqual({ answer: '42' });
     });
 
+    it('uses strict Structured Outputs when the schema allows it', async () => {
+      mockCompletion('{"answer": "42"}');
+
+      await service.json([], z.object({ answer: z.string() }));
+      expect(completionWithRetry).toHaveBeenCalledWith(
+        expect.objectContaining({
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+          response_format: expect.objectContaining({ type: 'json_schema' }),
+        })
+      );
+    });
+
+    it('describes the schema in the prompt when Structured Outputs cannot express it', async () => {
+      mockCompletion('{"answer": "42"}');
+
+      // Strict mode requires optional fields to be nullable too.
+      const schema = z.object({ answer: z.string(), note: z.string().optional() });
+      const result = await service.json([], schema);
+      expect(result).toEqual({ answer: '42' });
+      expect(completionWithRetry).toHaveBeenCalledWith(
+        expect.objectContaining({
+          response_format: { type: 'json_object' },
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+          messages: expect.arrayContaining([
+            {
+              role: 'system',
+              // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+              content: expect.stringContaining('Use the following JSON schema'),
+            },
+          ]),
+        })
+      );
+    });
+
     it('returns undefined if the JSON does not validate', async () => {
       mockCompletion('{"answer": 42}');
 
@@ -382,6 +440,7 @@ describe('OpenAICompletionService', () => {
                 content: expect.stringContaining(
                   JSON.stringify(
                     {
+                      $schema: 'http://json-schema.org/draft-07/schema#',
                       type: 'object',
                       properties: {
                         answer: {
@@ -390,7 +449,6 @@ describe('OpenAICompletionService', () => {
                       },
                       required: ['answer'],
                       additionalProperties: false,
-                      $schema: 'http://json-schema.org/draft-07/schema#',
                     },
                     null,
                     2
@@ -479,7 +537,7 @@ describe('OpenAICompletionService', () => {
     });
   });
 
-  const openAI = jest.mocked(OpenAI.ChatOpenAI);
+  const openAI = jest.mocked(OpenAI.ChatOpenAICompletions);
 
   const responseMock = jest.fn<string, []>();
   function mockCompletion(response: string) {
@@ -496,7 +554,10 @@ describe('OpenAICompletionService', () => {
     else return completion(responseMock());
   }
 
-  const completionWithRetry = jest.spyOn(OpenAI.ChatOpenAI.prototype, 'completionWithRetry');
+  const completionWithRetry = jest.spyOn(
+    OpenAI.ChatOpenAICompletions.prototype,
+    'completionWithRetry'
+  );
   beforeEach(() => completionWithRetry.mockImplementation(completionResp as never));
   afterEach(jest.resetAllMocks);
 });

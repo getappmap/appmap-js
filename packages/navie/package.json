@@ -47,17 +47,14 @@
   },
   "dependencies": {
     "@appland/rpc": "workspace:^",
-    "@langchain/anthropic": "^0.3.1",
-    "@langchain/core": "^0.2.27",
-    "@langchain/google-vertexai-web": "^0.1.0",
-    "@langchain/openai": "^0.2.7",
+    "@langchain/core": "^1.5.1",
+    "@langchain/openai": "^1.8.5",
     "fast-xml-parser": "^5.0.0",
     "js-tiktoken": "^1.0.18",
     "js-yaml": "^4.3.2",
-    "langchain": "^0.2.16",
-    "openai": "^4.56.0",
+    "openai": "^7.47.0",
     "p-retry": "4",
     "uuid": "^11.1.1",
-    "zod": "^3.23.8"
+    "zod": "^4.6.6"
   }
 }
