@@ -176,6 +176,43 @@ describe('sequence diagram command', () => {
       expect(puml).toContain(`participant APIKeysController as "APIKeysController"`);
     });
   });
+
+  describe('an --expand value that matches no package', () => {
+    let warnings: string[];
+    let consoleWarn: jest.SpyInstance;
+
+    beforeEach(() => {
+      warnings = [];
+      consoleWarn = jest.spyOn(console, 'warn').mockImplementation((...args) => {
+        warnings.push(args.map(String).join(' '));
+      });
+    });
+    afterEach(() => consoleWarn.mockRestore());
+
+    it('is reported, with the AppMap it was ignored for', async () => {
+      await buildDiagram({
+        format: 'json',
+        outputDir: OutputDir,
+        appmap: [appmapFile],
+        expand: 'package:app/nonesuch',
+      });
+
+      expect(warnings.join('\n')).toContain(
+        `${appmapFile}: --expand package:app/nonesuch matches no package in it`
+      );
+    });
+
+    it('is not reported for a package the recording has', async () => {
+      await buildDiagram({
+        format: 'json',
+        outputDir: OutputDir,
+        appmap: [appmapFile],
+        expand: 'package:app/models',
+      });
+
+      expect(warnings.join('\n')).not.toContain('--expand');
+    });
+  });
 });
 
 let cwd: string | undefined;
