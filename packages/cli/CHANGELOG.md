@@ -1,3 +1,10 @@
+# [@appland/appmap-v3.209.0](https://github.com/getappmap/appmap-js/compare/@appland/appmap-v3.208.0...@appland/appmap-v3.209.0) (2026-12-06)
+
+
+### Features
+
+* **cli:** Report an --expand value that matches no package ([a060cb8](https://github.com/getappmap/appmap-js/commit/a060cb8c46b107f3ee998cb3f0515eb18a96d36e))
+
 # [@appland/appmap-v3.208.0](https://github.com/getappmap/appmap-js/compare/@appland/appmap-v3.207.1...@appland/appmap-v3.208.0) (2026-12-01)
 
 
