@@ -1,3 +1,10 @@
+# [@appland/sequence-diagram-v1.16.0](https://github.com/getappmap/appmap-js/compare/@appland/sequence-diagram-v1.15.0...@appland/sequence-diagram-v1.16.0) (2026-12-06)
+
+
+### Features
+
+* **sequence-diagram:** Report the --expand values that match no package ([1381f16](https://github.com/getappmap/appmap-js/commit/1381f16e05fb3445cba913233e760cde424a2e6b))
+
 # [@appland/sequence-diagram-v1.15.0](https://github.com/getappmap/appmap-js/compare/@appland/sequence-diagram-v1.14.0...@appland/sequence-diagram-v1.15.0) (2026-09-18)
 
 
