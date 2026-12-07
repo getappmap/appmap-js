@@ -2,7 +2,7 @@ const { strict: Assert } = require('assert');
 const Semver = require('semver');
 const { validate, AppmapError } = require('../lib/index.js');
 
-for (const version of ['1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.5.1', '1.6.0', '1.7.0', '1.8.0', '1.9.0', '1.10.0', '1.11.0', '1.12.0', '1.13.0', '1.13.1', '1.14.0']) {
+for (const version of ['1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.5.1', '1.6.0', '1.7.0', '1.8.0', '1.9.0', '1.10.0', '1.11.0', '1.12.0', '1.13.0', '1.13.1', '1.14.0', '1.15.0']) {
   const data = {
     version,
     metadata: {
@@ -71,6 +71,7 @@ for (const version of ['1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.5.1', '1.6.0', '1.
         id: 1,
         thread_id: 456,
         ...(Semver.satisfies(version, '>= 1.13.0') ? { timestamp: 1234567890.123 } : {}),
+        ...(Semver.satisfies(version, '>= 1.15.0') ? { labels: ['crypto.algorithm.SHA256'] } : {}),
         path: 'directory/filename.js',
         lineno: 123,
         static: true,
@@ -202,6 +203,11 @@ for (const version of ['1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.5.1', '1.6.0', '1.
     xs.items = items[0];
     Assert.throws(() => validate(data), AppmapError);
     xs.items = items;
+  }
+  if (Semver.satisfies(version, '>= 1.15.0')) {
+    data.events[0].labels = 'crypto.algorithm.SHA256';
+    Assert.throws(() => validate(data), AppmapError);
+    data.events[0].labels = ['crypto.algorithm.SHA256'];
   }
   if (Semver.satisfies(version, '>= 1.14.0')) {
     const { trimmed } = data.metadata;
