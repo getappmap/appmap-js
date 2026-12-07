@@ -8,6 +8,8 @@ required:
 properties:
   version:
     enum:
+      - "1.14.0" #! = 1.14.0
+      - "1.14"   #! = 1.14.0
       - "1.13.1" #! = 1.13.1
       - "1.13.0" #! = 1.13.0
       - "1.13"   #! = 1.13.0
@@ -210,6 +212,31 @@ definitions:
       source_location:       #! >= 1.12.0
         type: string         #! >= 1.12.0
         nullable: true       #! >= 1.12.0
+      trimmed:               #! >= 1.14.0
+        type: object         #! >= 1.14.0
+        nullable: true       #! >= 1.14.0
+        required:            #! >= 1.14.0
+          - version          #! >= 1.14.0
+          - max_length       #! >= 1.14.0
+        properties:          #! >= 1.14.0
+          version:           #! >= 1.14.0
+            type: string     #! >= 1.14.0
+          max_length:        #! >= 1.14.0
+            type: integer    #! >= 1.14.0
+            minimum: 0       #! >= 1.14.0
+      sanitized:             #! >= 1.14.0
+        type: object         #! >= 1.14.0
+        nullable: true       #! >= 1.14.0
+        required:            #! >= 1.14.0
+          - version          #! >= 1.14.0
+          - allow_values     #! >= 1.14.0
+        properties:          #! >= 1.14.0
+          version:           #! >= 1.14.0
+            type: string     #! >= 1.14.0
+          allow_values:      #! >= 1.14.0
+            type: array      #! >= 1.14.0
+            items:           #! >= 1.14.0
+              type: string   #! >= 1.14.0
 
   #############
   # Class Map #

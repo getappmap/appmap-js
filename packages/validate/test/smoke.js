@@ -2,7 +2,7 @@ const { strict: Assert } = require('assert');
 const Semver = require('semver');
 const { validate, AppmapError } = require('../lib/index.js');
 
-for (const version of ['1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.5.1', '1.6.0', '1.7.0', '1.8.0', '1.9.0', '1.10.0', '1.11.0', '1.12.0', '1.13.0', '1.13.1']) {
+for (const version of ['1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.5.1', '1.6.0', '1.7.0', '1.8.0', '1.9.0', '1.10.0', '1.11.0', '1.12.0', '1.13.0', '1.13.1', '1.14.0']) {
   const data = {
     version,
     metadata: {
@@ -28,6 +28,12 @@ for (const version of ['1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.5.1', '1.6.0', '1.
               user_name: 'Test User',
               user_email: 'test@example.com',
             },
+          }
+        : {}),
+      ...(Semver.satisfies(version, '>= 1.14.0')
+        ? {
+            trimmed: { version: '1.0.0', max_length: 100 },
+            sanitized: { version: '1.0.0', allow_values: ['admin'] },
           }
         : {}),
     },
@@ -196,6 +202,12 @@ for (const version of ['1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.5.1', '1.6.0', '1.
     xs.items = items[0];
     Assert.throws(() => validate(data), AppmapError);
     xs.items = items;
+  }
+  if (Semver.satisfies(version, '>= 1.14.0')) {
+    const { trimmed } = data.metadata;
+    data.metadata.trimmed = { version: '1.0.0' };
+    Assert.throws(() => validate(data), AppmapError);
+    data.metadata.trimmed = trimmed;
   }
   data.events.push(123);
   Assert.throws(() => validate(data), AppmapError);
