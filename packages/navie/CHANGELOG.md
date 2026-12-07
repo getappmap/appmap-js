@@ -1,3 +1,10 @@
+# [@appland/navie-v1.50.1](https://github.com/getappmap/appmap-js/compare/@appland/navie-v1.50.0...@appland/navie-v1.50.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* Link each package's npm page to its source repository ([e7b3553](https://github.com/getappmap/appmap-js/commit/e7b3553ed69a8b5871f0212555df491daf3ecc52))
+
 # [@appland/navie-v1.50.0](https://github.com/getappmap/appmap-js/compare/@appland/navie-v1.49.0...@appland/navie-v1.50.0) (2026-02-23)
 
 
