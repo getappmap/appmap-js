@@ -1,3 +1,10 @@
+# [@appland/sequence-diagram-v1.16.1](https://github.com/getappmap/appmap-js/compare/@appland/sequence-diagram-v1.16.0...@appland/sequence-diagram-v1.16.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* Link each package's npm page to its source repository ([e7b3553](https://github.com/getappmap/appmap-js/commit/e7b3553ed69a8b5871f0212555df491daf3ecc52))
+
 # [@appland/sequence-diagram-v1.16.0](https://github.com/getappmap/appmap-js/compare/@appland/sequence-diagram-v1.15.0...@appland/sequence-diagram-v1.16.0) (2026-12-06)
 
 

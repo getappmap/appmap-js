@@ -1,6 +1,6 @@
 {
   "name": "@appland/sequence-diagram",
-  "version": "1.16.0",
+  "version": "1.16.1",
   "description": "Generate sequence diagram from AppMap",
   "repository": {
     "type": "git",
