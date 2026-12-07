@@ -576,4 +576,25 @@ describe('treeSummary', () => {
       db.close();
     }
   });
+
+  it("tallies calls' own labels, counting a call once per label", () => {
+    const db = freshDb();
+    try {
+      seed(db, { addLabel: true });
+      const call = db.prepare(`SELECT id FROM function_calls WHERE event_id = 2`).get() as {
+        id: number;
+      };
+      const insert = db.prepare(`INSERT INTO call_labels (function_call_id, label) VALUES (?, ?)`);
+      insert.run(call.id, 'crypto.algorithm.SHA1');
+      // Also one of its function's labels: still one call.
+      insert.run(call.id, 'log');
+      const s = treeSummary(db, 'orders_create_42');
+      expect(s.labels).toEqual([
+        { label: 'crypto.algorithm.SHA1', count: 1 },
+        { label: 'log', count: 1 },
+      ]);
+    } finally {
+      db.close();
+    }
+  });
 });

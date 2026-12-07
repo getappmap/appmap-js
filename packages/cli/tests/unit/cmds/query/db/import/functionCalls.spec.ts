@@ -129,6 +129,44 @@ describe('importFunctionCalls', () => {
     }
   });
 
+  it("records a call's own labels", () => {
+    const db = freshDb();
+    try {
+      const appmapId = seedAppmap(db);
+      const events = [
+        {
+          id: 1,
+          event: 'call',
+          thread_id: 1,
+          defined_class: 'OpenSSL::PKey::PKey',
+          method_id: 'sign',
+          path: 'OpenSSL::PKey::PKey#sign',
+          labels: ['crypto.algorithm.RSA', 'crypto.algorithm.SHA1', 42],
+        },
+        { id: 2, event: 'return', parent_id: 1 },
+      ];
+      importFunctionCalls(
+        db,
+        appmapId,
+        events,
+        buildReturnEventMap(events),
+        buildParentEventMap(events),
+        new Map()
+      );
+      const labels = db
+        .prepare(
+          `SELECT cl.label FROM call_labels cl
+           JOIN function_calls fc ON fc.id = cl.function_call_id
+           WHERE fc.event_id = 1 ORDER BY cl.label`
+        )
+        .all()
+        .map((r: any) => r.label);
+      expect(labels).toEqual(['crypto.algorithm.RSA', 'crypto.algorithm.SHA1']);
+    } finally {
+      db.close();
+    }
+  });
+
   it('captures parameters and return value for a labeled function', () => {
     const db = freshDb();
     try {
