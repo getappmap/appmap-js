@@ -3,7 +3,7 @@ const Unique = require('./unique');
 
 class Canonicalize extends Unique {
   functionCall(event) {
-    return [...event.codeObject.labels];
+    return [...event.labels];
   }
 }
 
