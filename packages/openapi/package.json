@@ -1,6 +1,6 @@
 {
   "name": "@appland/openapi",
-  "description": "Shared code for OpenAPI support in AppLand products",
+  "description": "Shared code for OpenAPI support in AppMap",
   "version": "1.8.0",
   "files": [
     "dist"
