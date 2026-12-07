@@ -2,14 +2,10 @@ const packageName = process.env.npm_package_name;
 const hasNativeBinaries = packageName === '@appland/appmap' || packageName === '@appland/scanner';
 
 let commitMessage = `chore(release): ${packageName} \${nextRelease.version} [skip ci]\n\n\${nextRelease.notes}`;
-let publishArgs = '';
 
 if (hasNativeBinaries) {
-  // Don't publish @appland/{appmap,scanner} as latest. This is done in a follow-up step.
-  publishArgs = '--tag next';
-
-  // Similarly, don't include the [skip ci] in the commit message. Otherwise the following step will
-  // not execute.
+  // Don't include the [skip ci] in the commit message. Otherwise the native binaries build
+  // will not execute.
   commitMessage = commitMessage.replace(/\s\[skip ci\]/, '');
 }
 
@@ -71,7 +67,7 @@ plugins.push([
   '@semantic-release/exec',
   {
     verifyConditionsCmd: 'test -n "$YARN_NPM_AUTH_TOKEN"',
-    publishCmd: `yarn npm publish ${publishArgs}`,
+    publishCmd: 'yarn npm publish',
   },
 ]);
 
