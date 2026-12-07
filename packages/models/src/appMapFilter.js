@@ -396,17 +396,17 @@ export default class AppMapFilter {
     } else if (query.startsWith('label:')) {
       const pattern = filterRegExp(query, () => [
         `^${query.replace('label:', '').replace('*', '.*')}$`,
-        'ig',
+        'i',
       ]);
       return Array.from(object.labels).some((label) => pattern.test(label));
     }
     if (query.length > 2 && query.charAt(0) === '/' && query.charAt(query.length - 1) === '/') {
-      const pattern = filterRegExp(query, () => [query.substring(1, query.length - 1), 'ig']);
+      const pattern = filterRegExp(query, () => [query.substring(1, query.length - 1), 'i']);
       if (pattern.test(object.fqid)) {
         return true;
       }
     } else if (matchTrailingWildcard && query.endsWith('*')) {
-      const pattern = filterRegExp(query, () => [`^${query.slice(0, query.length - 1)}.*`, 'ig']);
+      const pattern = filterRegExp(query, () => [`^${query.slice(0, query.length - 1)}.*`, 'i']);
       if (pattern.test(object.fqid)) {
         return true;
       }
