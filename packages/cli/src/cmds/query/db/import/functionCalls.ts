@@ -1,10 +1,18 @@
 import sqlite3 from 'better-sqlite3';
 
+import { buildFqid, splitDefinedClass } from './codeObjects';
 import type { ReturnEventLike } from './returnEventMap';
 
 // Import function call events. Each event is linked to a code_object via
 // (path, lineno) → classMap location, and captures parameters + return
-// value for every call.
+// value for every call. A call whose function isn't in the classMap is
+// linked to a code_object made up from its class and method. Its fqid is
+// the one @appland/models gives it (no package, the defined class as a
+// single class with dots made slashes, so e.g. "OpenSSL::PKey::RSA#sign" or
+// "org/example/Foo#find"), but package, classes and leaf_class are split
+// the way the classMap would have them, which is what --class and related
+// searches expect: "", ["OpenSSL","PKey","RSA"] and "RSA"; or
+// "org/example", ["Foo"] and "Foo" for "org.example.Foo".
 export function importFunctionCalls(
   db: sqlite3.Database,
   appmapId: number,
@@ -19,6 +27,18 @@ export function importFunctionCalls(
       elapsed_ms, parameters_json, return_value)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
+  const insertCodeObject = db.prepare(
+    `INSERT OR IGNORE INTO code_objects (fqid, package, classes, leaf_class, method, is_static)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  );
+  const selectCodeObjectId = db.prepare(`SELECT id FROM code_objects WHERE fqid = ?`);
+  const dynamicCodeObjectId = (definedClass: string, method: string, isStatic: boolean) => {
+    const fqid = buildFqid([], [definedClass.replace(/\./g, '/')], method, isStatic);
+    const { package: pkg, classes } = splitDefinedClass(definedClass);
+    const leafClass = classes[classes.length - 1];
+    insertCodeObject.run(fqid, pkg, JSON.stringify(classes), leafClass, method, +isStatic);
+    return (selectCodeObjectId.get(fqid) as { id: number }).id;
+  };
 
   for (const ev of events) {
     if (ev.event !== 'call') continue;
@@ -42,6 +62,7 @@ export function importFunctionCalls(
       const location = evLineno != null ? `${evPath}:${evLineno}` : evPath;
       coId = codeObjectLookup.get(`${location}|${ev.method_id}`) ?? null;
     }
+    coId ??= dynamicCodeObjectId(String(ev.defined_class), String(ev.method_id), !!ev.static);
 
     let paramsJson: string | null = null;
     let returnVal: string | null = null;

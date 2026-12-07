@@ -200,7 +200,7 @@ describe('importFunctionCalls', () => {
     const db = freshDb();
     try {
       const appmapId = seedAppmap(db);
-      // No classMap → coId stays null → the call is unlabeled.
+      // No classMap → the call's code object has no labels.
       const events = [
         {
           id: 1,
@@ -227,7 +227,6 @@ describe('importFunctionCalls', () => {
         new Map()
       );
       const row = db.prepare('SELECT * FROM function_calls').get() as any;
-      expect(row.code_object_id).toBeNull();
       expect(JSON.parse(row.parameters_json)).toEqual([
         { name: 'loanId', class: 'LoanId', value: 'LOAN-4c26df4c' },
         { name: 'newStatus', class: 'Status', value: 'PREFLIGHT_OK' },
@@ -280,7 +279,7 @@ describe('importFunctionCalls', () => {
     }
   });
 
-  it('leaves code_object_id null when path:lineno does not match any classMap location', () => {
+  it('links a call missing from the classMap to a code_object made up from the event', () => {
     const db = freshDb();
     try {
       const appmapId = seedAppmap(db);
@@ -293,6 +292,21 @@ describe('importFunctionCalls', () => {
           path: 'unknown.rb',
           lineno: 1,
         },
+        {
+          id: 2,
+          event: 'call',
+          defined_class: 'Foo',
+          method_id: 'bar',
+          path: 'unknown.rb',
+          lineno: 1,
+        },
+        {
+          id: 3,
+          event: 'call',
+          defined_class: 'Foo::Baz',
+          method_id: 'create',
+          static: true,
+        },
       ];
       importFunctionCalls(
         db,
@@ -302,8 +316,36 @@ describe('importFunctionCalls', () => {
         buildParentEventMap(events),
         new Map()
       );
-      const row = db.prepare('SELECT code_object_id FROM function_calls').get() as any;
-      expect(row.code_object_id).toBeNull();
+      const rows = db
+        .prepare(
+          `SELECT fc.event_id, co.fqid, co.package, co.classes, co.leaf_class, co.method, co.is_static
+           FROM function_calls fc JOIN code_objects co ON co.id = fc.code_object_id
+           ORDER BY fc.event_id`
+        )
+        .all();
+      const foo = {
+        fqid: 'Foo#bar',
+        package: '',
+        classes: '["Foo"]',
+        leaf_class: 'Foo',
+        method: 'bar',
+        is_static: 0,
+      };
+      expect(rows).toEqual([
+        { event_id: 1, ...foo },
+        { event_id: 2, ...foo },
+        {
+          event_id: 3,
+          fqid: 'Foo::Baz.create',
+          package: '',
+          classes: '["Foo","Baz"]',
+          leaf_class: 'Baz',
+          method: 'create',
+          is_static: 1,
+        },
+      ]);
+      const count = db.prepare('SELECT COUNT(*) AS n FROM code_objects').get() as { n: number };
+      expect(count.n).toBe(2);
     } finally {
       db.close();
     }
