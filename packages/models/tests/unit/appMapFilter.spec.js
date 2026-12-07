@@ -106,6 +106,14 @@ describe('appMapFilter', () => {
 
       expect(calledMethods(filteredAppMap)).toEqual(['encrypt', 'decrypt', 'digest']);
     });
+
+    it("can be a label of the call's own", () => {
+      filter.declutter.hideName.on = true;
+      filter.declutter.hideName.names = ['label:crypto.algorithm.*'];
+      const filteredAppMap = filter.filter(labelsAppMap);
+
+      expect(calledMethods(filteredAppMap)).toEqual(['encrypt', 'decrypt']);
+    });
   });
 
   describe('hideTree', () => {
@@ -185,6 +193,16 @@ describe('appMapFilter', () => {
       expect(firstEvent.codeObject.parent.fqid).toEqual(classId);
       expect(lastEvent.codeObject.parent.fqid).toEqual(classId);
       expect(filteredAppMap.events.length).toEqual(32);
+    });
+  });
+
+  describe('rootObjects', () => {
+    it("can be a label of the call's own", () => {
+      filter.rootObjects = ['label:crypto.algorithm.SHA1'];
+      filter.declutter.limitRootEvents.on = false;
+      const filteredAppMap = filter.filter(labelsAppMap);
+
+      expect(calledMethods(filteredAppMap)).toEqual(['digest']);
     });
   });
 
