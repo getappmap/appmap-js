@@ -1,3 +1,10 @@
+# [@appland/diagrams-v1.8.2](https://github.com/getappmap/appmap-js/compare/@appland/diagrams-v1.8.1...@appland/diagrams-v1.8.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* Link each package's npm page to its source repository ([e7b3553](https://github.com/getappmap/appmap-js/commit/e7b3553ed69a8b5871f0212555df491daf3ecc52))
+
 # [@appland/diagrams-v1.8.1](https://github.com/getappmap/appmap-js/compare/@appland/diagrams-v1.8.0...@appland/diagrams-v1.8.1) (2026-11-22)
 
 
