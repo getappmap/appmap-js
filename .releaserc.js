@@ -66,8 +66,8 @@ const plugins = [
 plugins.push([
   '@semantic-release/exec',
   {
-    verifyConditionsCmd: 'test -n "$YARN_NPM_AUTH_TOKEN"',
-    publishCmd: 'yarn npm publish',
+    // Authenticates through npm trusted publishing (OIDC); see the release job in main.yml.
+    publishCmd: 'yarn npm publish --provenance',
   },
 ]);
 
