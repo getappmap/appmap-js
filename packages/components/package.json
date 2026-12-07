@@ -127,7 +127,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/getappmap/appmap-js.git"
+    "url": "git+https://github.com/getappmap/appmap-js.git",
+    "directory": "packages/components"
   },
   "publishConfig": {
     "access": "public"

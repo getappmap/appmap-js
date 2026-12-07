@@ -2,6 +2,11 @@
   "name": "@appland/scanner",
   "version": "1.93.0",
   "description": "Analyze AppMaps for code flaws",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getappmap/appmap-js.git",
+    "directory": "packages/scanner"
+  },
   "bin": "built/cli.js",
   "main": "built/index.js",
   "files": [
