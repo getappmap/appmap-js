@@ -1,3 +1,10 @@
+# [@appland/openapi-v1.8.1](https://github.com/getappmap/appmap-js/compare/@appland/openapi-v1.8.0...@appland/openapi-v1.8.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **openapi:** Describe the package as part of AppMap on npm ([6e023c6](https://github.com/getappmap/appmap-js/commit/6e023c6c691f727a6a62efc8c1e2ed0045cba025))
+
 # [@appland/openapi-v1.8.0](https://github.com/getappmap/appmap-js/compare/@appland/openapi-v1.7.0...@appland/openapi-v1.8.0) (2023-12-28)
 
 
