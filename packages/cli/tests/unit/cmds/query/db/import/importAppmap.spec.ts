@@ -273,6 +273,8 @@ describe('importAppmap', () => {
   });
 
   it('finds calls missing from the classMap by --class', () => {
+    // Includes the dot-form name of a Java class, which also finds calls
+    // to functions in the classMap (see scope.spec).
     const db = freshDb();
     try {
       const body = {
@@ -299,6 +301,10 @@ describe('importAppmap', () => {
       expect(found('Foo::Baz#create')).toEqual(['Foo::Baz.create']);
       expect(found('Baz')).toEqual(['Foo::Baz.create']);
       expect(found('Repo')).toEqual(['org/example/Repo#find']);
+      expect(found('org.example.Repo')).toEqual(['org/example/Repo#find']);
+      expect(found('org.example.Repo#find')).toEqual(['org/example/Repo#find']);
+      expect(found('org/example/Repo#find')).toEqual(['org/example/Repo#find']);
+      expect(found('org.other.Repo')).toEqual([]);
     } finally {
       db.close();
     }

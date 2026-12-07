@@ -133,7 +133,7 @@ export function resolveAppmap(db: sqlite3.Database, ref: string): AppmapInfo {
 export interface TreeOptions {
   // Focus criteria — multiple may be supplied; results are the union of
   // matches' neighborhoods. Without any focus, the full tree is returned.
-  focusFn?: string;       // exact code_object fqid
+  focusFn?: string;       // code_object fqid; "." may stand for "/"
   focusSql?: string;      // case-insensitive substring of sql_text
   focusRoute?: string;    // normalized_path (or raw path) of a server request
   focusUrl?: string;      // case-insensitive substring of an outbound URL
@@ -446,9 +446,17 @@ function hasFocus(options: TreeOptions): boolean {
   return !!(options.focusFn || options.focusSql || options.focusRoute || options.focusUrl);
 }
 
+// Java and Python functions are commonly written with dots
+// ("org.example.Repo#find"), while fqids spell packages with slashes
+// ("org/example/Repo#find"). Accept either.
+function isSameFunction(fqid: string | null, input: string): boolean {
+  if (fqid === null) return false;
+  return fqid === input || fqid.replace(/\./g, '/') === input.replace(/\./g, '/');
+}
+
 function matchesFocus(node: TreeNode, options: TreeOptions): boolean {
   if (options.focusFn && node.kind === 'function') {
-    return node.fqid === options.focusFn;
+    return isSameFunction(node.fqid, options.focusFn);
   }
   if (options.focusSql && node.kind === 'sql') {
     return node.sql_text.toLowerCase().includes(options.focusSql.toLowerCase());

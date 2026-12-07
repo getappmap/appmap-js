@@ -286,6 +286,19 @@ describe('tree focus', () => {
     }
   });
 
+  it('--focus-fn also accepts a dot-form fqid', () => {
+    const db = freshDb();
+    try {
+      seedRich(db);
+      const canonical = tree(db, 'rich', { focusFn: 'app/IdempotencyKey.generate' });
+      const dotted = tree(db, 'rich', { focusFn: 'app.IdempotencyKey.generate' });
+      expect(dotted.map((n) => n.event_id)).toEqual(canonical.map((n) => n.event_id));
+      expect(tree(db, 'rich', { focusFn: 'app.IdempotencyKey#generate' })).toEqual([]);
+    } finally {
+      db.close();
+    }
+  });
+
   it('--focus-route matches a server request', () => {
     const db = freshDb();
     try {
