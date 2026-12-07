@@ -69,6 +69,66 @@ describe('importFunctionCalls', () => {
     }
   });
 
+  it('links a call recorded without a line number to its code_object by path', () => {
+    // Ruby's builtin hooks (OpenSSL, Marshal, Kernel#system...) record the
+    // function name as both the event path and the classMap location.
+    const db = freshDb();
+    try {
+      const appmapId = seedAppmap(db);
+      const classMap: ClassMapNode[] = [
+        {
+          type: 'package',
+          name: 'openssl',
+          children: [
+            {
+              type: 'class',
+              name: 'OpenSSL',
+              children: [
+                {
+                  type: 'class',
+                  name: 'PKey',
+                  children: [
+                    {
+                      type: 'function',
+                      name: 'sign',
+                      location: 'OpenSSL::PKey::PKey#sign',
+                      labels: ['crypto.pkey'],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ];
+      const lookup = importCodeObjects(db, classMap);
+      const events = [
+        {
+          id: 1,
+          event: 'call',
+          thread_id: 1,
+          defined_class: 'OpenSSL::PKey::PKey',
+          method_id: 'sign',
+          path: 'OpenSSL::PKey::PKey#sign',
+        },
+        { id: 2, event: 'return', parent_id: 1 },
+      ];
+      importFunctionCalls(
+        db,
+        appmapId,
+        events,
+        buildReturnEventMap(events),
+        buildParentEventMap(events),
+        lookup
+      );
+      const row = db.prepare('SELECT * FROM function_calls').get() as any;
+      expect(row.code_object_id).toBe(1);
+      expect(row.lineno).toBeNull();
+    } finally {
+      db.close();
+    }
+  });
+
   it('captures parameters and return value for a labeled function', () => {
     const db = freshDb();
     try {

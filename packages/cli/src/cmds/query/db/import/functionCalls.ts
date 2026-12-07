@@ -31,12 +31,16 @@ export function importFunctionCalls(
     let coId: number | null = null;
     const evPath = ev.path;
     const evLineno = ev.lineno;
-    if (evPath != null && evLineno != null) {
-      // Lookup key matches the importer's: "<path>:<lineno>|<method_id>".
+    if (evPath != null) {
+      // Lookup key matches the importer's: "<location>|<method_id>". The
+      // location is "<path>:<lineno>", or just the path for functions
+      // recorded without a line number, such as Ruby's builtin hooks
+      // (path "OpenSSL::PKey::PKey#sign", classMap location the same).
       // The method component disambiguates classMap entries that share
-      // a path:lineno, so two events at the same source location bind to
+      // a location, so two events at the same source location bind to
       // their own code_object rather than colliding.
-      coId = codeObjectLookup.get(`${evPath}:${evLineno}|${ev.method_id}`) ?? null;
+      const location = evLineno != null ? `${evPath}:${evLineno}` : evPath;
+      coId = codeObjectLookup.get(`${location}|${ev.method_id}`) ?? null;
     }
 
     let paramsJson: string | null = null;
