@@ -8,6 +8,8 @@ required:
 properties:
   version:
     enum:
+      - "1.15.0" #! = 1.15.0
+      - "1.15"   #! = 1.15.0
       - "1.14.0" #! = 1.14.0
       - "1.14"   #! = 1.14.0
       - "1.13.1" #! = 1.13.1
@@ -543,6 +545,11 @@ definitions:
               $ref: "#/definitions/parameter"
           static:
             type: boolean
+          labels:            #! >= 1.15.0
+            type: array      #! >= 1.15.0
+            nullable: true   #! >= 1.15.0
+            items:           #! >= 1.15.0
+              type: string   #! >= 1.15.0
           sql_query: false
           http_client_request: false
           http_server_request: false
