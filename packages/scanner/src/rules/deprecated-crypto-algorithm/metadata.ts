@@ -1,6 +1,12 @@
 import type { Metadata } from '../lib/metadata';
 
-export const labels = ['crypto.encrypt', 'crypto.decrypt', 'crypto.digest'];
+export const labels = [
+  'crypto.encrypt',
+  'crypto.decrypt',
+  'crypto.digest',
+  'crypto.pkey',
+  'crypto.x509',
+];
 
 export default {
   title: 'Deprecated cryptographic algorithm',

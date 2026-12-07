@@ -9,6 +9,8 @@ labels:
   - crypto.encrypt
   - crypto.decrypt
   - crypto.digest
+  - crypto.pkey
+  - crypto.x509
 scope: root
 ---
 

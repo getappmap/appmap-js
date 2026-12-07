@@ -10,6 +10,7 @@ it('deprecated crypto algorithm', async () => {
   );
   expect(findings.map((f) => [f.event.id, f.message])).toEqual([
     [2, 'Deprecated crypto algorithm: AES-128-CBC'],
+    [12, 'Deprecated crypto algorithm: SHA1'],
   ]);
   const finding1 = findings[0];
   expect(finding1.ruleId).toEqual('deprecated-crypto-algorithm');
