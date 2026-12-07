@@ -207,6 +207,12 @@ jobs:
       - test_native
       - test_the_rest
     runs-on: ubuntu-latest
+    # Packages are published with npm trusted publishing: Yarn exchanges the
+    # job's OIDC token for a short-lived npm token, so no npm secret is needed.
+    # Git pushes and GitHub releases use GH_TOKEN below, not GITHUB_TOKEN.
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -219,7 +225,6 @@ jobs:
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-          YARN_NPM_AUTH_TOKEN: ${{ secrets.YARN_NPM_AUTH_TOKEN }}
           CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           GIT_AUTHOR_NAME: appland-release
           GIT_AUTHOR_EMAIL: release@app.land
