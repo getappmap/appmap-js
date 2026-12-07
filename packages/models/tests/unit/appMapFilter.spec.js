@@ -90,6 +90,22 @@ describe('appMapFilter', () => {
 
       expect(calledMethods(filteredAppMap)).toEqual(['digest']);
     });
+
+    it('can be a label glob with several wildcards', () => {
+      filter.declutter.hideName.on = true;
+      filter.declutter.hideName.names = ['label:*cre*'];
+      const filteredAppMap = filter.filter(labelsAppMap);
+
+      expect(calledMethods(filteredAppMap)).toEqual(['digest']);
+    });
+
+    it('matches a label literally apart from wildcards', () => {
+      filter.declutter.hideName.on = true;
+      filter.declutter.hideName.names = ['label:s.cret'];
+      const filteredAppMap = filter.filter(labelsAppMap);
+
+      expect(calledMethods(filteredAppMap)).toEqual(['encrypt', 'decrypt', 'digest']);
+    });
   });
 
   describe('hideTree', () => {

@@ -73,6 +73,14 @@ class Declutter {
   context = new DeclutterContextNamesProperty(false, false, []);
 }
 
+// Build a regexp source matching a glob: `*` matches anything, every other character itself.
+function globToRegExpSource(glob) {
+  return glob
+    .split('*')
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'))
+    .join('.*');
+}
+
 const FilterRegExps = {};
 function filterRegExp(filterExpression, regexpConstructorArgs) {
   if (!FilterRegExps[filterExpression])
@@ -395,7 +403,7 @@ export default class AppMapFilter {
       return true;
     } else if (query.startsWith('label:')) {
       const pattern = filterRegExp(query, () => [
-        `^${query.replace('label:', '').replace('*', '.*')}$`,
+        `^${globToRegExpSource(query.slice('label:'.length))}$`,
         'i',
       ]);
       return Array.from(object.labels).some((label) => pattern.test(label));
