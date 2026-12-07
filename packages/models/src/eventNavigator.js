@@ -8,14 +8,6 @@ export default class EventNavigator {
     return this.event.callEvent;
   }
 
-  get labels() {
-    const { codeObject } = this.event;
-    if (codeObject && codeObject.labels) {
-      return codeObject.labels;
-    }
-    return null;
-  }
-
   *self() {
     yield this;
   }
@@ -85,21 +77,5 @@ export default class EventNavigator {
         if (event.children) queue.unshift(...event.children);
       }
     }
-  }
-
-  hasLabel(label) {
-    return this.hasLabels([label]);
-  }
-
-  hasLabels(...searchLabels) {
-    if (!this.labels) {
-      return false;
-    }
-
-    if (!searchLabels || !searchLabels.length) {
-      return this.labels.size > 0;
-    }
-
-    return searchLabels.filter((l) => this.labels.has(l)).length === searchLabels.length;
   }
 }
