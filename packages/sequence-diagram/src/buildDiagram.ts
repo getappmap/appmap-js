@@ -23,12 +23,12 @@ const MAX_WINDOW_SIZE = 5;
 const parsedSqlCache = new LRUCache<string, any>({ max: 1000 });
 const sha256Cache = new LRUCache<string, string>({ max: 1000 });
 
-// AppMap labels applied to the callee's code object, sorted for stable output.
-// Returns undefined when there are none so the field is omitted from the diagram.
+// AppMap labels of the call: its own and those applied to the callee's code object, sorted
+// for stable output. Returns undefined when there are none so the field is omitted from the
+// diagram.
 function labelsOf(event: Event): string[] | undefined {
-  const labels = event.codeObject?.labels;
-  if (!labels) return undefined;
-  const sorted = [...labels].sort();
+  if (!event.codeObject) return undefined;
+  const sorted = [...event.labels].sort();
   return sorted.length > 0 ? sorted : undefined;
 }
 
