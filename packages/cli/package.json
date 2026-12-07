@@ -2,6 +2,11 @@
   "name": "@appland/appmap",
   "version": "3.209.0",
   "description": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getappmap/appmap-js.git",
+    "directory": "packages/cli"
+  },
   "bin": "built/cli.js",
   "engines": {
     "node": ">=22"

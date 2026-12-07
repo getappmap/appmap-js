@@ -4,6 +4,11 @@
   "author": "AppLand, Inc.",
   "license": "Commons Clause + MIT",
   "description": "AppMap RPC client and server",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getappmap/appmap-js.git",
+    "directory": "packages/rpc"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
