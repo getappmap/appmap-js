@@ -1,3 +1,10 @@
+# [@appland/appmap-v3.209.1](https://github.com/getappmap/appmap-js/compare/@appland/appmap-v3.209.0...@appland/appmap-v3.209.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* Link each package's npm page to its source repository ([e7b3553](https://github.com/getappmap/appmap-js/commit/e7b3553ed69a8b5871f0212555df491daf3ecc52))
+
 # [@appland/appmap-v3.209.0](https://github.com/getappmap/appmap-js/compare/@appland/appmap-v3.208.0...@appland/appmap-v3.209.0) (2026-12-06)
 
 
