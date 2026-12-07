@@ -16,6 +16,7 @@ const { schema: schema_1_11_0 } = require('../schema/1-11-0.js');
 const { schema: schema_1_12_0 } = require('../schema/1-12-0.js');
 const { schema: schema_1_13_0 } = require('../schema/1-13-0.js');
 const { schema: schema_1_13_1 } = require('../schema/1-13-1.js');
+const { schema: schema_1_14_0 } = require('../schema/1-14-0.js');
 
 const ajv = new Ajv({
   // jsPropertySyntax: true
@@ -37,6 +38,7 @@ const versions = new Map([
   ['1.12.0', ajv.compile(schema_1_12_0)],
   ['1.13.0', ajv.compile(schema_1_13_0)],
   ['1.13.1', ajv.compile(schema_1_13_1)],
+  ['1.14.0', ajv.compile(schema_1_14_0)],
 ]);
 
 const keys = Array.from(versions.keys());
