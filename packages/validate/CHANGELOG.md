@@ -1,3 +1,16 @@
+# [@appland/appmap-validate-v2.6.0](https://github.com/getappmap/appmap-js/compare/@appland/appmap-validate-v2.5.3...@appland/appmap-validate-v2.6.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* **validate:** Accept parameter values longer than 100 characters ([7792fb2](https://github.com/getappmap/appmap-js/commit/7792fb29431c633159d2e85ab3ffe0c712b0e0d9))
+
+
+### Features
+
+* **validate:** Accept AppMap 1.14.0 ([9316e6f](https://github.com/getappmap/appmap-js/commit/9316e6f5c0ecefed7d8254b881a0386b6ae51c80))
+* **validate:** Accept AppMap 1.15.0, with labels on function calls ([3ac1a99](https://github.com/getappmap/appmap-js/commit/3ac1a99a0e29b1a34eab7ec56b7707c31fcc3ac2))
+
 # [@appland/appmap-validate-v2.5.3](https://github.com/getappmap/appmap-js/compare/@appland/appmap-validate-v2.5.2...@appland/appmap-validate-v2.5.3) (2026-12-07)
 
 
