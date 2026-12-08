@@ -1,3 +1,11 @@
+# [@appland/scanner-v1.94.0](https://github.com/getappmap/appmap-js/compare/@appland/scanner-v1.93.1...@appland/scanner-v1.94.0) (2026-12-08)
+
+
+### Features
+
+* **scanner:** Find deprecated crypto algorithms in call event labels ([8719deb](https://github.com/getappmap/appmap-js/commit/8719deb97c6b5a7c9e96f1b34dd18612416defc0))
+* **scanner:** Flag deprecated digests in signatures and certificates ([2650e18](https://github.com/getappmap/appmap-js/commit/2650e18526669405594aff6141ef66e014fb837f))
+
 # [@appland/scanner-v1.93.1](https://github.com/getappmap/appmap-js/compare/@appland/scanner-v1.93.0...@appland/scanner-v1.93.1) (2026-12-07)
 
 
