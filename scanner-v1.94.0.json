@@ -1,0 +1,30 @@
+{
+  "tag_name": "@appland/scanner-v1.94.0",
+  "assets": [
+    {
+      "name": "scanner-linux-arm64",
+      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/scanner-v1.94.0/scanner-linux-arm64",
+      "digest": "sha256:bf88371f7b41af259d37c5ef81beb94a4f3066dfd098bb1f718c5cc14fb3be4c"
+    },
+    {
+      "name": "scanner-linux-x64",
+      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/scanner-v1.94.0/scanner-linux-x64",
+      "digest": "sha256:2e462dc8ee44d855145ff389fef8928f98ede3e19ce57f2bafe963d05edfdbc5"
+    },
+    {
+      "name": "scanner-macos-arm64",
+      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/scanner-v1.94.0/scanner-macos-arm64",
+      "digest": "sha256:07a78eeb2b22cf7ad99a73e362e13cd20d2950d1ffa0d3daf103024b0b4c2759"
+    },
+    {
+      "name": "scanner-macos-x64",
+      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/scanner-v1.94.0/scanner-macos-x64",
+      "digest": "sha256:89cfad8f3a7fa1233e3c5723412d57a9277b4b99ce235f3f80e65c9722a0c238"
+    },
+    {
+      "name": "scanner-win-x64.exe",
+      "url": "https://github.com/getappmap/appmap-js/releases/download/%40appland/scanner-v1.94.0/scanner-win-x64.exe",
+      "digest": "sha256:7434156020c57ba324d66e7b404b8b921c22a5a922e6703cf276b0c533921814"
+    }
+  ]
+}
