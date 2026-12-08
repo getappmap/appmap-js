@@ -15,6 +15,49 @@ const petClinicAppMap = buildAppMap().source(petClinicData).build();
 const listMicropostsCompactAppMap = buildAppMap().source(listMicropostsCompactData).build();
 const modelAppMap = buildAppMap().source(modelData).build();
 
+// Two functions sharing a label, and a call with labels of its own.
+const labelsData = {
+  metadata: {},
+  classMap: [
+    {
+      type: 'package',
+      name: 'app',
+      children: [
+        {
+          type: 'class',
+          name: 'Crypto',
+          children: [
+            { type: 'function', name: 'encrypt', location: 'app/crypto.rb:1', labels: ['secret'] },
+            { type: 'function', name: 'decrypt', location: 'app/crypto.rb:2', labels: ['secret'] },
+            { type: 'function', name: 'digest', location: 'app/crypto.rb:3' },
+          ],
+        },
+      ],
+    },
+  ],
+  events: [
+    ['encrypt', 1],
+    ['decrypt', 2],
+    ['digest', 3],
+  ].flatMap(([method_id, lineno], i) => [
+    {
+      id: i * 2 + 1,
+      event: 'call',
+      thread_id: 1,
+      defined_class: 'Crypto',
+      method_id,
+      path: 'app/crypto.rb',
+      lineno,
+      static: false,
+      ...(method_id === 'digest' ? { labels: ['crypto.algorithm.SHA1'] } : {}),
+    },
+    { id: i * 2 + 2, event: 'return', thread_id: 1, parent_id: i * 2 + 1 },
+  ]),
+};
+const labelsAppMap = buildAppMap().source(labelsData).build();
+const calledMethods = (appMap) =>
+  appMap.events.filter((e) => e.isCall()).map((e) => e.codeObject.name);
+
 describe('appMapFilter', () => {
   let filter;
 
@@ -38,6 +81,38 @@ describe('appMapFilter', () => {
       const filteredAppMap = filter.filter(checkoutUpdatePaymentAppMap);
 
       expect(filteredAppMap.classMap.roots.map((co) => co.id)).not.toContain('openssl');
+    });
+
+    it('can be a label shared by several functions', () => {
+      filter.declutter.hideName.on = true;
+      filter.declutter.hideName.names = ['label:secret'];
+      const filteredAppMap = filter.filter(labelsAppMap);
+
+      expect(calledMethods(filteredAppMap)).toEqual(['digest']);
+    });
+
+    it('can be a label glob with several wildcards', () => {
+      filter.declutter.hideName.on = true;
+      filter.declutter.hideName.names = ['label:*cre*'];
+      const filteredAppMap = filter.filter(labelsAppMap);
+
+      expect(calledMethods(filteredAppMap)).toEqual(['digest']);
+    });
+
+    it('matches a label literally apart from wildcards', () => {
+      filter.declutter.hideName.on = true;
+      filter.declutter.hideName.names = ['label:s.cret'];
+      const filteredAppMap = filter.filter(labelsAppMap);
+
+      expect(calledMethods(filteredAppMap)).toEqual(['encrypt', 'decrypt', 'digest']);
+    });
+
+    it("can be a label of the call's own", () => {
+      filter.declutter.hideName.on = true;
+      filter.declutter.hideName.names = ['label:crypto.algorithm.*'];
+      const filteredAppMap = filter.filter(labelsAppMap);
+
+      expect(calledMethods(filteredAppMap)).toEqual(['encrypt', 'decrypt']);
     });
   });
 
@@ -118,6 +193,16 @@ describe('appMapFilter', () => {
       expect(firstEvent.codeObject.parent.fqid).toEqual(classId);
       expect(lastEvent.codeObject.parent.fqid).toEqual(classId);
       expect(filteredAppMap.events.length).toEqual(32);
+    });
+  });
+
+  describe('rootObjects', () => {
+    it("can be a label of the call's own", () => {
+      filter.rootObjects = ['label:crypto.algorithm.SHA1'];
+      filter.declutter.limitRootEvents.on = false;
+      const filteredAppMap = filter.filter(labelsAppMap);
+
+      expect(calledMethods(filteredAppMap)).toEqual(['digest']);
     });
   });
 

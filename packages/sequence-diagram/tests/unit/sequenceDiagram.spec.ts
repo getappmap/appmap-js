@@ -1,4 +1,5 @@
 import assert from 'assert';
+import { buildAppMap } from '@appland/models';
 import { isFunction, isLoop } from '../../src/types';
 import {
   findActionById,
@@ -6,6 +7,7 @@ import {
   LIST_USERS_APPMAP,
   loadDiagram,
   SHOW_USER_APPMAP,
+  SHOW_USER_APPMAP_DATA,
   USER_NOT_FOUND_APPMAP,
 } from '../util';
 
@@ -119,6 +121,17 @@ describe('Sequence diagram', () => {
       const action = findActionById(SHOW_USER_APPMAP, 'lib/views/users/Views::Users::Show#show');
       assert(isFunction(action));
       assert.strictEqual(action.labels, undefined);
+    });
+    it("include the call's own labels", () => {
+      const data = structuredClone(SHOW_USER_APPMAP_DATA);
+      const call = data.events.find((e: { id: number }) => e.id === 1);
+      assert.strictEqual(call.method_id, 'show');
+      call.labels = ['request.show'];
+      const appmap = buildAppMap().source(data).build();
+
+      const action = findActionById(appmap, 'lib/controllers/UsersController#show');
+      assert(isFunction(action));
+      assert.deepStrictEqual(action.labels, ['mvc.controller', 'request.show']);
     });
     it('are not part of the digest (a label is not behavior)', () => {
       // Same code object, with and without labels, must hash identically: labels are a

@@ -286,6 +286,19 @@ describe('tree focus', () => {
     }
   });
 
+  it('--focus-fn also accepts a dot-form fqid', () => {
+    const db = freshDb();
+    try {
+      seedRich(db);
+      const canonical = tree(db, 'rich', { focusFn: 'app/IdempotencyKey.generate' });
+      const dotted = tree(db, 'rich', { focusFn: 'app.IdempotencyKey.generate' });
+      expect(dotted.map((n) => n.event_id)).toEqual(canonical.map((n) => n.event_id));
+      expect(tree(db, 'rich', { focusFn: 'app.IdempotencyKey#generate' })).toEqual([]);
+    } finally {
+      db.close();
+    }
+  });
+
   it('--focus-route matches a server request', () => {
     const db = freshDb();
     try {
@@ -572,6 +585,27 @@ describe('treeSummary', () => {
       expect(s.http_client.total_ms).toBeCloseTo(40);
       expect(s.exceptions[0].exception_class).toBe('IntegrityError');
       expect(s.labels).toEqual([{ label: 'log', count: 1 }]);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("tallies calls' own labels, counting a call once per label", () => {
+    const db = freshDb();
+    try {
+      seed(db, { addLabel: true });
+      const call = db.prepare(`SELECT id FROM function_calls WHERE event_id = 2`).get() as {
+        id: number;
+      };
+      const insert = db.prepare(`INSERT INTO call_labels (function_call_id, label) VALUES (?, ?)`);
+      insert.run(call.id, 'crypto.algorithm.SHA1');
+      // Also one of its function's labels: still one call.
+      insert.run(call.id, 'log');
+      const s = treeSummary(db, 'orders_create_42');
+      expect(s.labels).toEqual([
+        { label: 'crypto.algorithm.SHA1', count: 1 },
+        { label: 'log', count: 1 },
+      ]);
     } finally {
       db.close();
     }

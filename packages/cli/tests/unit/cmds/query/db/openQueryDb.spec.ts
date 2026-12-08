@@ -72,6 +72,40 @@ describe('openQueryDb', () => {
     }
   });
 
+  it('rebuilds a populated DB whose rows reference each other', () => {
+    const first = openQueryDb('/tmp/ignored', dbPath);
+    const appmapId = first.db
+      .prepare('INSERT INTO appmaps (name, source_path) VALUES (?, ?)')
+      .run('rec', '/tmp/rec.appmap.json').lastInsertRowid;
+    const codeObjectId = first.db
+      .prepare(
+        `INSERT INTO code_objects (fqid, package, classes, leaf_class, method)
+         VALUES ('app/User#save', 'app', 'User', 'User', 'save')`
+      )
+      .run().lastInsertRowid;
+    first.db
+      .prepare("INSERT INTO labels (code_object_id, label) VALUES (?, 'dao.save')")
+      .run(codeObjectId);
+    first.db
+      .prepare(
+        `INSERT INTO function_calls (appmap_id, event_id, code_object_id, defined_class, method_id)
+         VALUES (?, 1, ?, 'User', 'save')`
+      )
+      .run(appmapId, codeObjectId);
+    first.db.pragma('user_version = 999');
+    first.db.close();
+
+    const second = openQueryDb('/tmp/ignored', dbPath);
+    try {
+      expect(second.rebuilt).toBe(true);
+      const count = second.db.prepare('SELECT COUNT(*) AS n FROM labels').get() as { n: number };
+      expect(count.n).toBe(0);
+      expect(second.db.pragma('foreign_keys', { simple: true })).toBe(1);
+    } finally {
+      second.db.close();
+    }
+  });
+
   it('enables WAL and foreign_keys pragmas', () => {
     const { db } = openQueryDb('/tmp/ignored', dbPath);
     try {

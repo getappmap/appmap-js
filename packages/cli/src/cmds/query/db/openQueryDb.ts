@@ -43,13 +43,18 @@ export function openQueryDb(appmapDir: string, dbPath?: string): OpenQueryDbResu
 
 function rebuildSchema(db: sqlite3.Database): void {
   const tx = db.transaction(() => {
-    db.pragma('foreign_keys = OFF');
     for (const table of SCHEMA_TABLES) {
       db.exec(`DROP TABLE IF EXISTS ${table}`);
     }
     db.exec(SCHEMA);
     db.pragma(`user_version = ${SCHEMA_VERSION}`);
-    db.pragma('foreign_keys = ON');
   });
-  tx();
+  // Dropping a table deletes its rows, which fails while other tables still
+  // reference them. SQLite ignores this pragma inside a transaction.
+  db.pragma('foreign_keys = OFF');
+  try {
+    tx();
+  } finally {
+    db.pragma('foreign_keys = ON');
+  }
 }

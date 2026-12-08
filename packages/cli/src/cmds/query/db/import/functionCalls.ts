@@ -1,10 +1,19 @@
 import sqlite3 from 'better-sqlite3';
 
+import { buildFqid, splitDefinedClass } from './codeObjects';
 import type { ReturnEventLike } from './returnEventMap';
 
 // Import function call events. Each event is linked to a code_object via
-// (path, lineno) → classMap location, and captures parameters + return
-// value for every call.
+// (path, lineno) → classMap location, and captures parameters, return value
+// and the call's own labels for every call. A call whose function isn't in
+// the classMap is linked to a code_object made up from its class and
+// method. Its fqid is the one @appland/models gives it (no package, the
+// defined class as a single class with dots made slashes, so e.g.
+// "OpenSSL::PKey::RSA#sign" or "org/example/Foo#find"), but package,
+// classes and leaf_class are split the way the classMap would have them,
+// which is what --class and related searches expect: "",
+// ["OpenSSL","PKey","RSA"] and "RSA"; or "org/example", ["Foo"] and "Foo"
+// for "org.example.Foo".
 export function importFunctionCalls(
   db: sqlite3.Database,
   appmapId: number,
@@ -19,6 +28,21 @@ export function importFunctionCalls(
       elapsed_ms, parameters_json, return_value)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
+  const insertCodeObject = db.prepare(
+    `INSERT OR IGNORE INTO code_objects (fqid, package, classes, leaf_class, method, is_static)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  );
+  const selectCodeObjectId = db.prepare(`SELECT id FROM code_objects WHERE fqid = ?`);
+  const dynamicCodeObjectId = (definedClass: string, method: string, isStatic: boolean) => {
+    const fqid = buildFqid([], [definedClass.replace(/\./g, '/')], method, isStatic);
+    const { package: pkg, classes } = splitDefinedClass(definedClass);
+    const leafClass = classes[classes.length - 1];
+    insertCodeObject.run(fqid, pkg, JSON.stringify(classes), leafClass, method, +isStatic);
+    return (selectCodeObjectId.get(fqid) as { id: number }).id;
+  };
+  const insertLabel = db.prepare(
+    `INSERT OR IGNORE INTO call_labels (function_call_id, label) VALUES (?, ?)`
+  );
 
   for (const ev of events) {
     if (ev.event !== 'call') continue;
@@ -31,13 +55,18 @@ export function importFunctionCalls(
     let coId: number | null = null;
     const evPath = ev.path;
     const evLineno = ev.lineno;
-    if (evPath != null && evLineno != null) {
-      // Lookup key matches the importer's: "<path>:<lineno>|<method_id>".
+    if (evPath != null) {
+      // Lookup key matches the importer's: "<location>|<method_id>". The
+      // location is "<path>:<lineno>", or just the path for functions
+      // recorded without a line number, such as Ruby's builtin hooks
+      // (path "OpenSSL::PKey::PKey#sign", classMap location the same).
       // The method component disambiguates classMap entries that share
-      // a path:lineno, so two events at the same source location bind to
+      // a location, so two events at the same source location bind to
       // their own code_object rather than colliding.
-      coId = codeObjectLookup.get(`${evPath}:${evLineno}|${ev.method_id}`) ?? null;
+      const location = evLineno != null ? `${evPath}:${evLineno}` : evPath;
+      coId = codeObjectLookup.get(`${location}|${ev.method_id}`) ?? null;
     }
+    coId ??= dynamicCodeObjectId(String(ev.defined_class), String(ev.method_id), !!ev.static);
 
     let paramsJson: string | null = null;
     let returnVal: string | null = null;
@@ -64,7 +93,7 @@ export function importFunctionCalls(
       returnVal = value == null ? null : String(value);
     }
 
-    stmt.run(
+    const info = stmt.run(
       appmapId,
       ev.id,
       ev.thread_id ?? null,
@@ -79,5 +108,13 @@ export function importFunctionCalls(
       paramsJson,
       returnVal
     );
+
+    // Labels of this particular call, e.g. the algorithm a signing call
+    // used; its function's labels are in `labels`.
+    if (Array.isArray(ev.labels)) {
+      for (const label of ev.labels) {
+        if (typeof label === 'string') insertLabel.run(info.lastInsertRowid, label);
+      }
+    }
   }
 }

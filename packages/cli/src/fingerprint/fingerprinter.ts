@@ -13,6 +13,10 @@ import quotePath from '../lib/quotePath';
 /**
  * CHANGELOG
  *
+ * * # 1.5.0
+ *
+ * * Include labels of the calls themselves (not only of their functions) in canonical labels.
+ *
  * * # 1.4.0
  *
  * * Include parameter names in the index.
@@ -50,7 +54,7 @@ import quotePath from '../lib/quotePath';
  * * Fix handling of parent assignment in normalization.
  * * sql can contain the analysis (action, tables, columns), and/or the normalized query string.
  */
-export const VERSION = '1.4.0';
+export const VERSION = '1.5.0';
 
 const MAX_APPMAP_SIZE = 50 * 1024 * 1024;
 

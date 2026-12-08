@@ -73,6 +73,14 @@ class Declutter {
   context = new DeclutterContextNamesProperty(false, false, []);
 }
 
+// Build a regexp source matching a glob: `*` matches anything, every other character itself.
+function globToRegExpSource(glob) {
+  return glob
+    .split('*')
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'))
+    .join('.*');
+}
+
 const FilterRegExps = {};
 function filterRegExp(filterExpression, regexpConstructorArgs) {
   if (!FilterRegExps[filterExpression])
@@ -167,6 +175,17 @@ export default class AppMapFilter {
       }, new Set());
     }
 
+    // Build a test for events that match a filter expression, either through their code object
+    // or, when matchSelf is set, through the labels recorded on the call itself.
+    function matchEvents(expressions, matchSelf, matchTrailingWildcard) {
+      const codeObjects = matchCodeObjects(expressions, matchSelf, matchTrailingWildcard);
+      const labelQueries = matchSelf ? expressions.filter((expr) => expr.startsWith('label:')) : [];
+
+      return (e) =>
+        codeObjects.has(e.codeObject) ||
+        labelQueries.some((query) => AppMapFilter.labelsAreMatched(e.labels, query));
+    }
+
     // Include only subtrees of "command"-type events, unless there are no commands.
     if (this.declutter.limitRootEvents.on) {
       // Return true if the event is a "command". Types of commands recognized by this test include:
@@ -190,15 +209,13 @@ export default class AppMapFilter {
     // Include only subtrees of a specified root object. This could also be stored and managed
     // as a declutter filter, but it isn't, for some reason. It works the same way.
     if (this.rootObjects.length) {
-      const includeCodeObjects = matchCodeObjects(this.rootObjects, true);
-      const filterFn = (e) => includeCodeObjects.has(e.codeObject);
+      const filterFn = matchEvents(this.rootObjects, true);
 
       events = includeSubtrees(events, filterFn, true);
     }
 
     if (this.declutter.context.on && this.declutter.context.names.length) {
-      const includeCodeObjects = matchCodeObjects(this.declutter.context.names, true, false);
-      const filterFn = (e) => includeCodeObjects.has(e.codeObject);
+      const filterFn = matchEvents(this.declutter.context.names, true, false);
 
       const subtreeEvents = markSubtrees(events, filterFn, this.declutter.context.depth);
       const ancestorEvents = new Set();
@@ -259,8 +276,8 @@ export default class AppMapFilter {
     // Hide events from named, pattern-matched or labeled code objects. Hiding does not apply to
     // sub-events of matching events.
     if (this.declutter.hideName.on && this.declutter.hideName.names.length) {
-      const excludeCodeObjects = matchCodeObjects(this.declutter.hideName.names, true);
-      events = events.filter((e) => !excludeCodeObjects.has(e.codeObject));
+      const isExcluded = matchEvents(this.declutter.hideName.names, true);
+      events = events.filter((e) => !isExcluded(e));
     }
 
     const eventIds = new Set(events.filter((e) => e.isCall()).map((e) => e.id));
@@ -394,25 +411,35 @@ export default class AppMapFilter {
     if (query === object.fqid) {
       return true;
     } else if (query.startsWith('label:')) {
-      const pattern = filterRegExp(query, () => [
-        `^${query.replace('label:', '').replace('*', '.*')}$`,
-        'ig',
-      ]);
-      return Array.from(object.labels).some((label) => pattern.test(label));
+      return AppMapFilter.labelsAreMatched(object.labels, query);
     }
     if (query.length > 2 && query.charAt(0) === '/' && query.charAt(query.length - 1) === '/') {
-      const pattern = filterRegExp(query, () => [query.substring(1, query.length - 1), 'ig']);
+      const pattern = filterRegExp(query, () => [query.substring(1, query.length - 1), 'i']);
       if (pattern.test(object.fqid)) {
         return true;
       }
     } else if (matchTrailingWildcard && query.endsWith('*')) {
-      const pattern = filterRegExp(query, () => [`^${query.slice(0, query.length - 1)}.*`, 'ig']);
+      const pattern = filterRegExp(query, () => [`^${query.slice(0, query.length - 1)}.*`, 'i']);
       if (pattern.test(object.fqid)) {
         return true;
       }
     }
 
     return false;
+  }
+
+  /**
+   *
+   * @param {Set<string>} labels
+   * @param {string} query a `label:` filter expression
+   * @returns boolean
+   */
+  static labelsAreMatched(labels, query) {
+    const pattern = filterRegExp(query, () => [
+      `^${globToRegExpSource(query.slice('label:'.length))}$`,
+      'i',
+    ]);
+    return Array.from(labels).some((label) => pattern.test(label));
   }
 
   // Regarding untyped 'findings' - Finding is declared in @appland/scanner, but I'm not going to
