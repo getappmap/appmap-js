@@ -31,6 +31,8 @@
     "@tsconfig/recommended": "^1.0.3",
     "@types/jest": "^29.5.2",
     "@types/node": "^22",
+    "@typescript-eslint/eslint-plugin": "^8.38.0",
+    "@typescript-eslint/parser": "^8.38.0",
     "appmap-node": "^2.23.0",
     "eslint": "^8.57.0",
     "eslint-config-prettier": "^8.10.0",

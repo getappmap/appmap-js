@@ -386,8 +386,8 @@ __metadata:
   dependencies:
     "@appland/sql-parser": "npm:^1.5.0"
     "@types/crypto-js": "npm:^4.1.1"
-    "@typescript-eslint/eslint-plugin": "npm:^5.62.0"
-    "@typescript-eslint/parser": "npm:^5.62.0"
+    "@typescript-eslint/eslint-plugin": "npm:^8.38.0"
+    "@typescript-eslint/parser": "npm:^8.38.0"
     crypto-js: "npm:^4.0.0"
     eslint: "npm:^8.57.0"
     eslint-config-prettier: "npm:^8.10.0"
@@ -449,8 +449,8 @@ __metadata:
     "@appland/models": "workspace:^2.10.0"
     "@types/jest": "npm:^29.4.1"
     "@types/js-yaml": "npm:^4.0.5"
-    "@typescript-eslint/eslint-plugin": "npm:^5.7.0"
-    "@typescript-eslint/parser": "npm:^5.7.0"
+    "@typescript-eslint/eslint-plugin": "npm:^8.38.0"
+    "@typescript-eslint/parser": "npm:^8.38.0"
     eslint: "npm:^8.4.1"
     jest: "npm:^29.5.0"
     js-yaml: "npm:^4.3.2"
@@ -7752,7 +7752,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/eslint-plugin@npm:^5.0.0, @typescript-eslint/eslint-plugin@npm:^5.51.0, @typescript-eslint/eslint-plugin@npm:^5.62.0, @typescript-eslint/eslint-plugin@npm:^5.7.0":
+"@typescript-eslint/eslint-plugin@npm:^5.0.0, @typescript-eslint/eslint-plugin@npm:^5.51.0, @typescript-eslint/eslint-plugin@npm:^5.62.0":
   version: 5.62.0
   resolution: "@typescript-eslint/eslint-plugin@npm:5.62.0"
   dependencies:
@@ -29043,6 +29043,8 @@ __metadata:
     "@tsconfig/recommended": "npm:^1.0.3"
     "@types/jest": "npm:^29.5.2"
     "@types/node": "npm:^22"
+    "@typescript-eslint/eslint-plugin": "npm:^8.38.0"
+    "@typescript-eslint/parser": "npm:^8.38.0"
     appmap-node: "npm:^2.23.0"
     eslint: "npm:^8.57.0"
     eslint-config-prettier: "npm:^8.10.0"

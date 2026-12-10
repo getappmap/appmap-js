@@ -62,7 +62,7 @@ class CallNode {
   removeChild(child) {
     const childIndex = this.children.indexOf(child);
     if (childIndex < 0) {
-      throw new Error(`${child} found orphaned by ${this} !`);
+      throw new Error(`${child.id} found orphaned by ${this.id}!`);
     }
     this.children.splice(childIndex, 1);
   }
@@ -235,7 +235,7 @@ class CallNode {
     while (parent) {
       const myIndex = parent.children.findIndex(fnChildIndex);
       if (myIndex < 0) {
-        throw new Error(`${this} found orphaned by ${parent}!`);
+        throw new Error(`${this.id} found orphaned by ${parent.id}!`);
       }
 
       if (myIndex < parent.children.length - 1) {

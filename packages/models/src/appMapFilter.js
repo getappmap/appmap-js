@@ -1,6 +1,4 @@
 import buildAppMap from './appMapBuilder';
-import AppMap from './appMap';
-import CodeObject from './codeObject';
 import { isLocalPath } from './util';
 
 export const DEFAULT_CONTEXT_DEPTH = 1;
@@ -141,9 +139,9 @@ export default class AppMapFilter {
 
   /**
    *
-   * @param {AppMap} appMap
+   * @param {import('./appMap').default} appMap
    * @param {any[]} findings
-   * @returns {AppMap}
+   * @returns {import('./appMap').default}
    */
   filter(appMap, findings) {
     const { classMap } = appMap;
@@ -382,7 +380,7 @@ export default class AppMapFilter {
 
   /**
    *
-   * @param {CodeObject} object
+   * @param {import('./codeObject').default} object
    * @param {string} query
    * @param {boolean} matchTrailingWildcard this is a legacy option that's here for compatibility.
    * When the "query" can be a complex string like a SQL query, a trailing "*" character is not a reliable
