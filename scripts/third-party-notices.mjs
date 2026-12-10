@@ -180,13 +180,6 @@ export const OVERRIDES = [
     copyright: 'Copyright (c) 2011-2023 Isaac Z. Schlueter and Contributors',
   },
   {
-    // Ships no license file. The text is the MIT license in the repository
-    // (https://github.com/nodejs/undici/blob/v5.26.5/LICENSE). Some copies
-    // installed here have it, some don't.
-    name: 'undici-types',
-    copyright: 'Copyright (c) Matteo Collina and Undici contributors',
-  },
-  {
     // Ships no license file. Its data comes from the SPDX specification,
     // which its README quotes as licensed under CC-BY-3.0 with this notice.
     name: 'spdx-exceptions',

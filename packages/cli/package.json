@@ -193,6 +193,7 @@
     ],
     "ignore": [
       "**/*.map",
+      "**/*.d.ts",
       "**/built/html/THIRD_PARTY_NOTICES.txt"
     ],
     "outputPath": "dist"

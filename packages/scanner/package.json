@@ -124,7 +124,8 @@
       "doc/**/*.md"
     ],
     "ignore": [
-      "**/*.map"
+      "**/*.map",
+      "**/*.d.ts"
     ],
     "outputPath": "dist"
   }
