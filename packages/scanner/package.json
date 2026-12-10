@@ -116,13 +116,16 @@
       "built/rules/**/*.js"
     ],
     "assets": [
+      "LICENSE.txt",
+      "release/THIRD_PARTY_NOTICES.txt",
       "built/sampleConfig/*.yml",
       "built/**/*.json",
       "package.json",
       "doc/**/*.md"
     ],
     "ignore": [
-      "**/*.map"
+      "**/*.map",
+      "**/*.d.ts"
     ],
     "outputPath": "dist"
   }

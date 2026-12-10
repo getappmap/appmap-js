@@ -17,7 +17,8 @@
   "files": [
     "built",
     "resources",
-    "!built/html/**/*.map"
+    "!built/html/**/*.map",
+    "!built/html-inputs.txt"
   ],
   "scripts": {
     "lint": "eslint src tests",
@@ -164,6 +165,11 @@
     "ws": "^8.21.3",
     "yargs": "^17.1.1"
   },
+  "thirdPartyNotices": {
+    "bundleInputs": [
+      "built/html-inputs.txt"
+    ]
+  },
   "pkg": {
     "targets": [
       "node22-linux-x64",
@@ -177,6 +183,8 @@
     ],
     "assets": [
       "package.json",
+      "LICENSE.txt",
+      "release/THIRD_PARTY_NOTICES.txt",
       "resources",
       "built/html",
       "built/docs",
@@ -184,7 +192,9 @@
       "node_modules/better-sqlite3/build/Release/better_sqlite3.node"
     ],
     "ignore": [
-      "**/*.map"
+      "**/*.map",
+      "**/*.d.ts",
+      "**/built/html/THIRD_PARTY_NOTICES.txt"
     ],
     "outputPath": "dist"
   },

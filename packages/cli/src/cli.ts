@@ -1,6 +1,7 @@
 #! /usr/bin/env node
 import './lib/enableSourceMaps';
 import './lib/enableCompileCache';
+import './lib/leaveTerminalStateOnExit';
 import 'reflect-metadata';
 
 import yargs from 'yargs';
@@ -42,6 +43,7 @@ import * as Apply from './cmds/apply';
 import * as Query from './cmds/query/query';
 import * as RunTest from './cmds/runTest';
 import TestTelemetry from './cmds/testTelemetry';
+import * as Licenses from './cmds/licenses';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { version } = require('../package.json') as { version: string };
@@ -85,6 +87,7 @@ registerCommand(parser, Apply);
 registerCommand(parser, Query);
 registerCommand(parser, RunTest);
 registerCommand(parser, TestTelemetry);
+registerCommand(parser, Licenses);
 
 // Thrown from the failure handler to stop yargs; see below.
 class UsageError extends Error {}
