@@ -2,6 +2,7 @@
 
 import './enableSourceMaps';
 import './enableCompileCache';
+import './leaveTerminalStateOnExit';
 import yargs from 'yargs';
 import ScanCommand from './cli/scan/command';
 import { verbose } from './rules/lib/util';
