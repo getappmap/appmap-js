@@ -1,3 +1,12 @@
+# [@appland/appmap-v3.209.2](https://github.com/getappmap/appmap-js/compare/@appland/appmap-v3.209.1...@appland/appmap-v3.209.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **cli:** Navie works with OpenAI when APPMAP_NAVIE_MODEL is set ([729734e](https://github.com/getappmap/appmap-js/commit/729734e793ad73cc06a67d855948f343be1c7f14))
+* **navie:** Remove the Anthropic backend, which no longer works ([84580c6](https://github.com/getappmap/appmap-js/commit/84580c64c9fb88716f4e8945fe908b4e3844ec82))
+* **navie:** Remove the Vertex AI backend, which no longer works ([793d4dd](https://github.com/getappmap/appmap-js/commit/793d4dd24f59491110a1728312f19c88a431f498))
+
 # [@appland/appmap-v3.209.1](https://github.com/getappmap/appmap-js/compare/@appland/appmap-v3.209.0...@appland/appmap-v3.209.1) (2026-12-07)
 
 
