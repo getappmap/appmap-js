@@ -1,3 +1,12 @@
+# [@appland/navie-v1.50.2](https://github.com/getappmap/appmap-js/compare/@appland/navie-v1.50.1...@appland/navie-v1.50.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **navie:** Follow-up questions work with OpenAI-compatible providers ([b500c6c](https://github.com/getappmap/appmap-js/commit/b500c6ce47ef89c3e154fe5f89109cf712caa3b9))
+* **navie:** Remove the Anthropic backend, which no longer works ([84580c6](https://github.com/getappmap/appmap-js/commit/84580c64c9fb88716f4e8945fe908b4e3844ec82))
+* **navie:** Remove the Vertex AI backend, which no longer works ([793d4dd](https://github.com/getappmap/appmap-js/commit/793d4dd24f59491110a1728312f19c88a431f498))
+
 # [@appland/navie-v1.50.1](https://github.com/getappmap/appmap-js/compare/@appland/navie-v1.50.0...@appland/navie-v1.50.1) (2026-12-07)
 
 
