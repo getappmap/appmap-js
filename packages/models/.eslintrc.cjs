@@ -4,6 +4,13 @@ module.exports = {
     'shared-node-browser': true,
   },
   extends: ['../../eslintrc.js', 'plugin:import/recommended'],
+  // Resolve the parser from this package so it uses the same TypeScript as
+  // the @typescript-eslint plugin; the root's TypeScript may be newer.
+  parser: '@typescript-eslint/parser',
+  parserOptions: {
+    tsconfigRootDir: __dirname,
+    project: ['./tsconfig.eslint.json'],
+  },
   ignorePatterns: ['**/*.cjs'],
   rules: {
     'no-undef': ['warn'],

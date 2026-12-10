@@ -8,7 +8,6 @@ import modelData from './fixtures/appland/DAO_Scenario_validation_fails_when_raw
 import loadPetWithVisit from './fixtures/appMapFilter/loadPetWithVisit.appmap.json';
 import loadPetWithVisit_depth_1 from './fixtures/appMapFilter/loadPetWithVisit_depth_1.appmap.json';
 import listMicropostsCompactAppMap_sql_context from './fixtures/appMapFilter/listMicropostsCompactAppMap_sql_context.appmap.json';
-import { writeFileSync } from 'fs';
 
 const checkoutUpdatePaymentAppMap = buildAppMap().source(checkoutUpdatePaymentData).build();
 const petClinicAppMap = buildAppMap().source(petClinicData).build();

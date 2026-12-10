@@ -1,8 +1,7 @@
 import { NamedParameterProperty, ParameterProperty } from '@appland/models';
 import { OpenAPIV3 } from 'openapi-types';
-import { type } from 'os';
 import { SchemaExample } from '.';
-import { mergeItems, mergeType } from '../schemaInferrer';
+import { mergeType } from '../schemaInferrer';
 import { classNameToOpenAPIType } from '../util';
 
 const mergeReducer = (acc: OpenAPIV3.SchemaObject, obj: OpenAPIV3.SchemaObject) =>

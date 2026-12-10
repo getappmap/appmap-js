@@ -64,7 +64,7 @@ export function getHttpLabel(event) {
     // the url is fake, we only care about the path info anyway
     const url = new URL(pathInfo, 'http://hostname');
     label = `${requestMethod} ${url.pathname}`;
-  } catch (ex) {
+  } catch {
     label = 'HTTP Request';
   }
 
