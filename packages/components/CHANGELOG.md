@@ -1,3 +1,10 @@
+# [@appland/components-v4.51.2](https://github.com/getappmap/appmap-js/compare/@appland/components-v4.51.1...@appland/components-v4.51.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **navie:** Remove the Anthropic backend, which no longer works ([84580c6](https://github.com/getappmap/appmap-js/commit/84580c64c9fb88716f4e8945fe908b4e3844ec82))
+
 # [@appland/components-v4.51.1](https://github.com/getappmap/appmap-js/compare/@appland/components-v4.51.0...@appland/components-v4.51.1) (2026-12-07)
 
 
