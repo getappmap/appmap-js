@@ -1,21 +1,33 @@
 // Tests for scripts/third-party-notices.mjs. Run with `yarn test:scripts` (node --test).
 
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
+import { createRequire } from 'node:module';
 
 import {
   chooseLicense,
-  collectPackages,
+  describePackages,
   describePackage,
   isWorkspace,
   npmSource,
+  packagesOf,
+  pkgFiles,
   renderNotices,
 } from './third-party-notices.mjs';
 
+const require = createRequire(import.meta.url);
+
 let root;
+
+// What the script does with --files-from.
+const collectPackages = (files, options) => {
+  const found = packagesOf(files);
+  const described = describePackages(found.dirs, options);
+  return { ...described, errors: [...found.errors, ...described.errors] };
+};
 
 const write = (relative, content) => {
   const file = path.join(root, ...relative.split('/'));
@@ -228,6 +240,19 @@ describe('collectPackages', () => {
     );
   });
 
+  it("doesn't count a package for its package.json alone", () => {
+    pkg('node_modules/@types/a', { name: '@types/a', version: '1.0.0' });
+    const { packages, errors } = collectPackages(
+      [path.join(root, 'node_modules/@types/a/package.json')],
+      {
+        overrides: [],
+        exclude: () => false,
+      }
+    );
+    assert.deepEqual(errors, []);
+    assert.deepEqual(packages, []);
+  });
+
   it('leaves out excluded packages', () => {
     const ours = pkg('packages/ours', { name: 'ours', version: '1.0.0' });
     pkg('node_modules/a', { name: 'a', version: '1.0.0', license: 'MIT' }, { LICENSE: 'a' });
@@ -259,6 +284,92 @@ describe('collectPackages', () => {
     const files = [write('node_modules/a/index.js', ''), write('node_modules/b/index.js', '')];
     const { errors } = collectPackages(files, { overrides: [], exclude: () => false });
     assert.equal(errors.length, 2);
+  });
+});
+
+describe('pkgFiles', () => {
+  // Runs pkg's real walker, so this checks what the notices rely on it for.
+  it('lists the files pkg would pack', async () => {
+    pkg(
+      'app',
+      {
+        name: 'app',
+        version: '1.0.0',
+        dependencies: { used: '*', declared: '*' },
+      },
+      { 'index.js': "require('used');" }
+    );
+    pkg(
+      'app/node_modules/used',
+      {
+        name: 'used',
+        version: '1.0.0',
+        peerDependencies: { 'loaded-peer': '*', 'unused-peer': '*' },
+      },
+      {
+        'index.js': "try { require('loaded-peer'); } catch {}",
+      }
+    );
+    pkg('app/node_modules/declared', { name: 'declared', version: '1.0.0' }, { 'index.js': '' });
+    pkg(
+      'app/node_modules/loaded-peer',
+      { name: 'loaded-peer', version: '1.0.0' },
+      { 'index.js': '' }
+    );
+    pkg(
+      'app/node_modules/unused-peer',
+      { name: 'unused-peer', version: '1.0.0' },
+      { 'index.js': '' }
+    );
+    mkdirSync(path.join(root, 'app/node_modules/@yao-pkg'));
+    symlinkSync(
+      path.dirname(require.resolve('@yao-pkg/pkg/package.json')),
+      path.join(root, 'app/node_modules/@yao-pkg/pkg')
+    );
+
+    const files = await pkgFiles(path.join(root, 'app/index.js'));
+    const { dirs } = packagesOf(files);
+    assert.deepEqual(dirs.map((d) => path.relative(root, d)).sort(), [
+      'app',
+      'app/node_modules/declared',
+      'app/node_modules/loaded-peer',
+      'app/node_modules/used',
+    ]);
+  });
+});
+
+describe('describePackages', () => {
+  it('collects the notices files that packages ship, ours included', () => {
+    const ours = pkg(
+      'packages/ours',
+      { name: 'ours', version: '1.0.0' },
+      {
+        'THIRD_PARTY_NOTICES.txt': 'vendored notices',
+      }
+    );
+    const theirs = pkg(
+      'node_modules/a',
+      { name: 'a', version: '2.0.0', license: 'MIT' },
+      { LICENSE: 'a', 'ThirdPartyNoticeText.txt': 'their notices' }
+    );
+    const { packages, appendices } = describePackages([ours, theirs], {
+      overrides: [],
+      exclude: (dir) => dir === ours,
+    });
+    assert.deepEqual(
+      packages.map((p) => p.name),
+      ['a']
+    );
+    assert.deepEqual(appendices, [
+      {
+        heading: 'The following notices come with a 2.0.0 (ThirdPartyNoticeText.txt):',
+        text: 'their notices',
+      },
+      {
+        heading: 'The following notices come with ours 1.0.0 (THIRD_PARTY_NOTICES.txt):',
+        text: 'vendored notices',
+      },
+    ]);
   });
 });
 
@@ -294,6 +405,19 @@ describe('renderNotices', () => {
     assert.equal(text.split('MIT text').length, 2);
     assert.match(text, /applies to:\n {2}a@1\.0\.0\n {2}b@1\.0\.0\n\nMIT text\nCopyright A\n/);
     assert.match(text, /applies to:\n {2}c@1\.0\.0\n\nISC text\n/);
+  });
+
+  it('ends with the appendices, as they are', () => {
+    const text = renderNotices(
+      'the things',
+      [entry('a', 'MIT', ['MIT text'])],
+      [{ heading: 'The following notices come with b:', text: 'B notices\r\n' }, { text: 'More\n' }]
+    );
+    assert.match(text, /Notices that came with some of it follow at the end\./);
+    assert.match(
+      text,
+      /\nMIT text\n\n=+\n\nThe following notices come with b:\n\nB notices\n\n=+\n\nMore\n$/
+    );
   });
 
   it('wraps the introduction', () => {

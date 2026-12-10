@@ -9,13 +9,23 @@
 // name packages that aren't shipped and miss bundled devDependencies).
 //
 // Usage:
-//   node scripts/third-party-notices.mjs --title <what> --out <file> --files-from <list>
+//   node scripts/third-party-notices.mjs --title <what> --out <file> \
+//     [--files-from <list>] [--pkg <entry point>] [--package <dir>]... [--append <file>]...
 //
-// --files-from names a file (or - for stdin) listing the bundled source files,
-// one path per line, such as the keys of an esbuild metafile's `inputs`.
-// Relative paths resolve against --base, which defaults to the working
-// directory. Each file belongs to the innermost package around it. Code from
-// this repository's own workspaces is not third-party and is left out.
+// The packages to cover come from any combination of:
+//   --files-from  a file (or - for stdin) listing bundled source files, one
+//                 path per line, such as the keys of an esbuild metafile's
+//                 `inputs`. Relative paths resolve against --base, which
+//                 defaults to the working directory.
+//   --pkg         the entry point of a native binary built with pkg, using the
+//                 pkg configuration in the package.json around it. The files
+//                 come from pkg's own walker, so they're exactly those pkg
+//                 would pack.
+//   --package     a package directory to cover as it is.
+// Each file belongs to the innermost package around it.
+// Code from this repository's own workspaces is not third-party and is left
+// out, but notices files that any covered package ships (such as navie's, for
+// the parser it vendors) are added at the end, as are any --append files.
 //
 // Every package gets a link to its source on the npm registry: some licenses
 // (EPL-2.0, for elkjs) require recipients of a binary to be told where to get
@@ -26,6 +36,7 @@
 // the latter with an entry in OVERRIDES.
 
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -263,34 +274,104 @@ export function describePackage(dir, overrides = OVERRIDES) {
 // installed in their own node_modules.
 export const isWorkspace = (dir) => path.dirname(dir) === path.join(ROOT, 'packages');
 
+const readManifest = (dir) => JSON.parse(readFileSync(path.join(dir, 'package.json'), 'utf8'));
+
 // One directory for each package version. The same version can be installed
 // in several places, such as the root node_modules and a workspace's own.
 function distinctVersions(dirs) {
   const byId = new Map();
   for (const dir of [...dirs].sort()) {
-    const { name, version } = JSON.parse(readFileSync(path.join(dir, 'package.json'), 'utf8'));
+    const { name, version } = readManifest(dir);
     const id = `${name}@${version}`;
     if (!byId.has(id)) byId.set(id, dir);
   }
   return [...byId.values()];
 }
 
-// Describe the third-party packages the given bundled files come from.
-export function collectPackages(files, { overrides = OVERRIDES, exclude = isWorkspace } = {}) {
+// The files pkg would pack into a binary built from `entryPoint`, using the
+// pkg configuration in the package.json around it.
+//
+// The notices are an asset of the binary they describe, so they must exist
+// before pkg runs. Rather than guess at what it will pack (a walk of the
+// dependency tree finds peer dependencies that are installed but never
+// loaded, and pkg reaches others only through require calls), run the walker
+// pkg itself uses to pick the files, without the rest of the build. That is
+// pkg's internals, not its API: the lockfile pins pkg, and an upgrade that
+// moves them fails here loudly.
+export async function pkgFiles(entryPoint) {
+  entryPoint = path.resolve(entryPoint);
+  const dir = findPackageDir(entryPoint);
+  const configPath = path.join(dir, 'package.json');
+  const require = createRequire(configPath);
+  const lib = path.join(path.dirname(require.resolve('@yao-pkg/pkg/package.json')), 'lib-es5');
+  const { default: walker } = require(path.join(lib, 'walker.js'));
+  const { STORE_BLOB, STORE_CONTENT } = require(path.join(lib, 'common.js'));
+  const { default: options } = require(path.join(lib, 'options.js'));
+
+  const config = readManifest(dir);
+  // The walker reads the pkg configuration, such as its ignore patterns, from
+  // here, as pkg sets it.
+  options.set(config.pkg);
+  const marker = { config, base: dir, configPath, toplevel: true };
+  // As bin/build-native's --public and --public-packages '*'. They decide
+  // whether pkg keeps sources, not which files it takes.
+  const params = { publicToplevel: true, publicPackages: '*' };
+  const { records } = await walker(marker, entryPoint, undefined, params);
+  // Directories have records too, but no content.
+  const files = Object.values(records)
+    .filter((r) => STORE_BLOB in r || STORE_CONTENT in r)
+    .map((r) => r.file);
+  if (!files.includes(entryPoint))
+    throw new Error(`pkg's walker didn't pack the entry point ${entryPoint}; has pkg changed?`);
+  return files;
+}
+
+// The packages that the given bundled files come from. A package.json on its
+// own doesn't count: pkg packs the manifest of every dependency it resolves,
+// including type declarations it then finds no code in.
+export function packagesOf(files) {
   const dirs = new Set();
   const errors = [];
   for (const file of files) {
+    if (path.basename(file) === 'package.json') continue;
     const dir = findPackageDir(file);
     if (dir) dirs.add(dir);
     else errors.push(`${file}: not inside a package`);
   }
-  const packages = distinctVersions(dirs)
+  return { dirs: [...dirs], errors };
+}
+
+// Notices files that a package ships for the code it bundles, like the
+// THIRD_PARTY_NOTICES.txt of a pre-built bundle or typescript's
+// ThirdPartyNoticeText.txt.
+const NOTICES_FILE = /^third.?party.?notice/i;
+
+export function shippedNotices(dir) {
+  const { name, version } = readManifest(dir);
+  return readdirSync(dir)
+    .filter((f) => NOTICES_FILE.test(f) && statSync(path.join(dir, f)).isFile())
+    .sort()
+    .map((f) => ({
+      heading: `The following notices come with ${name} ${version} (${f}):`,
+      text: readFileSync(path.join(dir, f), 'utf8'),
+    }));
+}
+
+// Describe the third-party packages in `dirs`, and gather the notices files
+// that all of them, ours included, ship.
+export function describePackages(dirs, { overrides = OVERRIDES, exclude = isWorkspace } = {}) {
+  const unique = distinctVersions(dirs);
+  const packages = unique
     .filter((dir) => !exclude(dir))
     .map((dir) => describePackage(dir, overrides));
   packages.sort((a, b) =>
     a.name === b.name ? a.version.localeCompare(b.version) : a.name < b.name ? -1 : 1
   );
-  return { packages, errors: [...errors, ...packages.flatMap((p) => p.errors)] };
+  return {
+    packages,
+    appendices: unique.sort().flatMap(shippedNotices),
+    errors: packages.flatMap((p) => p.errors),
+  };
 }
 
 const WIDTH = 78;
@@ -312,11 +393,14 @@ function wrap(text) {
 // Render the notices: a list of the packages with their licenses and sources,
 // then each distinct license text once, under the packages it applies to. Most
 // packages share the handful of standard texts, so this keeps the file short.
-export function renderNotices(title, packages) {
+// Appendices, notices that came as a whole with something we ship, follow at
+// the end as they are.
+export function renderNotices(title, packages, appendices = []) {
   const intro =
     `The third-party software included in ${title} is listed below, followed by ` +
     'its licenses. The source of each package, as it was included, is available ' +
-    'at the address given for it.';
+    'at the address given for it.' +
+    (appendices.length ? ' Notices that came with some of it follow at the end.' : '');
   const lines = ['THIRD-PARTY SOFTWARE NOTICES', '', ...wrap(intro), ''];
   for (const p of packages) {
     // Only a choice between alternatives is worth spelling out.
@@ -344,38 +428,63 @@ export function renderNotices(title, packages) {
     );
     lines.push(text.replace(/\r\n?/g, '\n').trimEnd());
   }
+  for (const { heading, text } of appendices) {
+    lines.push('', RULE, '');
+    if (heading) lines.push(...wrap(heading), '');
+    lines.push(text.replace(/\r\n?/g, '\n').trimEnd());
+  }
   return lines.join('\n') + '\n';
 }
 
-function main() {
+async function main() {
   const { values } = parseArgs({
     options: {
       title: { type: 'string' },
       out: { type: 'string' },
       'files-from': { type: 'string' },
       base: { type: 'string', default: process.cwd() },
+      pkg: { type: 'string' },
+      package: { type: 'string', multiple: true, default: [] },
+      append: { type: 'string', multiple: true, default: [] },
     },
   });
-  if (!values.title || !values.out || !values['files-from']) {
+  const sources = values['files-from'] || values.pkg || values.package.length > 0;
+  if (!values.title || !values.out || !sources) {
     console.error(
-      'usage: third-party-notices.mjs --title <what> --out <file> --files-from <list|->'
+      'usage: third-party-notices.mjs --title <what> --out <file> ' +
+        '[--files-from <list|->] [--pkg <entry point>] [--package <dir>]... [--append <file>]...'
     );
     process.exit(2);
   }
 
-  const list = readFileSync(values['files-from'] === '-' ? 0 : values['files-from'], 'utf8');
-  const files = list
-    .split('\n')
-    .filter(Boolean)
-    .map((f) => path.resolve(values.base, f));
-  const { packages, errors } = collectPackages(files);
+  const dirs = values.package.map((dir) => path.resolve(dir));
+  const errors = [];
+  if (values['files-from']) {
+    const list = readFileSync(values['files-from'] === '-' ? 0 : values['files-from'], 'utf8');
+    const files = list
+      .split('\n')
+      .filter(Boolean)
+      .map((f) => path.resolve(values.base, f));
+    const found = packagesOf(files);
+    dirs.push(...found.dirs);
+    errors.push(...found.errors);
+  }
+  if (values.pkg) {
+    const found = packagesOf(await pkgFiles(values.pkg));
+    dirs.push(...found.dirs);
+    errors.push(...found.errors);
+  }
+  const { packages, appendices, errors: packageErrors } = describePackages(dirs);
+  errors.push(...packageErrors);
   if (errors.length) {
     console.error(`Can't write the license notices for ${values.title}:`);
     for (const e of errors) console.error(`  ${e}`);
     process.exit(1);
   }
-  writeFileSync(values.out, renderNotices(values.title, packages));
+  for (const file of values.append) appendices.push({ text: readFileSync(file, 'utf8') });
+  writeFileSync(values.out, renderNotices(values.title, packages, appendices));
   console.log(`Wrote the license notices for ${packages.length} packages to ${values.out}`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))
+  await main();
