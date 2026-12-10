@@ -116,6 +116,8 @@
       "built/rules/**/*.js"
     ],
     "assets": [
+      "LICENSE.txt",
+      "release/THIRD_PARTY_NOTICES.txt",
       "built/sampleConfig/*.yml",
       "built/**/*.json",
       "package.json",
