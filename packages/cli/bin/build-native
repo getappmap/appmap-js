@@ -22,15 +22,21 @@
 // single place the supported platforms and the Node version are declared.
 
 const { spawnSync } = require('child_process');
-const { existsSync } = require('fs');
+const { existsSync, mkdirSync } = require('fs');
 const { resolve } = require('path');
+const { parseArgs } = require('util');
 
 const hostOs = { linux: 'linux', darwin: 'macos', win32: 'win' }[process.platform];
 const hostArch = process.arch;
 
-const argv = process.argv.slice(2);
-const checkOnly = argv.includes('--check-only');
-const [os = hostOs, arch = hostArch] = argv.filter((arg) => arg !== '--check-only');
+const { values: options, positionals } = parseArgs({
+  options: {
+    'check-only': { type: 'boolean', default: false },
+  },
+  allowPositionals: true,
+});
+const checkOnly = options['check-only'];
+const [os = hostOs, arch = hostArch] = positionals;
 if (os !== hostOs || arch !== hostArch) {
   console.error(
     `build-native: cannot build for ${os}-${arch} on ${hostOs}-${hostArch}; ` +
@@ -101,6 +107,34 @@ Switch to Node ${targetMajor} (e.g. \`nvm use ${targetMajor}\`), run
 checkNativeAbi();
 if (checkOnly) process.exit(0);
 
+const ENTRY_POINT = 'built/cli.js';
+
+// A binary can't be unpacked, so it carries the license notices of what it
+// contains, and the licenses command prints them (pkg.assets lists the file).
+// They must be written before pkg runs, so the notices script asks pkg's own
+// walker what it will pack, and reads the lists of what is bundled into those
+// files (for cli, the web views) from thirdPartyNotices in package.json (see
+// scripts/third-party-notices.mjs).
+const NOTICES = 'release/THIRD_PARTY_NOTICES.txt';
+
+function writeNotices() {
+  const args = [
+    resolve(__dirname, '../../../scripts/third-party-notices.mjs'),
+    '--title',
+    `the ${pkgName} executable`,
+    '--out',
+    NOTICES,
+    '--pkg',
+    ENTRY_POINT,
+  ];
+  mkdirSync('release', { recursive: true });
+  const { status, error } = spawnSync(process.execPath, args, { stdio: 'inherit' });
+  if (error) throw error;
+  if (status !== 0) process.exit(status ?? 1);
+}
+
+writeNotices();
+
 console.log(`Building native binary for ${target}...`);
 
 // --no-native-build: package the addons yarn install built rather than let pkg
@@ -128,7 +162,7 @@ const args = [
   target,
   '-o',
   `release/${pkgName}-${os}-${arch}`,
-  'built/cli.js',
+  ENTRY_POINT,
 ];
 const { status, error } = spawnSync('yarn', args, {
   stdio: 'inherit',

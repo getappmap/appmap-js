@@ -14,6 +14,7 @@ import {
   isWorkspace,
   npmSource,
   packagesOf,
+  pkgBundleInputs,
   pkgFiles,
   renderNotices,
 } from './third-party-notices.mjs';
@@ -183,6 +184,25 @@ describe('describePackage', () => {
     );
   });
 
+  it('puts the copyright line on top of a template with no place for it', () => {
+    const dir = pkg('node_modules/a', { name: 'a', version: '1.0.0', license: 'Apache-2.0' });
+    const p = describePackage(dir, [{ name: 'a', copyright: 'Copyright 2020 Somebody' }]);
+    assert.deepEqual(p.errors, []);
+    assert.match(p.texts[0], /^Copyright 2020 Somebody\n\n\s*Apache License\n/);
+  });
+
+  it('uses a template as it is for a license with no copyright holder', () => {
+    const dir = pkg('node_modules/a', { name: 'a', version: '1.0.0', license: 'CC0-1.0' });
+    const p = describePackage(dir, [{ name: 'a', copyright: null }]);
+    assert.deepEqual(p.errors, []);
+    assert.match(p.texts[0], /^Creative Commons Legal Code\n\nCC0 1\.0 Universal/);
+    const mit = pkg('node_modules/b', { name: 'b', version: '1.0.0', license: 'MIT' });
+    assert.match(
+      describePackage(mit, [{ name: 'b', copyright: null }]).errors[0],
+      /no usable template/
+    );
+  });
+
   it('takes the license from an override', () => {
     const dir = pkg('node_modules/a', { name: 'a', version: '1.0.0' }, { license: 'text' });
     assert.match(describePackage(dir, []).errors[0], /no license declared/);
@@ -284,6 +304,39 @@ describe('collectPackages', () => {
     const files = [write('node_modules/a/index.js', ''), write('node_modules/b/index.js', '')];
     const { errors } = collectPackages(files, { overrides: [], exclude: () => false });
     assert.equal(errors.length, 2);
+  });
+});
+
+describe('pkgBundleInputs', () => {
+  it('reads the lists of bundled files that package.json names', () => {
+    pkg('app', {
+      name: 'app',
+      version: '1.0.0',
+      thirdPartyNotices: { bundleInputs: ['built/inputs.txt'] },
+    });
+    write('app/built/inputs.txt', '../node_modules/a/index.js\nsrc/view.js\n');
+    assert.deepEqual(pkgBundleInputs(path.join(root, 'app/built/cli.js')), {
+      files: [path.join(root, 'node_modules/a/index.js'), path.join(root, 'app/src/view.js')],
+      errors: [],
+    });
+  });
+
+  it('reports a missing list', () => {
+    pkg('app', {
+      name: 'app',
+      version: '1.0.0',
+      thirdPartyNotices: { bundleInputs: ['built/inputs.txt'] },
+    });
+    const { errors } = pkgBundleInputs(path.join(root, 'app/built/cli.js'));
+    assert.match(errors[0], /built\/inputs\.txt is missing/);
+  });
+
+  it('finds nothing when package.json names no lists', () => {
+    pkg('app', { name: 'app', version: '1.0.0' });
+    assert.deepEqual(pkgBundleInputs(path.join(root, 'app/built/cli.js')), {
+      files: [],
+      errors: [],
+    });
   });
 });
 

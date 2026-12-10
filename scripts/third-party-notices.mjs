@@ -20,7 +20,12 @@
 //   --pkg         the entry point of a native binary built with pkg, using the
 //                 pkg configuration in the package.json around it. The files
 //                 come from pkg's own walker, so they're exactly those pkg
-//                 would pack.
+//                 would pack. Node.js and pkg's own code, which pkg also
+//                 builds into the binary, are covered too, and so is the code
+//                 bundled into what it packs, which the walker can't see into:
+//                 the package.json can list the --files-from style lists of
+//                 those bundles' inputs, relative to the package, as
+//                 thirdPartyNotices.bundleInputs.
 //   --package     a package directory to cover as it is.
 // Each file belongs to the innermost package around it.
 // Code from this repository's own workspaces is not third-party and is left
@@ -35,7 +40,7 @@
 // license is not in ALLOWED_LICENSES or its license text can't be found. Fix
 // the latter with an entry in OVERRIDES.
 
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -69,7 +74,9 @@ export const ALLOWED_LICENSES = new Set([
 //   license    the SPDX expression to use instead of the declared one
 //   copyright  the copyright line to fill into the license's template (from
 //              scripts/license-templates) when the package ships no license
-//              file
+//              file. Templates with no place for it, like Apache-2.0's, get
+//              it on top. null uses the template as it is, for a license that
+//              needs no copyright line (CC0-1.0).
 //   sources    where to find more of the source, listed after the npm
 //              tarball, for code that is generated from sources the tarball
 //              doesn't contain
@@ -106,6 +113,90 @@ export const OVERRIDES = [
     // repository (https://github.com/mermaid-js/mermaid/blob/v10.9.8/LICENSE).
     name: 'mermaid',
     copyright: 'Copyright (c) 2014 - 2022 Knut Sveidqvist',
+  },
+
+  // The rest ship in the native binaries.
+  {
+    // Ships no license file. The text is the MIT license in the cfworker
+    // repository
+    // (https://github.com/cfworker/cfworker/blob/%40cfworker%2Fjson-schema%404.1.7/LICENSE.md).
+    name: '@cfworker/json-schema',
+    copyright: 'Copyright (c) 2020 Jeremy Danyow',
+  },
+  {
+    // Declares "BSD", and ships the BSD-3-Clause license.
+    name: 'gitconfiglocal',
+    license: 'BSD-3-Clause',
+  },
+  {
+    // Ship no license file. Their READMEs end with the MIT license
+    // (https://github.com/TooTallNate/node-agent-base/blob/6.0.2/README.md,
+    // https://github.com/TooTallNate/node-https-proxy-agent/blob/5.0.1/README.md).
+    name: /^(agent-base|https-proxy-agent)$/,
+    copyright: 'Copyright (c) 2013 Nathan Rajlich <nathan@tootallnate.net>',
+  },
+  {
+    // Ships no license file. Its README ends with the MIT license
+    // (https://github.com/joyent/node-assert-plus/blob/v1.0.0/README.md).
+    name: 'assert-plus',
+    copyright: 'Copyright (c) 2012 Mark Cavage',
+  },
+  {
+    // Ships no license file. The text is the MIT license in the repository
+    // (https://github.com/mikehall314/es6-promisify/blob/master/LICENSE).
+    name: 'es6-promisify',
+    copyright: 'Copyright (c) 2014 Mike Hall',
+  },
+  {
+    // Ships no license file. The text is the MIT license in the repository
+    // (https://github.com/dqbd/tiktoken/blob/js-tiktoken@1.0.18/LICENSE).
+    name: 'js-tiktoken',
+    copyright: 'Copyright (c) 2022 OpenAI, Shantanu Jain',
+  },
+  {
+    // Ships no license file. The text is the MIT license in the repository
+    // (https://github.com/langchain-ai/langsmith-sdk/blob/v0.1.42/LICENSE).
+    name: 'langsmith',
+    copyright: 'Copyright (c) 2023 LangChain',
+  },
+  {
+    // Ships no license file. The text is the MIT license in the repository
+    // (https://github.com/nodable/val-parsers/blob/main/LICENSE).
+    name: '@nodable/entities',
+    copyright: 'Copyright (c) 2026 Nodable',
+  },
+  {
+    // Ship no license file. The repository's LICENSE is the Apache License
+    // with no copyright line of its own
+    // (https://github.com/puppeteer/puppeteer/blob/puppeteer-v19.7.5/LICENSE);
+    // this one spans the years in the headers of its sources.
+    name: /^puppeteer(-core)?$/,
+    copyright: 'Copyright 2017-2023 Google Inc.',
+  },
+  {
+    // Ships no license file. The text is the ISC license in the repository
+    // (https://github.com/isaacs/rimraf/blob/v4.4.0/LICENSE).
+    name: 'rimraf',
+    copyright: 'Copyright (c) 2011-2023 Isaac Z. Schlueter and Contributors',
+  },
+  {
+    // Ships no license file. The text is the MIT license in the repository
+    // (https://github.com/nodejs/undici/blob/v5.26.5/LICENSE). Some copies
+    // installed here have it, some don't.
+    name: 'undici-types',
+    copyright: 'Copyright (c) Matteo Collina and Undici contributors',
+  },
+  {
+    // Ships no license file. Its data comes from the SPDX specification,
+    // which its README quotes as licensed under CC-BY-3.0 with this notice.
+    name: 'spdx-exceptions',
+    copyright: 'Copyright © 2010-2015 Linux Foundation and its Contributors',
+  },
+  {
+    // Ships no license file. CC0-1.0 is a public domain dedication, and names
+    // no copyright holder.
+    name: 'spdx-license-ids',
+    copyright: null,
   },
 ];
 
@@ -224,7 +315,11 @@ export function npmSource(name, version) {
 
 function fillTemplate(license, copyright) {
   const template = readIfExists(path.join(TEMPLATES, `${license}.txt`));
-  return template?.replace(/^.*<copyright holders>.*$/m, copyright);
+  const placeholder = /^.*<copyright holders>.*$/m;
+  if (!template || (copyright === null && placeholder.test(template))) return undefined;
+  if (copyright === null) return template;
+  if (placeholder.test(template)) return template.replace(placeholder, copyright);
+  return `${copyright}\n\n${template}`;
 }
 
 // Gather what the notices need to say about the package in `dir`. Problems are
@@ -257,10 +352,10 @@ export function describePackage(dir, overrides = OVERRIDES) {
     .sort();
   const read = (f) => readFileSync(path.join(dir, f), 'utf8');
   const texts = files.filter((f) => LICENSE_FILE.test(f)).map(read);
-  if (texts.length === 0 && override?.copyright && chosen) {
+  if (texts.length === 0 && override && 'copyright' in override && chosen) {
     const text = fillTemplate(chosen, override.copyright);
     if (text) texts.push(text);
-    else errors.push(`${id}: no template in scripts/license-templates for ${chosen}`);
+    else errors.push(`${id}: no usable template in scripts/license-templates for ${chosen}`);
   }
   if (texts.length === 0 && errors.length === 0)
     errors.push(`${id}: no license file; add an entry to OVERRIDES`);
@@ -324,6 +419,79 @@ export async function pkgFiles(entryPoint) {
   if (!files.includes(entryPoint))
     throw new Error(`pkg's walker didn't pack the entry point ${entryPoint}; has pkg changed?`);
   return files;
+}
+
+// The source files bundled into the files pkg packs from the package around
+// `entryPoint`, from the lists its package.json names in
+// thirdPartyNotices.bundleInputs (for cli, written by esbuild.html.ts).
+export function pkgBundleInputs(entryPoint) {
+  const dir = findPackageDir(path.resolve(entryPoint));
+  const lists = readManifest(dir).thirdPartyNotices?.bundleInputs ?? [];
+  const files = [];
+  const errors = [];
+  for (const list of lists) {
+    const file = path.join(dir, list);
+    // Missing, it would leave the bundled code out of the notices unnoticed.
+    if (existsSync(file)) files.push(...readFileList(file, dir));
+    else errors.push(`${file} is missing; build the package first`);
+  }
+  return { files, errors };
+}
+
+// What pkg adds to a binary besides the files it packs: Node.js, as built by
+// pkg-fetch with its patches, and pkg's own code that starts the application.
+// Returns the pkg and pkg-fetch packages, and Node's license (which also
+// covers V8, OpenSSL, ICU and the other libraries Node bundles), fetched for
+// the exact version pkg-fetch provides for the package's pkg.targets.
+export async function pkgRuntime(entryPoint) {
+  const configPath = path.join(findPackageDir(path.resolve(entryPoint)), 'package.json');
+  const pkgDir = path.dirname(createRequire(configPath).resolve('@yao-pkg/pkg/package.json'));
+  const fetchDir = path.dirname(
+    createRequire(path.join(pkgDir, 'package.json')).resolve('@yao-pkg/pkg-fetch/package.json')
+  );
+  const pkgFetch = createRequire(path.join(fetchDir, 'package.json'))(fetchDir);
+
+  const { targets } = JSON.parse(readFileSync(configPath, 'utf8')).pkg;
+  const ranges = [...new Set(targets.map((t) => t.split('-')[0]))];
+  if (ranges.length !== 1)
+    throw new Error(`pkg.targets mix Node versions (${ranges.join(', ')}); expected one`);
+  const version = pkgFetch.getNodeVersion(ranges[0]);
+
+  // Cached, so that a build doesn't need the network for it twice (pkg
+  // caches the Node.js binary itself the same way).
+  const cached = path.join(
+    ROOT,
+    'node_modules',
+    '.cache',
+    'third-party-notices',
+    `node-${version}-LICENSE`
+  );
+  let license = readIfExists(cached);
+  if (!license) {
+    const url = `https://raw.githubusercontent.com/nodejs/node/${version}/LICENSE`;
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`can't fetch ${url}: ${response.status}`);
+    license = await response.text();
+    mkdirSync(path.dirname(cached), { recursive: true });
+    writeFileSync(cached, license);
+  }
+
+  const fetchVersion = readManifest(fetchDir).version;
+  const patches = JSON.parse(readFileSync(path.join(fetchDir, 'patches', 'patches.json'), 'utf8'))[
+    version
+  ];
+  const changes = (patches ?? []).map(
+    (patch) => `https://github.com/yao-pkg/pkg-fetch/blob/v${fetchVersion}/patches/${patch}`
+  );
+  const heading = [
+    `Node.js ${version.slice(1)}, the runtime built into this executable, as built by`,
+    `@yao-pkg/pkg-fetch ${fetchVersion}.`,
+    `  Source: https://nodejs.org/dist/${version}/node-${version}.tar.gz`,
+    ...changes.map((c) => `  Changes: ${c}`),
+    '',
+    'Its license, which includes those of the libraries Node.js bundles:',
+  ].join('\n');
+  return { dirs: [pkgDir, fetchDir], appendix: { heading, text: license, preformatted: true } };
 }
 
 // The packages that the given bundled files come from. A package.json on its
@@ -428,12 +596,21 @@ export function renderNotices(title, packages, appendices = []) {
     );
     lines.push(text.replace(/\r\n?/g, '\n').trimEnd());
   }
-  for (const { heading, text } of appendices) {
+  for (const { heading, text, preformatted } of appendices) {
     lines.push('', RULE, '');
-    if (heading) lines.push(...wrap(heading), '');
+    if (heading) lines.push(...(preformatted ? heading.split('\n') : wrap(heading)), '');
     lines.push(text.replace(/\r\n?/g, '\n').trimEnd());
   }
   return lines.join('\n') + '\n';
+}
+
+// A list of files, one per line, relative to `base`. `list` is a path or a
+// file descriptor.
+function readFileList(list, base) {
+  return readFileSync(list, 'utf8')
+    .split('\n')
+    .filter(Boolean)
+    .map((f) => path.resolve(base, f));
 }
 
 async function main() {
@@ -460,19 +637,19 @@ async function main() {
   const dirs = values.package.map((dir) => path.resolve(dir));
   const errors = [];
   if (values['files-from']) {
-    const list = readFileSync(values['files-from'] === '-' ? 0 : values['files-from'], 'utf8');
-    const files = list
-      .split('\n')
-      .filter(Boolean)
-      .map((f) => path.resolve(values.base, f));
-    const found = packagesOf(files);
+    const list = values['files-from'] === '-' ? 0 : values['files-from'];
+    const found = packagesOf(readFileList(list, values.base));
     dirs.push(...found.dirs);
     errors.push(...found.errors);
   }
+  const runtime = [];
   if (values.pkg) {
-    const found = packagesOf(await pkgFiles(values.pkg));
-    dirs.push(...found.dirs);
-    errors.push(...found.errors);
+    const bundled = pkgBundleInputs(values.pkg);
+    const found = packagesOf([...(await pkgFiles(values.pkg)), ...bundled.files]);
+    const { dirs: pkgDirs, appendix } = await pkgRuntime(values.pkg);
+    dirs.push(...found.dirs, ...pkgDirs);
+    errors.push(...bundled.errors, ...found.errors);
+    runtime.push(appendix);
   }
   const { packages, appendices, errors: packageErrors } = describePackages(dirs);
   errors.push(...packageErrors);
@@ -482,7 +659,7 @@ async function main() {
     process.exit(1);
   }
   for (const file of values.append) appendices.push({ text: readFileSync(file, 'utf8') });
-  writeFileSync(values.out, renderNotices(values.title, packages, appendices));
+  writeFileSync(values.out, renderNotices(values.title, packages, [...runtime, ...appendices]));
   console.log(`Wrote the license notices for ${packages.length} packages to ${values.out}`);
 }
 

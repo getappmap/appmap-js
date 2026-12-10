@@ -1,4 +1,5 @@
 import { spawnSync } from 'child_process';
+import { writeFileSync } from 'fs';
 import path from 'path';
 import esbuild from 'esbuild';
 import { htmlPlugin } from '@craftamap/esbuild-plugin-html';
@@ -193,6 +194,13 @@ export const BROWSER_BUILDS: esbuild.BuildOptions[] = [
 // bundled: most of it comes from devDependencies.
 const NOTICES_SCRIPT = path.resolve(__dirname, '../../scripts/third-party-notices.mjs');
 
+// The bundled source files, relative to this package. The native binary
+// carries the bundles too, and package.json names this list in
+// thirdPartyNotices.bundleInputs, so that the binary's notices cover them in
+// one list with everything else. It's a build input, not part of the npm
+// package (see `files` in package.json).
+export const BUNDLE_INPUTS = 'built/html-inputs.txt';
+
 function writeNotices(results: esbuild.BuildResult[]): void {
   // Skip esbuild's virtual modules, such as `(disabled):fs` (a module the
   // browser field maps to an empty stub) and `<define:process.env>`: they
@@ -202,6 +210,7 @@ function writeNotices(results: esbuild.BuildResult[]): void {
       .flatMap((r) => Object.keys(r.metafile?.inputs ?? {}))
       .filter((input) => !/^(\(disabled\):|<)/.test(input))
   );
+  writeFileSync(BUNDLE_INPUTS, [...inputs].sort().join('\n') + '\n');
   const { status } = spawnSync(
     process.execPath,
     [
@@ -211,9 +220,9 @@ function writeNotices(results: esbuild.BuildResult[]): void {
       '--out',
       'built/html/THIRD_PARTY_NOTICES.txt',
       '--files-from',
-      '-',
+      BUNDLE_INPUTS,
     ],
-    { input: [...inputs].join('\n'), stdio: ['pipe', 'inherit', 'inherit'] }
+    { stdio: 'inherit' }
   );
   if (status !== 0) process.exit(status ?? 1);
 }

@@ -10,29 +10,38 @@ export const builder = (args: yargs.Argv) => args;
 const PACKAGE_ROOT = path.join(__dirname, '..', '..');
 
 // AppMap's own license: MIT, with the Commons Clause.
-export const OWN_LICENSE = path.join(PACKAGE_ROOT, 'LICENSE.txt');
+const OWN_LICENSE = 'LICENSE.txt';
 
 // Written by the build of the web views (esbuild.html.ts), which bundle
 // third-party code.
-export const WEB_VIEW_NOTICES = path.join(PACKAGE_ROOT, 'built', 'html', 'THIRD_PARTY_NOTICES.txt');
+const WEB_VIEW_NOTICES = path.join('built', 'html', 'THIRD_PARTY_NOTICES.txt');
+
+// Written by bin/build-native, and packed into the native binary. They cover
+// everything in it: the dependencies, the web views, and Node.js itself.
+const BINARY_NOTICES = path.join('release', 'THIRD_PARTY_NOTICES.txt');
+
+const RULE = `\n${'='.repeat(78)}\n\n`;
 
 // npm installs the runtime dependencies as separate packages, and each of
 // them carries its own license, so the only notices to print are those of
 // the code bundled into the web views. Say so first, where a reader paging
 // through the notices sees it.
-export const INSTALLED_DEPENDENCIES_NOTE = `
-${'='.repeat(78)}
-
+export const INSTALLED_DEPENDENCIES_NOTE = `\
 The third-party software that AppMap uses is installed alongside it as
 separate packages, in node_modules, each with its own license. The notices
 below cover the third-party code bundled into AppMap's web views.
 
 `;
 
-export function printNotices(ownLicense = OWN_LICENSE, noticesFile = WEB_VIEW_NOTICES): void {
-  process.stdout.write(readFileSync(ownLicense, 'utf8'));
-  process.stdout.write(INSTALLED_DEPENDENCIES_NOTE);
-  process.stdout.write(readFileSync(noticesFile, 'utf8'));
+// pkg sets process.pkg in the binaries it builds.
+const IN_BINARY = 'pkg' in process;
+
+export function printNotices(inBinary = IN_BINARY, root = PACKAGE_ROOT): void {
+  process.stdout.write(readFileSync(path.join(root, OWN_LICENSE), 'utf8'));
+  process.stdout.write(RULE);
+  if (!inBinary) process.stdout.write(INSTALLED_DEPENDENCIES_NOTE);
+  const notices = inBinary ? BINARY_NOTICES : WEB_VIEW_NOTICES;
+  process.stdout.write(readFileSync(path.join(root, notices), 'utf8'));
 }
 
 export const handler = (): void => {
