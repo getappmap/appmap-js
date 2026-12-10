@@ -4,7 +4,7 @@
 // current platform, with pkg. Shared by packages/cli and packages/scanner
 // (whose bin/build-native is a symlink to this file).
 //
-//   build-native [--check-only] [OS [ARCH]]
+//   build-native [--check-only] [--compress METHOD] [OS [ARCH]]
 //
 // OS and ARCH are pkg's names (linux, macos, win; x64, arm64). They are
 // optional and only asserted against the current platform: cross-platform
@@ -17,6 +17,11 @@
 // Before building, checks that the native addons will load in the binary (see
 // checkNativeAbi below). With --check-only it stops there, which lets
 // `yarn build-native` fail fast before spending time on `yarn build`.
+//
+// --compress picks how pkg compresses the files it packs: Brotli (the
+// default, used for releases), GZip, Zstd or None. Brotli makes the binaries
+// about 40% smaller, but makes the build take minutes rather than seconds, so
+// for local testing `yarn build-native --compress None` is much quicker.
 //
 // The pkg target comes from the package's pkg.targets, which is therefore the
 // single place the supported platforms and the Node version are declared.
@@ -32,6 +37,7 @@ const hostArch = process.arch;
 const { values: options, positionals } = parseArgs({
   options: {
     'check-only': { type: 'boolean', default: false },
+    compress: { type: 'string', default: 'Brotli' },
   },
   allowPositionals: true,
 });
@@ -152,7 +158,7 @@ const args = [
   '--config',
   'package.json',
   '--compress',
-  'Brotli',
+  options.compress,
   '--no-native-build',
   '--no-bytecode',
   '--public-packages',
