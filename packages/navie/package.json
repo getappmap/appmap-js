@@ -11,7 +11,8 @@
   "types": "dist/index.d.ts",
   "files": [
     "dist",
-    "vendor"
+    "vendor",
+    "THIRD_PARTY_NOTICES.txt"
   ],
   "scripts": {
     "build": "tsc --project tsconfig.build.json",
