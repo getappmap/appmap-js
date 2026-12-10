@@ -32,20 +32,25 @@ jobs:
 
           # Match scanner tags: @appland/scanner-v<digit>
           if [[ "$ref" =~ refs/tags/@appland/scanner-v[0-9] ]]; then
-            echo "name=scanner" >> $GITHUB_OUTPUT
-            echo "dir=packages/scanner" >> $GITHUB_OUTPUT
+            name=scanner
+            dir=packages/scanner
           # Match appmap tags: @appland/appmap-v<digit> (not appmap-<something>-v)
           elif [[ "$ref" =~ refs/tags/@appland/appmap-v[0-9] ]]; then
-            echo "name=appmap" >> $GITHUB_OUTPUT
-            echo "dir=packages/cli" >> $GITHUB_OUTPUT
+            name=appmap
+            dir=packages/cli
           # For PR builds with label, default to appmap
           elif [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            echo "name=appmap" >> $GITHUB_OUTPUT
-            echo "dir=packages/cli" >> $GITHUB_OUTPUT
+            name=appmap
+            dir=packages/cli
           else
             echo "ERROR: Tag does not match expected pattern" >&2
             exit 1
           fi
+
+          {
+            echo "name=$name"
+            echo "dir=$dir"
+          } >> "$GITHUB_OUTPUT"
 
   sync-builder:
     needs: setup
@@ -61,7 +66,7 @@ jobs:
 
       - name: Calculate Dockerfile SHA
         id: calc_sha
-        run: echo "sha=$(sha256sum ci/Dockerfile.build | cut -d' ' -f1)" >> $GITHUB_OUTPUT
+        run: echo "sha=$(sha256sum ci/Dockerfile.build | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - name: Login to GHCR
         uses: docker/login-action@v4
@@ -221,9 +226,9 @@ jobs:
       - name: Sign and notarize binary
         continue-on-error: ${{ github.ref_type != 'tag' }}
         run: |
-          ${GITHUB_WORKSPACE}/bin/presign
-          ${GITHUB_WORKSPACE}/bin/sign ${{ needs.setup.outputs.package_dir }}/release/${{ needs.setup.outputs.package_name }}-macos-x64
-          ${GITHUB_WORKSPACE}/bin/notarize ${{ needs.setup.outputs.package_dir }}/release/${{ needs.setup.outputs.package_name }}-macos-x64
+          "${GITHUB_WORKSPACE}/bin/presign"
+          "${GITHUB_WORKSPACE}/bin/sign" "${{ needs.setup.outputs.package_dir }}/release/${{ needs.setup.outputs.package_name }}-macos-x64"
+          "${GITHUB_WORKSPACE}/bin/notarize" "${{ needs.setup.outputs.package_dir }}/release/${{ needs.setup.outputs.package_name }}-macos-x64"
 
       - name: Publish artifact
         uses: actions/upload-artifact@v6
@@ -265,9 +270,9 @@ jobs:
       - name: Sign and notarize binary
         continue-on-error: ${{ github.ref_type != 'tag' }}
         run: |
-          ${GITHUB_WORKSPACE}/bin/presign
-          ${GITHUB_WORKSPACE}/bin/sign ${{ needs.setup.outputs.package_dir }}/release/${{ needs.setup.outputs.package_name }}-macos-arm64
-          ${GITHUB_WORKSPACE}/bin/notarize ${{ needs.setup.outputs.package_dir }}/release/${{ needs.setup.outputs.package_name }}-macos-arm64
+          "${GITHUB_WORKSPACE}/bin/presign"
+          "${GITHUB_WORKSPACE}/bin/sign" "${{ needs.setup.outputs.package_dir }}/release/${{ needs.setup.outputs.package_name }}-macos-arm64"
+          "${GITHUB_WORKSPACE}/bin/notarize" "${{ needs.setup.outputs.package_dir }}/release/${{ needs.setup.outputs.package_name }}-macos-arm64"
 
       - name: Publish artifact
         uses: actions/upload-artifact@v6
