@@ -1,3 +1,5 @@
+import { spawnSync } from 'child_process';
+import path from 'path';
 import esbuild from 'esbuild';
 import { htmlPlugin } from '@craftamap/esbuild-plugin-html';
 
@@ -185,11 +187,40 @@ export const BROWSER_BUILDS: esbuild.BuildOptions[] = [
   ),
 ];
 
+// The bundles inline third-party code, and the package doesn't otherwise
+// carry its licenses (npm installs only the runtime dependencies), so write
+// their notices next to them. They're generated from what esbuild actually
+// bundled: most of it comes from devDependencies.
+const NOTICES_SCRIPT = path.resolve(__dirname, '../../scripts/third-party-notices.mjs');
+
+function writeNotices(results: esbuild.BuildResult[]): void {
+  // Skip esbuild's virtual modules, such as `(disabled):fs` (a module the
+  // browser field maps to an empty stub) and `<define:process.env>`: they
+  // hold no package code, and their names aren't paths.
+  const inputs = new Set(
+    results
+      .flatMap((r) => Object.keys(r.metafile?.inputs ?? {}))
+      .filter((input) => !/^(\(disabled\):|<)/.test(input))
+  );
+  const { status } = spawnSync(
+    process.execPath,
+    [
+      NOTICES_SCRIPT,
+      '--title',
+      'the AppMap web views in @appland/appmap',
+      '--out',
+      'built/html/THIRD_PARTY_NOTICES.txt',
+      '--files-from',
+      '-',
+    ],
+    { input: [...inputs].join('\n'), stdio: ['pipe', 'inherit', 'inherit'] }
+  );
+  if (status !== 0) process.exit(status ?? 1);
+}
+
 if (require.main === module) {
-  for (const options of BROWSER_BUILDS) {
-    esbuild.build(options).catch((err) => {
-      console.warn(err);
-      process.exit(1);
-    });
-  }
+  Promise.all(BROWSER_BUILDS.map((options) => esbuild.build(options))).then(writeNotices, (err) => {
+    console.warn(err);
+    process.exit(1);
+  });
 }
