@@ -1,3 +1,10 @@
+# [@appland/search-v1.3.2](https://github.com/getappmap/appmap-js/compare/@appland/search-v1.3.1...@appland/search-v1.3.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **search:** Declare the debug, uuid and langchain dependencies ([44c07a2](https://github.com/getappmap/appmap-js/commit/44c07a2eae2b8de40d593ff8767684ffcca21386))
+
 # [@appland/search-v1.3.1](https://github.com/getappmap/appmap-js/compare/@appland/search-v1.3.0...@appland/search-v1.3.1) (2026-12-07)
 
 
