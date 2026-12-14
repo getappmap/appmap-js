@@ -1,7 +1,7 @@
 ---
 layout: docs
 title: Docs - Guides
-description: "Learn how to manage large AppMap Diagrams effectively. Discover tips to handle AppMap Data over 10 MB and 200 MB in size, focusing on optimizing AppMap Data for better interpretation and performance."
+description: "How to work with large AppMap Diagrams: tips for AppMap Data over 10 MB and 200 MB, and how to trim recordings so they stay readable."
 guides: true
 name: Handling Large AppMap Diagrams
 step: 4

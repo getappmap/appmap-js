@@ -21,7 +21,7 @@ redirect_from: [/docs/using-navie-ai/using-navie.html#how-to-open-navie, /docs/n
 
 You can open Navie in the VSCode sidebar by expanding (if necessary) the Navie section and selecting the `New Navie Chat` button.
 
-<img class="video-screenshot" src="/assets/img/product/navie-sidebar.png"/>
+<img alt="Navie sidebar" class="video-screenshot" src="/assets/img/product/navie-sidebar.png"/>
 
 ### Via the VS Code Command Palette <!-- omit in toc -->
 
@@ -36,7 +36,7 @@ Search for `AppMap Navie` to open a chat, or `AppMap Review` to start a code rev
 
 Finally you can open Navie by selecting a block of text and using the lightbulb to ask Navie about your code.
 
-<img class="video-screenshot" src="/assets/img/product/lightbulb.webp"/>
+<img alt="Lightbulb" class="video-screenshot" src="/assets/img/product/lightbulb.webp"/>
 
 ## In JetBrains
 
@@ -44,28 +44,28 @@ Finally you can open Navie by selecting a block of text and using the lightbulb 
 
 You can open the AppMap plugin in your sidebar.
 
-<img class="video-screenshot" src="/assets/img/product/appmap-sidebar.webp"/>
+<img alt="AppMap sidebar" class="video-screenshot" src="/assets/img/product/appmap-sidebar.webp"/>
 
 Then select `New Navie Chat` from Navie menu option.
 
-<img class="video-screenshot" src="/assets/img/product/jetbrains-navie-sidebar.png"/>
+<img alt="JetBrains Navie sidebar" class="video-screenshot" src="/assets/img/product/jetbrains-navie-sidebar.png"/>
 
 ### Via the JetBrains Tools menu option <!-- omit in toc -->
 
 You can open Navie by clicking on the JetBrains menu option `Tools` -> `AppMap`. From there you can select `Explain with AppMap Navie`
 
-<img class="video-screenshot" src="/assets/img/product/tools-appmap-vscode.webp"/>
+<img alt="Tools AppMap VS Code" class="video-screenshot" src="/assets/img/product/tools-appmap-vscode.webp"/>
 
 AppMap Navie will open as a new tab in your JetBrains editor.
 
-<img class="video-screenshot" src="/assets/img/product/ask-navie-vscode-window.webp"/>
+<img alt="Ask Navie VS Code window" class="video-screenshot" src="/assets/img/product/ask-navie-vscode-window.webp"/>
 
 ## From within an AppMap Diagram
 
 Normally when asking Navie about your application, AppMap will search through the AppMap Data to find the ones that are most relevant to your question. You can target your question more specifically to an AppMap, representing a test case, API call, or other interaction by clicking the "Ask Navie" box on any AppMap you open.
 
-<img class="video-screenshot" src="/assets/img/product/ask-navie-about-a-map.webp"/>
+<img alt="Ask Navie about a map" class="video-screenshot" src="/assets/img/product/ask-navie-about-a-map.webp"/>
 
 **NOTE**: When you "Ask Navie from within an AppMap your questions' context will only include the single AppMap. You can opt to search the entire workspace by selecting the option to "Include the whole workspace".
 
-<img class="video-screenshot" src="/assets/img/product/ask-single-map.webp"/>
+<img alt="Ask single map" class="video-screenshot" src="/assets/img/product/ask-single-map.webp"/>

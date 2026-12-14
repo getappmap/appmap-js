@@ -1,7 +1,7 @@
 ---
 layout: docs
 title: Docs - Guides
-description: "Configure AppMap Analysis by customizing checks for flexible rule options. Understand findings and their properties for effective analysis."
+description: "How to read and use AppMap diagrams in your code editor: sequence diagrams, dependency maps, trace views, flame graphs and more."
 guides: true
 toc: true
 name: Using AppMap Diagrams
@@ -57,7 +57,7 @@ Filter out items such as unlabeled code, specific classes or packages, external 
 
 Includes the frequency of specific function calls and the size represented within the AppMap.  This is helpful when [handling large AppMap Diagrams](/docs/reference/guides/handling-large-appmap-diagrams) and to reduce their size. 
 
-<img src="/assets/img/docs/appmap-stats.webp"/>
+<img alt="AppMap stats" src="/assets/img/docs/appmap-stats.webp"/>
 
 #### Expand and Collapse the Depth of Sequence Diagrams
 

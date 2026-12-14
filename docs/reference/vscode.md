@@ -1,7 +1,7 @@
 ---
 layout: docs
 title: Docs - Reference
-description: "Explore AppMap features in Visual Studio Code: AppMap panel, runtime analysis, code objects, Java integration, extension actions, remote recording, OpenAPI generation."
+description: "AppMap in VS Code: the AppMap panel, runtime analysis, code objects, Java support, remote recording and OpenAPI generation."
 toc: true
 reference: true
 name: AppMap for Visual Studio Code
@@ -68,7 +68,7 @@ Reload your VS Code for the changes to take effect.
 
 After reloading you can confirm the model is configured correctly in the Navie Chat window.
 
-<img class="video-screenshot" src="/assets/img/product/navie-confirm-ui-vscode.webp"/>
+<img alt="Navie confirm UI VS Code" class="video-screenshot" src="/assets/img/product/navie-confirm-ui-vscode.webp"/>
 
 ## AppMap panel
 
@@ -107,19 +107,19 @@ Installing the AppMap VC Code plugin adds a default [Launch Configuration](https
 
 To run your tests with AppMap enabled, navigate to the `Testing` section of VS Code in the left hand menu icons. If your project has tests you will see them listed in the following screen. From here, click on the `Run Tests` icon, highlighted in the screenshot below. This will kick off your test cases with the AppMap libraries installed and enabled.
 
-<img class="video-screenshot" src="/assets/img/vscode-run-with-tests.webp"/>
+<img alt="VS Code run with tests" class="video-screenshot" src="/assets/img/vscode-run-with-tests.webp"/>
 
 To run your application with AppMap enabled, navigate to the `Run and Debug` section of VS Code in the left hand menu icons. You will see a new launch configuration in the in the drop down which says `Run with AppMap` alongside any other launch configurations for your project. With the `Run with AppMap` launch configuration select click on the "Play" icon, highlighted in the screenshot below. This will start your application with the AppMap libraries installed and enabled. You can now interact with your application to generate [request recordings](/docs/reference/appmap-java.html#requests-recording) or use [remote recording](#remote-recording).
 
-<img class="video-screenshot" src="/assets/img/vscode-run-with-appmap.webp"/>
+<img alt="VS Code run with AppMap" class="video-screenshot" src="/assets/img/vscode-run-with-appmap.webp"/>
 
 After installing the VS Code AppMap extension for your Java project, you will notice a new launch configuration in the `.vscode` directory in your project.
 
-<img class="video-screenshot" src="/assets/img/docs/vscode-launch-configuration.webp"/>
+<img alt="VS Code launch configuration" class="video-screenshot" src="/assets/img/docs/vscode-launch-configuration.webp"/>
 
 Next, click on the "Run and Debug" menu option in the left hand column of VS Code
 
-<img class="video-screenshot" src="/assets/img/docs/vscode-run-and-debug.png"/>
+<img alt="VS Code run and debug" class="video-screenshot" src="/assets/img/docs/vscode-run-and-debug.png"/>
 
 Clicking on the "Play" button next to the "Run with AppMap" launch configuration will start your Java application with the necessary AppMap configuration flags enabled by default.
 

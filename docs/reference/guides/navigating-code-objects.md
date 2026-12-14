@@ -30,7 +30,7 @@ In this view, we collect all the different code functions and  HTTP server reque
 
 There are three sections to the Code Objects view. The first section is the Code view, this will show packages, classes, and functions, it will show the framework code as well as my code, essentially everything present within your AppMap Diagrams. We can click on a function to navigate directly to the code. In this example, I’ll navigate to my Application controllers, and view the Microposts controller. This will take me directly to the code for this function. This is a great way to see more comprehensively what you have across your code base. 
 
-<img class="video-screenshot" src="/assets/img/docs/first-fifteen-minutes/code-objects-view.webp"/>
+<img alt="Code objects view" class="video-screenshot" src="/assets/img/docs/first-fifteen-minutes/code-objects-view.webp"/>
 
 ## HTTP Routes List
 
@@ -40,7 +40,7 @@ If this route only exists in a single AppMap, you’ll be taken directly to the 
 
 Here is this route, and here it is shown in a trace view, and you’ll see the status code for that is 302 which is a redirect.
 
-<img class="video-screenshot" src="/assets/img/docs/first-fifteen-minutes/code-objects-trace-view.webp"/>
+<img alt="Code objects trace view" class="video-screenshot" src="/assets/img/docs/first-fifteen-minutes/code-objects-trace-view.webp"/>
 
 ## SQL Query List
 
@@ -54,7 +54,7 @@ But it’s more common to simply be navigating within the code itself. So what i
 
 The command “Open code object in AppMap” can be used to find and open all the AppMap Diagrams that contain a particular code object (package, class, or function name).
 
-<img class="video-screenshot" src="/assets/img/docs/first-fifteen-minutes/code-object-command-palette.webp"/>
+<img alt="Code object command palette" class="video-screenshot" src="/assets/img/docs/first-fifteen-minutes/code-object-command-palette.webp"/>
 
 To get here in VS Code open the command palette. 
 

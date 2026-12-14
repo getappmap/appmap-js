@@ -1,7 +1,7 @@
 ---
 layout: docs
 title: Docs - Integrations
-description: "AppMap integration with SwaggerHub automates API documentation directly into SwaggerHub using GitHub Actions. Collaborate on API design, ensuring style, quality, and consistency."
+description: "Publish AppMap-generated API docs to SwaggerHub automatically with GitHub Actions, and keep your API's style and quality consistent."
 integrations: true
 name: SmartBear SwaggerHub
 render_with_liquid: false
@@ -57,19 +57,19 @@ Refer to [this project on GitHub](https://github.com/land-of-apps/rails_tutorial
 
 After your build job completes, you'll see your latest version of your API imported into SwaggerHub. 
 
-<img class="video-screenshot" src="/assets/img/swaggerhub-api.webp"/> 
+<img alt="SwaggerHub API" class="video-screenshot" src="/assets/img/swaggerhub-api.webp"/> 
 
 Next, navigate to your SwaggerHub Portal administration page, select on your project and find the latest release of the uploaded API. 
 
-<img class="video-screenshot" src="/assets/img/swaggerhub-portal-link.webp"/>
+<img alt="SwaggerHub portal link" class="video-screenshot" src="/assets/img/swaggerhub-portal-link.webp"/>
 
 When you are ready to publish this API to your users and customers, simply click the "Link API" button. 
 
-<img class="video-screenshot" src="/assets/img/swaggerhub-publish.webp"/>
+<img alt="SwaggerHub publish" class="video-screenshot" src="/assets/img/swaggerhub-publish.webp"/>
 
 After it's published, you'll see the latest revision now available in your SwaggerHub Portal
 
-<img class="video-screenshot" src="/assets/img/swaggerhub-portal.webp"/>
+<img alt="SwaggerHub portal" class="video-screenshot" src="/assets/img/swaggerhub-portal.webp"/>
 
 ## Disable Deployment when Runtime OpenAPI Diverges from SwaggerHub API
 
@@ -117,4 +117,4 @@ Refer to [this project on GitHub](https://github.com/land-of-apps/rails_tutorial
 
 With this configuration enabled, when a user makes a commit which changes the routes that are NOT currently in the published API spec on SwaggerHub this build will fail and the user will be unable to deploy unless they update the API spec on SwaggerHub or remove the offending changes. 
 
-<img class="video-screenshot" src="/assets/img/swaggerhub-github-build-failure.webp"/>
+<img alt="SwaggerHub GitHub build failure" class="video-screenshot" src="/assets/img/swaggerhub-github-build-failure.webp"/>

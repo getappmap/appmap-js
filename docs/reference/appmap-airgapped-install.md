@@ -85,7 +85,7 @@ Alternatively, you can navigate to [the main releases page](https://github.com/g
 
 Click on the VSIX file to save the file to your local machine.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-1.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-1.webp"/>
 
 ### Download the AppMap JetBrains Plugin (zip)
 
@@ -93,7 +93,7 @@ Alternatively if you are a JetBrains user, navigate to the AppMap GitHub reposit
 
 Download the zip file and save locally.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-1b.webp"/>
+<img alt="Offline install 1b" class="video-screenshot" src="/assets/img/docs/offline-install-1b.webp"/>
 
 ### Download the AppMap Application Binaries
 
@@ -101,13 +101,13 @@ Navigate to the [AppMap application binaries release page](https://github.com/ge
 
 Search within the page for a release with the name “@appland/appmap”.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-2.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-2.webp"/>
 
 <div class="alert alert-info">NOTE: You may need to navigate to page 2 depending on the number of released AppMap binaries.</div>
 
 Click on the “Assets” button to expand all the available AppMap binaries.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-3.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-3.webp"/>
 
 Download the binary that is specific to your computers’ operating system and architecture. Optionally download the sha256 file as well if you wish to validate the files’ integrity on your local machine.
 
@@ -121,11 +121,11 @@ Windows: `Control + Shift + P`
 
 After opening the Command Palette, search for “install from VSIX”
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-5.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-5.webp"/>
 
 In the following window, locate the VSIX you downloaded previously and select that for installation.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-6.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-6.webp"/>
 
 <html lang="en">
 <head>
@@ -154,37 +154,37 @@ In the following window, locate the VSIX you downloaded previously and select th
 
 Open your JetBrains editor, and open the “Settings” page.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-7.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-7.webp"/>
 
 The settings page should look similar to below.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-8.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-8.webp"/>
 
 Search for, or select the “Plugins” option, then select the gear icon and choose “Install Plugin from Disk”
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-9.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-9.webp"/>
 
 Select the path to the zip file you [downloaded in the previous section](#download-the-appmap-jetbrains-plugin-zip).
 
 After selecting the AppMap zip file, click “Accept” for the “Third-Party Plugins Notice”
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-10.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-10.webp"/>
 
 <div class="alert alert-info">Note: After clicking “Accept” to the JetBrains plugin notice you may need to go back to the previous “Install Plugin from Disk” step and repeat to install the plugin.</div>
 
 When the plugin is successfully installed, you will see it in the settings page plugin list.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-11.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-11.webp"/>
 
 If you don’t see it in the list, search for AppMap in the search box to confirm the installation is complete.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-12.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-12.webp"/>
 
 After closing the settings page, the AppMap plugin will open.
 
 AppMap collects anonymous usage stats to improve the product, in the pop up on the bottom of the screen, choose to “Opt out” or simply close the popup to keep these anonymous product analytics enabled.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-13.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-13.webp"/>
 
 <html lang="en">
 <head>
@@ -285,7 +285,7 @@ Navigate to the [AppMap Java releases page](https://github.com/getappmap/appmap-
 
 In the Assets section, download the `appmap-<version>.jar` file and optionally the .asc file if you would like to validate the file integrity on your local machine.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-4.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-4.webp"/>
 
 ### Install the AppMap Java Jar file
 
@@ -317,11 +317,11 @@ After completing the install steps, you can now [configure the LLM provider](/do
 After configuring your chosen LLM provider, follow the [getting started instructions](/docs/using-navie-ai/navie-opening) to open a new Navie chat window.  
 If the AppMap binaries are installed and executable, you should see a new Navie chat window open successfully.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-14.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-14.webp"/>
 
 If the binaries are not installed in the correct location, or are not executable, the AppMap Navie RPC service will be unable to start. In the event that happens, you can click "View output log" (on VS Code) to get more information about the failure. Alternatively, you can navigate to the [Navie logs](#accessing-navie-logs) for more information.
 
-<img class="video-screenshot" src="/assets/img/docs/offline-install-15.webp"/>
+<img alt="Offline install" class="video-screenshot" src="/assets/img/docs/offline-install-15.webp"/>
 
 ### (Optional) Record a Java Application
 

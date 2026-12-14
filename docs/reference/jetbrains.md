@@ -48,13 +48,13 @@ Use the editor to define the relevant environment variables according to the [LL
 
 After reloading you can confirm the model is configured correctly in the Navie Chat window.
 
-<img class="video-screenshot" src="/assets/img/product/navie-confirm-ui-jetbrains.webp"/>
+<img alt="Navie confirm UI JetBrains" class="video-screenshot" src="/assets/img/product/navie-confirm-ui-jetbrains.webp"/>
 
 ## AppMap tool window
 
 The AppMap tool window shows all AppMap Diagrams in your open projects. You can open it from the top level menu (`View -> Tools Windows -> AppMaps`), with an AppMap action or by clicking on its tab in the UI.
 
-<img class="intellij-screenshot" src="/assets/img/intellij-appmap-tool-window.webp"/>
+<img alt="IntelliJ AppMap tool window" class="intellij-screenshot" src="/assets/img/intellij-appmap-tool-window.webp"/>
 
 AppMap tool window actions:
 
@@ -72,11 +72,11 @@ Installing the AppMap JetBrains plugin adds custom buttons and menu options to t
 
 For example, if you right click on your main class file you'll see a new menu item under "More Run/Debug" to `Start with AppMap`. Selecting this option will start your application with the AppMap libraries enabled. From here, you can interact with your application to generate [request recordings](/docs/reference/appmap-java.html#requests-recording) or use [remote recording](#remote-recording)
 
-<img class="intellij-screenshot" src="/assets/img/jetbrains-run-main-with-appmap.webp"/>
+<img alt="JetBrains run main with AppMap" class="intellij-screenshot" src="/assets/img/jetbrains-run-main-with-appmap.webp"/>
 
 You can also use this custom button to run a specific test or group of tests with the `Start with AppMap` option. Similar to above, right click on a single test or a group of tests and use the custom button under "More Run/Debug" to `Start with AppMap`.
 
-<img class="intellij-screenshot" src="/assets/img/jetbrains-run-test-with-appmap.webp"/>
+<img alt="JetBrains run test with AppMap" class="intellij-screenshot" src="/assets/img/jetbrains-run-test-with-appmap.webp"/>
 
 ### "Start with AppMap" button
 
@@ -84,11 +84,11 @@ Use the "Start with AppMap" button to start your run configurations with AppMap 
 
 For JetBrains versions **_2024.1 and earlier_** the "Start with AppMap" button is in the main toolbar.
 
-<img class="intellij-screenshot" src="/assets/img/appmap-icon-in-main-toolbar.png"/>
+<img alt="AppMap icon in main toolbar" class="intellij-screenshot" src="/assets/img/appmap-icon-in-main-toolbar.png"/>
 
 For JetBrains versions **_2024.2 and later_** the "Start with AppMap" button is located in a dropdown menu, accessible by clicking on the vertical dots.
 
-<img class="intellij-screenshot" src="/assets/img/jetbrains-new-ui-dot-menu.png"/>
+<img alt="JetBrains new UI dot menu" class="intellij-screenshot" src="/assets/img/jetbrains-new-ui-dot-menu.png"/>
 
 ### Demo video: Recording AppMap Data from a Java application
 
@@ -99,7 +99,7 @@ For JetBrains versions **_2024.2 and later_** the "Start with AppMap" button is 
 1. [Install the JetBrains plugin](https://plugins.jetbrains.com/plugin/16701-appmap) if you haven't already.
 2. Open your test file in the editor. Each method marked with JUnit's `@Test` annotation will produce an AppMap.
 3. Run the test(s) with AppMap by clicking the icon next to the test class and then selecting "Start with AppMap", or by clicking the AppMap run configuration button:
-   <img class="intellij-screenshot" src="/assets/img/run-config-test.png"/>
+   <img alt="Run config test" class="intellij-screenshot" src="/assets/img/run-config-test.png"/>
 
 #### Disable specific JUnit tests
 
@@ -113,7 +113,7 @@ When you run a Java application with the AppMap agent, [remote recording](/docs/
 1. [Install the JetBrains plugin](https://plugins.jetbrains.com/plugin/16701-appmap) if you haven't already.
 2. Open your application file in the editor.
 3. Run your application with AppMap by clicking the icon next to the main class you wish to run and then selecting "Start with AppMap", or by clicking the AppMap run configuration button:
-   <img class="intellij-screenshot" src="/assets/img/run-config-start.png"/>
+   <img alt="Run config start" class="intellij-screenshot" src="/assets/img/run-config-start.png"/>
 4. With the application running, follow the [remote recording](#remote-recording) instructions below to (starting at step 3) create AppMap Data.
 
 ## Remote recording
@@ -125,13 +125,13 @@ You can make a [remote recording](../recording-methods#remote-recording) from wi
 1. [Install the JetBrains plugin](https://plugins.jetbrains.com/plugin/16701-appmap) if you haven't already.
 2. Start your application with remote recording enabled. For Java, [run your Java application with AppMap](#running-a-java-application-with-appmap). For other languages, consult the [agent reference](/docs/reference) for details.
 3. To start a recording, click the remote recording button, or use the command **Start AppMap recording**.
-   <img class="intellij-screenshot" src="/assets/img/docs/intellij-remote-start.png"/>
+   <img alt="IntelliJ remote start" class="intellij-screenshot" src="/assets/img/docs/intellij-remote-start.png"/>
 4. Enter the URL where your application is running.
-   <img class="intellij-screenshot" src="/assets/img/docs/intellij-remote-url.png"/>
+   <img alt="IntelliJ remote URL" class="intellij-screenshot" src="/assets/img/docs/intellij-remote-url.png"/>
 5. Interact with your app through its UI or API. Then click the button to stop the recording, or use the command **Stop AppMap recording**.
-   <img class="intellij-screenshot" src="/assets/img/docs/intellij-remote-stop.png"/>
+   <img alt="IntelliJ remote stop" class="intellij-screenshot" src="/assets/img/docs/intellij-remote-stop.png"/>
 6. You'll be prompted to save the AppMap to a file, and it will be opened.
-   <img class="intellij-screenshot" src="/assets/img/docs/intellij-remote-save.png"/>
+   <img alt="IntelliJ remote save" class="intellij-screenshot" src="/assets/img/docs/intellij-remote-save.png"/>
 
 For more details about remote recording, see:
 
