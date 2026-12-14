@@ -1,7 +1,7 @@
 ---
 layout: docs
 title: Docs - Integrations
-description: "AppMap integrates with Atlassian Confluence to generate interactive software diagrams from run-time data, enhancing documentation and collaboration on software projects."
+description: "Add interactive AppMap Diagrams, made from runtime data, to Confluence pages so your team can document and discuss how the code works."
 integrations: true
 name: Atlassian Confluence
 step: 1
@@ -23,29 +23,29 @@ Confluence facilitates robust documentation and knowledge sharing. AppMap automa
 ## Add AppMap Diagrams to a Document or Blog Post
 
 1. **Enter Edit Mode:** Click the pencil icon to switch to Edit Mode in Confluence.
-  <img class="video-screenshot" src="/assets/img/enter-edit-mode.png"/> 
+  <img alt="Enter edit mode" class="video-screenshot" src="/assets/img/enter-edit-mode.png"/> 
 
 2. **Attach AppMap File:** Drag and drop the AppMap file from your file system or Finder into the Confluence page.
-  <img class="video-screenshot" src="/assets/img/drag-and-drop-appmap.webp"/> 
+  <img alt="Drag and drop AppMap" class="video-screenshot" src="/assets/img/drag-and-drop-appmap.webp"/> 
 
 3. **Insert AppMap:** Click the plus sign to get the insert menu. Type in and select 'AppMap'.
-  <img class="video-screenshot" src="/assets/img/insert-appmap.webp"/> 
+  <img alt="Insert AppMap" class="video-screenshot" src="/assets/img/insert-appmap.webp"/> 
   A placeholder that looks like this will be added to the page: 
-  <img class="video-screenshot" src="/assets/img/appmap-placeholder-confluence.png"/>
+  <img alt="AppMap placeholder Confluence" class="video-screenshot" src="/assets/img/appmap-placeholder-confluence.png"/>
 
 4. **Choose AppMap:** Click the pencil under the placeholder to open the AppMap options.
-  <img class="video-screenshot" src="/assets/img/edit-menu-confluence.png"/>
+  <img alt="Edit menu Confluence" class="video-screenshot" src="/assets/img/edit-menu-confluence.png"/>
    Select the AppMap you want to display from the dropdown menu and it will render.
-  <img class="video-screenshot" src="/assets/img/select-an-appmap-confluence.webp"/>
+  <img alt="Select an AppMap Confluence" class="video-screenshot" src="/assets/img/select-an-appmap-confluence.webp"/>
     <p class="alert alert-info">  If your AppMap does not render, make sure that you are working on a published document. AppMap Diagrams will not render until the document has been published at least once</p>
 
 5. **Adjust Width (Optional)** The width adjustment controls at the bottom of the AppMap window can be used to view more of the AppMap inline.
-  <img class="video-screenshot" src="/assets/img/width-adjustments-confluence.png"/>
+  <img alt="Width adjustments Confluence" class="video-screenshot" src="/assets/img/width-adjustments-confluence.png"/>
 
 6. **Save Changes:** Click the 'Update' button to apply the changes to your Confluence page.
-  <img class="video-screenshot" src="/assets/img/update-button-confluence.png"/>
+  <img alt="Update button Confluence" class="video-screenshot" src="/assets/img/update-button-confluence.png"/>
 
 7. **Fullscreen Mode (Optional):** Click on the 'full screen' icon in the AppMap use Fullscreen mode.
-  <img class="video-screenshot" src="/assets/img/full-screen-control-confluence.png"/>
+  <img alt="Full screen control Confluence" class="video-screenshot" src="/assets/img/full-screen-control-confluence.png"/>
     <p class="alert alert-info"> If at any point you would like some help, <strong><a href="/slack">join us in Slack</a>!</strong> You'll find the AppMap team there, along with other AppMap users.</p>
 

@@ -26,6 +26,7 @@ redirect_from: [/docs/reference/browser-extension]
 - [License Key Installation](/docs/reference/license-key-install)
 - [Subscription Management](/docs/reference/subscriptions.html)
 - [AppMap Offline Install for Secure Environments](/docs/reference/appmap-airgapped-install)
+- [Telemetry](/docs/reference/telemetry)
 - [Uninstalling AppMap](/docs/reference/uninstalling-appmap)
 
 ## Advanced AppMap Data Management

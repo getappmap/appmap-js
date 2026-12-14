@@ -112,38 +112,10 @@ After setting your `APPMAP_NAVIE_MODEL` with your chosen model reload/restart yo
 
 ## Anthropic (Claude)
 
-### Version A
+You can use Anthropic's Claude models through Anthropic's
+[OpenAI-compatible API](https://docs.anthropic.com/en/api/openai-sdk).
 
-AppMap supports the Anthropic suite of large language models such as Claude Sonnet or Claude Opus.
-
-To use AppMap Navie with Anthropic LLMs you need to generate an API key for your account.
-
-Login to your [Anthropic dashboard](https://console.anthropic.com/dashboard), and choose the option to "Get API Keys"
-
-Click the box to "Create Key"
-
-![Anthropic Create Key](/assets/img/product/create-anthropic-key.webp)
-
-In the next box, give your key an easy to recognize name.
-
-![Anthropic Key Name](/assets/img/product/give-anthropic-key-name.webp)
-
-In your VS Code or JetBrains editor, configure the following environment variables.
-
-```
-ANTHROPIC_API_KEY=sk-ant-...your-anthropic-key...
-APPMAP_NAVIE_MODEL=claude-3-5-sonnet-20240620
-```
-
-When setting the `APPMAP_NAVIE_MODEL` refer to the [Anthropic documentation](https://docs.anthropic.com/en/docs/intro-to-claude#model-options) for the latest available models to chose from.
-
-{% include vimeo.html id='1003330117' %}
-
-### Version B
-
-AppMap supports the Anthropic suite of large language models such as Claude Sonnet or Claude Opus.
-
-To use AppMap Navie with Anthropic LLMs you need to generate an API key for your account.
+To use AppMap Navie with Claude you need to generate an API key for your account.
 
 Login to your [Anthropic dashboard](https://console.anthropic.com/dashboard), and choose the option to "Get API Keys"
 
@@ -157,27 +129,32 @@ In the next box, give your key an easy to recognize name.
 
 In your VS Code or JetBrains editor, configure the following environment variables:
 
-| `ANTHROPIC_API_KEY`| `sk-ant-...your-anthropic-key...` |
-| `APPMAP_NAVIE_MODEL`| `claude-3-5-sonnet-20240620` |
+| `OPENAI_API_KEY` | `sk-ant-...your-anthropic-key...` |
+| `OPENAI_BASE_URL` | `https://api.anthropic.com/v1/` |
+| `APPMAP_NAVIE_MODEL` | `claude-sonnet-5-5` |
 
-When setting the `APPMAP_NAVIE_MODEL` refer to the [Anthropic documentation](https://docs.anthropic.com/en/docs/intro-to-claude#model-options) for the latest available models to chose from.
+When setting the `APPMAP_NAVIE_MODEL` refer to the [Anthropic documentation](https://docs.anthropic.com/en/docs/about-claude/models) for the latest available models to choose from.
 
-#### Video Demo <!-- omit in toc -->
+If you set `ANTHROPIC_API_KEY` following earlier versions of these instructions, remove it: Navie no longer has a separate Anthropic backend, and older versions of the AppMap CLI select it whenever that variable is set.
 
-{% include vimeo.html id='1003330117' %}
+Follow-up questions need version 3.209.2 or later of the AppMap CLI, which the AppMap extensions download and keep up to date automatically. Earlier versions only answer the first question in a conversation with this provider.
 
 ## Google Gemini
 
-After configuring your [Google Cloud authentication keys](https://cloud.google.com/docs/authentication/api-keys) and ensuring you have access to the Google Gemini services on your Google Cloud account, configure the following environment variables in your VS Code editor.
+You can use Google's Gemini models through the Gemini API's
+[OpenAI-compatible endpoint](https://ai.google.dev/gemini-api/docs/openai).
 
-| `GOOGLE_WEB_CREDENTIALS` | `[contents of downloaded JSON]`
-| `APPMAP_NAVIE_MODEL` | `gemini-1.5-pro-002`
-| `APPMAP_NAVIE_COMPLETION_BACKEND` | `vertex-ai`
+Create an API key on the [API keys page of Google AI Studio](https://aistudio.google.com/api-keys), then configure the following environment variables in your VS Code or JetBrains editor:
 
-![Configure navie environment variables](/assets/img/product/navie-gemini-config-1.webp)
+| `OPENAI_API_KEY` | `<your-gemini-api-key>` |
+| `OPENAI_BASE_URL` | `https://generativelanguage.googleapis.com/v1beta/openai/` |
+| `APPMAP_NAVIE_MODEL` | `gemini-3.5-flash` |
 
-You can confirm your model and API endpoint after making this change in the Navie chat window, which will display the currently configured language model backend.
-![confirm LLM backend and api endpoint](/assets/img/product/navie-gemini-config-2.webp)
+Consult the [Gemini API documentation](https://ai.google.dev/gemini-api/docs/models) for the available models.
+
+If you set `GOOGLE_WEB_CREDENTIALS` or `APPMAP_NAVIE_COMPLETION_BACKEND=vertex-ai` following earlier versions of these instructions, remove both: Navie no longer has a Vertex AI backend, and older versions of the AppMap CLI select it whenever either is set.
+
+Follow-up questions need version 3.209.2 or later of the AppMap CLI, which the AppMap extensions download and keep up to date automatically. Earlier versions only answer the first question in a conversation with this provider.
 
 ## Azure OpenAI
 
@@ -246,11 +223,11 @@ You can use [LM Studio](https://lmstudio.ai/) to run Navie with local models.
 
 After downloading a model to run, select the option to run a local server.
 
-<img class="video-screenshot" src="/assets/img/product/lmstudio-run-local-server.webp"/>
+<img alt="LM Studio run local server" class="video-screenshot" src="/assets/img/product/lmstudio-run-local-server.webp"/>
 
 In the next window, select which model you want to load into the local inference server.
 
-<img class="video-screenshot" src="/assets/img/product/lmstudio-load-model.webp"/>
+<img alt="LM Studio load model" class="video-screenshot" src="/assets/img/product/lmstudio-load-model.webp"/>
 
 After loading your model, you can confirm it's successfully running in the logs.
 
@@ -258,13 +235,13 @@ _NOTE_: Save the URL it's running under to use for `OPENAI_BASE_URL` environment
 
 For example: `http://localhost:1234/v1`
 
-<img class="video-screenshot" src="/assets/img/product/lmstudio-confirm-running.webp"/>
+<img alt="LM Studio confirm running" class="video-screenshot" src="/assets/img/product/lmstudio-confirm-running.webp"/>
 
 In the `Model Inspector` copy the name of the model and use this for the `APPMAP_NAVIE_MODEL` environment variable.
 
 For example: `Meta-Llama-3-8B-Instruct-imatrix`
 
-<img class="video-screenshot" src="/assets/img/product/lmstudio-model-inspector.webp"/>
+<img alt="LM Studio model inspector" class="video-screenshot" src="/assets/img/product/lmstudio-model-inspector.webp"/>
 
 Continue to configure your local environment with the following environment variables based on your LM Studio configuration. Refer to the documentation above for steps specific to your code editor.
 

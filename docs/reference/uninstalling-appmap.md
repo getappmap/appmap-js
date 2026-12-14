@@ -26,14 +26,14 @@ AppMap consists of several components, each of which may require a different uni
 
 ### Uninstalling the AppMap VS Code Extension
 To uninstall AppMap from VS Code, first select the Extensions control to view your installed extensions. 
-<img class="video-screenshot" src="/assets/img/docs/extensions-vsc.png"/>
+<img alt="Extensions vsc" class="video-screenshot" src="/assets/img/docs/extensions-vsc.png"/>
 
 Next, find and select `AppMap` in the list of installed extensions. Then click the `Uninstall` button to remove the AppMap extension from your editor.
-<img class="video-screenshot" src="/assets/img/docs/uninstall-vsc.png"/>
+<img alt="Uninstall AppMap in VS Code" class="video-screenshot" src="/assets/img/docs/uninstall-vsc.png"/>
 
 Finally, if your project supports AppMap [Launch Configurations](https://appmap.io/docs/reference/vscode.html#run-with-appmap-for-java), you can now remove the AppMap specific details in the `.vscode/launch.json` and the `.vscode/settings.json` files. 
 
-<img class="video-screenshot" src="/assets/img/docs/launch-configuration-uninstall.webp"/>
+<img alt="Launch configuration uninstall" class="video-screenshot" src="/assets/img/docs/launch-configuration-uninstall.webp"/>
 
 <p class="alert alert-info">
 Please note that even after uninstalling the IDE extension, your project may still be configured to load an AppMap library and continue to record maps when your application is run. You should follow the language-specific uninstall instructions below to remove the AppMap library from your project.
@@ -42,7 +42,7 @@ Please note that even after uninstalling the IDE extension, your project may sti
 ### Uninstalling the AppMap JetBrains Plugin
 To uninstall AppMap from JetBrains editors like IntelliJ and PyCharm, open your editor's `Settings` panel from the main menu. Select `Plugins` on the left panel, then find and select `AppMap` in the list of installed plugins. Then click the `Uninstall` button to remove the AppMap extension from your editor.
 <p>
-<img class="video-screenshot" src="/assets/img/docs/plugins-jetbrains.webp"/>
+<img alt="Plugins JetBrains" class="video-screenshot" src="/assets/img/docs/plugins-jetbrains.webp"/>
 </p>
 
 <p class="alert alert-info">

@@ -78,20 +78,20 @@ AppMap Analysis scans your AppMap Data to find software design flaws that impact
 
 Let's look at a sample Ruby on rails application, where AppMap has already been installed and AppMap Data has been generated. From the test cases, you'll see a new option for findings in the left-hand column or an option here for investigate findings.
 
-<img class="video-screenshot" src="/assets/img/appmap-analysis-1.webp"/>
+<img alt="AppMap analysis" class="video-screenshot" src="/assets/img/appmap-analysis-1.webp"/>
 
 You can see one of the issues we've found is that a log event contained secret data by clicking on the finding will be taken directly to the line of code where this event occurs by hovering over the pin.
-<img class="video-screenshot" src="/assets/img/appmap-analysis-2.webp"/>
+<img alt="AppMap analysis" class="video-screenshot" src="/assets/img/appmap-analysis-2.webp"/>
 
 ## Use labels to visually explore your code
 
 You can open the AppMap and see exactly where the function wrote this secret to a log file. How does AppMap know that this was a secret? Unlike static analyzers and other tools that do pattern matching AppMap knows this function generates secrets because we have built in knowledge of common software libraries with pre-populated labels.
 
 We know exactly where to look to avoid false positives. Developers can extend their labels, whether it's a common library or not with simple code comments on their functions.
-<img class="video-screenshot" src="/assets/img/appmap-analysis-3.webp"/>
+<img alt="AppMap analysis" class="video-screenshot" src="/assets/img/appmap-analysis-3.webp"/>
 
 If you search for the secret label, you'll see the location in the code where this event occurs by clicking on the function, you'll be taken to the exact location of the AppMap, where the secret was generated. Additionally, you can open the code, combining a visual model alongside the code.
-<img class="video-screenshot" src="/assets/img/appmap-analysis-4.webp"/>
+<img alt="AppMap analysis" class="video-screenshot" src="/assets/img/appmap-analysis-4.webp"/>
 
 ## Configuring Analysis Checks
 

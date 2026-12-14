@@ -23,14 +23,14 @@ redirect_from: [/docs/add-appmap-to-a-project/, /docs/install-appmap-agent, /doc
 
 The AppMap extension is listed on the <a href="https://marketplace.visualstudio.com/items?itemName=appland.appmap" target="_blank">Visual Studio Code Marketplace</a>.
 
-<img title="AppMap available in Visual Studio Code" class="inline-partial-screenshot" src="/assets/img/docs/vscode-marketplace-tab-in-IDE.png">
+<img alt="VS Code marketplace tab in IDE" title="AppMap available in Visual Studio Code" class="inline-partial-screenshot" src="/assets/img/docs/vscode-marketplace-tab-in-IDE.png">
 
 1. Open extensions from the sidebar in Visual Studio Code
 2. Type 'AppMap' into the search bar
 3. Click to install
 
 <a class="btn btn-dark btn-with-inline-img" href="https://marketplace.visualstudio.com/items?itemName=appland.appmap">
-    <img class="inline-button-img" src="/assets/img/vscode-icon.svg">
+    <img alt="VS Code" class="inline-button-img" src="/assets/img/vscode-icon.svg">
     Install from the VS Code Marketplace
 </a>
 
@@ -40,20 +40,20 @@ After installing and opening the extension, you will need to first activate AppM
 
 <div class="alert alert-info">If you do not see an option to <b>Activate AppMap</b>, upgrade to the <a href="https://marketplace.visualstudio.com/items?itemName=appland.appmap">latest version </a>of the AppMap extension.</div>
 
-<img title="Activate AppMap in VS Code" class="inline-partial-screenshot" src="/assets/img/docs/activate-vscode.webp">
+<img alt="Activate VS Code" title="Activate AppMap in VS Code" class="inline-partial-screenshot" src="/assets/img/docs/activate-vscode.webp">
 
 ## AppMap for JetBrains IDEs
 
 The AppMap plugin has official support for **IntelliJ**, **PyCharm**, and **RubyMine** listed on the <a href="https://plugins.jetbrains.com/plugin/16701-appmap" target="_blank">JetBrains Marketplace</a>.
 
-<img title="AppMap available in JetBrains IDE" class="inline-partial-screenshot" src="/assets/img/docs/jetbrains-marketplace-tab-in-IDE.webp">
+<img alt="JetBrains marketplace tab in IDE" title="AppMap available in JetBrains IDE" class="inline-partial-screenshot" src="/assets/img/docs/jetbrains-marketplace-tab-in-IDE.webp">
 
 1. Start your JetBrains IDE and open Preferences
 2. Open Plugins, then click on Marketplace
 3. Search for AppMap, select and install AppMap
 
 <a class="btn btn-dark btn-with-inline-img" href="https://plugins.jetbrains.com/plugin/16701-appmap">
-    <img class="inline-button-img" src="/assets/img/jetbrains.svg">
+    <img alt="JetBrains" class="inline-button-img" src="/assets/img/jetbrains.svg">
      Install from the JetBrains Marketplace
 </a>
 
@@ -63,7 +63,7 @@ After installing and opening the extension, you will need to first activate AppM
 
 <div class="alert alert-info">If you do not see an option to <b>Activate AppMap</b>, upgrade to the <a href="https://plugins.jetbrains.com/plugin/16701-appmap">latest version</a> of the AppMap plugin.</div>
 
-<img title="AppMap available in JetBrains IDE" class="inline-partial-screenshot" src="/assets/img/docs/activate-jetbrains.webp">
+<img alt="Activate JetBrains" title="AppMap available in JetBrains IDE" class="inline-partial-screenshot" src="/assets/img/docs/activate-jetbrains.webp">
 
 ## Keep your extension up to date
 

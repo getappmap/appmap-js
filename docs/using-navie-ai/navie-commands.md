@@ -71,7 +71,7 @@ Navie generates the following types of diagrams:
 - **Error Handling in Sequences**: How are errors or exceptions captured and managed within the sequence flow, especially during external API calls?
 - **User Interaction Viewpoint**: From a user's perspective, how does the sequence diagram outline the steps taken and responses received when interacting with a specific feature or service?
 
-<img class="video-screenshot" src="/assets/img/product/sequence-diagram-navie.webp"/>
+<img alt="Sequence diagram Navie" class="video-screenshot" src="/assets/img/product/sequence-diagram-navie.webp"/>
 
 <a href="https://vimeo.com/1029297232" target="_blank"><strong>Sequence Diagram Video Demo</strong></a>
 
@@ -98,7 +98,7 @@ Navie generates the following types of diagrams:
 - **Cardinality and Participation**: How are cardinality (e.g., zero, one, many) and participation (e.g., optional, mandatory) represented in the relationships?
 - **Domain Modeling**: How does the ERD represent domain-specific models by aligning real-world entities with their database counterparts?
 
-<img class="video-screenshot" src="/assets/img/product/entity-relationship-navie.webp"/>
+<img alt="Entity relationship Navie" class="video-screenshot" src="/assets/img/product/entity-relationship-navie.webp"/>
 
 <a href="https://vimeo.com/1029297204" target="_blank"><strong>Entity Relationship Diagram Video Demo</strong></a>
 
@@ -125,7 +125,7 @@ Navie generates the following types of diagrams:
 - **Sequential Operations**: How does the flowchart outline the step-by-step operations necessary to complete a specific business task or feature within the application?
 - **Cross-Departmental Workflows**: How does the flowchart illustrate the interaction between different departments or teams in a multi-step process?
 
-<img class="video-screenshot" src="/assets/img/product/flow-chart-navie.webp"/>
+<img alt="Flow chart Navie" class="video-screenshot" src="/assets/img/product/flow-chart-navie.webp"/>
 
 <a href="https://vimeo.com/1029297226" target="_blank"><strong>Flow Chart Video Demo</strong></a>
 
@@ -153,7 +153,7 @@ Navie generates the following types of diagrams:
 - **Design Pattern Implementation**: What design patterns are applied to the class structures, and how do these patterns enhance or streamline the application's functionality?
 
 These questions will guide the creation of a class diagram that illuminates the organizational structure of the system, helping to understand both the high-level and detailed design choices.
-<img class="video-screenshot" src="/assets/img/product/class-map-navie.webp"/>
+<img alt="Class map Navie" class="video-screenshot" src="/assets/img/product/class-map-navie.webp"/>
 
 <a href="https://vimeo.com/1029297258" target="_blank"><strong>Class Diagram Video Demo</strong></a>
 
@@ -180,7 +180,7 @@ These questions will guide the creation of a class diagram that illuminates the 
 - **State Transitions in Business Logic**: What are the state transitions involved in specific business processes, such as order processing or data validation?
 - **Resource State Transitions**: How do resources change states in response to different events, such as a database update or a successful API call?
 
-<img class="video-screenshot" src="/assets/img/product/navie-state-diagram.webp"/>
+<img alt="Navie state diagram" class="video-screenshot" src="/assets/img/product/navie-state-diagram.webp"/>
 
 <a href="https://vimeo.com/1029332026" target="_blank"><strong>State Diagram Video Demo</strong></a>
 
@@ -303,4 +303,4 @@ Example: <code>@review /base=master</code></div>
   </li>
 </ol>
 
-<img class="video-screenshot" src="/assets/img/product/review-command.webp"/>
+<img alt="Review command" class="video-screenshot" src="/assets/img/product/review-command.webp"/>

@@ -4,7 +4,7 @@ title: Docs - Navie
 name: Review Your Code
 step: 4
 navie: true
-description: Use AppMap Navie to review your code. The Review Your Code command analyzes your code changes and provides a comprehensive report to help you improve code quality, security, and performance.
+description: "Use Navie's Review command to check your code changes and get a report on code quality, security and performance before you merge."
 ---
 
 # Review Your Code
@@ -19,7 +19,7 @@ To start a review, open the Navie sidebar and click the `Review Your Code` butto
 
 Command Palette: `Cmd + Shift + P` (Mac) or `Ctrl + Shift + P` (Windows/Linux), followed by typing `AppMap: Review Your Code`.
 
-<img class="video-screenshot" src="/assets/img/product/navie-sidebar.png"/>
+<img alt="Navie sidebar" class="video-screenshot" src="/assets/img/product/navie-sidebar.png"/>
 
 ### JetBrains
 

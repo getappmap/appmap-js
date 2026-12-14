@@ -1,7 +1,7 @@
 ---
 layout: docs
 title: Docs - Integrations
-description: "Learn how to record AppMap Data inside a Docker container for consistent, reproducible environments across various operating systems, enhancing code quality and collaboration."
+description: "Record AppMap Data inside a Docker container, so recordings are consistent and reproducible on every developer's machine and operating system."
 integrations: true
 name: Docker
 step: 7
@@ -53,7 +53,7 @@ Let's breakdown what that command is doing:
 
 After recording your AppMap Data, you'll now see them in the VS Code or JetBrains extension.  The maps will also be visible in your local directory in the `tmp/appmap` folder.  
 
-<img class="video-screenshot" src="/assets/img/docs/guides/docker-appmaps.webp"/> 
+<img alt="Docker AppMaps" class="video-screenshot" src="/assets/img/docs/guides/docker-appmaps.webp"/> 
 
 ## How to run AppMap inside of Docker Compose
 
@@ -84,7 +84,7 @@ services: Defines the services that make up your application.
 
 You can now run `docker compose up web` to launch this container using Docker Compose.  When interacting with the application your maps will be displayed in the VS Code or JetBrains plugin.  The maps will also be visible in your local directory in the `tmp/appmap` folder.  
 
-<img class="video-screenshot" src="/assets/img/docs/guides/docker-file-share.webp"/> 
+<img alt="Docker file share" class="video-screenshot" src="/assets/img/docs/guides/docker-file-share.webp"/> 
 
 
 ## Troubleshooting AppMap and Docker
@@ -93,15 +93,15 @@ You can now run `docker compose up web` to launch this container using Docker Co
 
 You may experience an issue on Linux where you have correctly bind mounted the `tmp/appmap` directory into your Docker container, but are still unable to see the AppMap Diagrams in your project.  
 
-<img class="video-screenshot" src="/assets/img/docs/guides/docker-no-appmaps.webp"/>
+<img alt="Docker no AppMaps" class="video-screenshot" src="/assets/img/docs/guides/docker-no-appmaps.webp"/>
 
 You can confirm this by looking in the `tmp/appmap` directory in your project file directory listing like in the screenshot below:
 
-<img class="video-screenshot" src="/assets/img/docs/guides/docker-maps-directory.webp"/> 
+<img alt="Docker maps directory" class="video-screenshot" src="/assets/img/docs/guides/docker-maps-directory.webp"/> 
 
 You can see in that screenshot, a list of AppMap files are visible, and if we opened them in the editor, they would be visible as an AppMap.
 
-<img class="video-screenshot" src="/assets/img/docs/guides/docker-open-map.webp"/> 
+<img alt="Docker open map" class="video-screenshot" src="/assets/img/docs/guides/docker-open-map.webp"/> 
 
 When using Docker on Linux, developers might encounter a situation where directories mounted inside a Docker container as bind mounts (using the -v or --volume flag) are owned by the root user. This happens because, by default, Docker runs its containers as the root user, unless specified otherwise. As a result, any files or directories created inside the container on these bind mounts will also be owned by root.  Because the AppMap files in `tmp/appmap` are now owned as the `root` user, the AppMap editor extension is unable to index them, which is necessary for them to be visible in the code editor extension.
 

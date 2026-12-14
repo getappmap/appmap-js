@@ -93,6 +93,8 @@ MCP clients launch the server as a stdio subprocess. Most clients accept a JSON 
 
 By default the server queries the project in the client's working directory. To query a different project, pass `--directory` in `args`. Use the `--appmap-dir` or `--query-db` options if your AppMap Data or query database lives in a non-default location. Make sure the `appmap` binary is on the `PATH` available to the client, or use an absolute path for `command`.
 
+To turn off usage telemetry for the server, add `"env": { "APPMAP_TELEMETRY_DISABLED": "1" }` to its entry. See [Telemetry](/docs/reference/telemetry#ai-coding-agents-and-the-mcp-server).
+
 <div class="alert alert-info">
 The query database must already exist before the client connects. Run <code>appmap index</code> in the project first, and re-run it whenever you record new AppMap Data.
 </div>

@@ -2,7 +2,7 @@
 layout: docs
 guides: true
 title: Docs - Guides
-description: "Learn to reverse engineer efficiently using AppMap. Capture code execution details effortlessly. Visualize data for insights. Automate AppMap creation and storage for collaboration."
+description: "Reverse engineer an application with AppMap: record how its code runs, explore the diagrams, and share what you learn with your team."
 step: 9
 render_with_liquid: false
 name: Reverse Engineering
@@ -41,7 +41,7 @@ redirect_from: [/docs/guides/reverse-engineering]
 - [Step 7: Improve application coverage](#step-7-improve-application-coverage)
 - [Next Steps - AppMap analysis](#next-steps---appmap-analysis)
 
-# Introduction
+## Introduction
 AppMap is a powerful tool for reverse-engineering legacy code. Unlike telemetry-based approaches, no modifications to the source code are needed. Simply run the application with the AppMap recording agent enabled, and all the details of code execution are recorded into plain JSON files. These files contain HTTP server requests, internal function calls, SQL, HTTP client requests, and more. AppMap can render this data in powerful interactive visualizations, including dependency map, sequence diagram, trace view, and flame graph.
 
 The data can be further combined, compared, and analyzed to obtain key insights about how the code works and how it can be improved. The purpose of this guide is to provide a step-by-step procedure for characterizing a large codebase with AppMap and obtaining these insights.
@@ -49,7 +49,7 @@ The data can be further combined, compared, and analyzed to obtain key insights 
 ## Pre-requisites
 You should first review our guide on [how to make AppMap Data](/docs/get-started-with-appmap/making-appmap-data).
 
-# Reverse Engineering an Application - A Step by Step Process
+## Reverse Engineering an Application - A Step by Step Process
 This section provides a procedure for characterizing your code using AppMap. Consider this procedure as a recommendation on how to get started. For your specific needs, you’ll likely find useful ways to extend and customize these recommendations. 
 
 ## Step 1: Install the AppMap extension for your code editor

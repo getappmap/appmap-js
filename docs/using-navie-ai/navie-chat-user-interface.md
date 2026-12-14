@@ -7,6 +7,8 @@ navie: true
 description: "Reference Guide to AppMap Navie Chat UI, describing the user interface."
 ---
 
+# Navie Chat User Interface
+
 ## User Interface
 
 AppMap Navie AI is an AI assistant that enables you to ask architectural level questions about your code base. Navie is also able to help you generate new code that can span across your entire project. The primary user interface for Navie is within your VS Code or JetBrains code editor.

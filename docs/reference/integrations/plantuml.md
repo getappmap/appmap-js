@@ -1,7 +1,7 @@
 ---
 layout: docs
 title: Docs - Integrations
-description: "Generate, modify, and compare PlantUML sequence diagrams with AppMap. Integrate with tools like Atlassian Confluence. Ideal for code changes and GitHub Pull Requests."
+description: "Generate, edit and compare PlantUML sequence diagrams with AppMap, for code changes, pull requests and docs in tools like Confluence."
 integrations: true
 name: PlantUML
 step: 3
@@ -62,6 +62,6 @@ Download the PlantUML JAR file from [https://plantuml.com/download](https://plan
 
 Configure the file location:
 
-<img class="video-screenshot" src="/assets/img/sequence-diagrams/plant-uml-location.png"/> 
+<img alt="Plant UML location" class="video-screenshot" src="/assets/img/sequence-diagrams/plant-uml-location.png"/> 
 
-<img class="video-screenshot" src="/assets/img/sequence-diagrams/compare.png"/> 
+<img alt="Compare" class="video-screenshot" src="/assets/img/sequence-diagrams/compare.png"/> 

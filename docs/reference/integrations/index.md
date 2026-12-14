@@ -1,7 +1,7 @@
 ---
 layout: docs
 title: Docs - Integrations
-description: "Explore how to integrate AppMap with popular services like Atlassian Compass, Confluence, GitHub Actions, CircleCI, PlantUML, Postman, SwaggerHub, Readme.com, and Docker"
+description: "Integrate AppMap with Atlassian Compass and Confluence, GitHub Actions, CircleCI, PlantUML, Postman, SwaggerHub, ReadMe and Docker."
 toc: false
 redirect_from: [/docs/integrations]
 ---

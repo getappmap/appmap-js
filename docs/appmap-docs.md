@@ -2,7 +2,7 @@
 layout: docs
 toc: true
 title: Docs - AppMap Docs
-description: "Explore AppMap, and AppMap Navie AI, an open-source code analysis and AI assistant that capturing code execution traces as interactive diagrams and powers runtime context for AI code generation."
+description: "AppMap docs: record how your code runs as interactive diagrams, and give AI coding assistants like Navie the runtime context they need."
 redirect_from: [/docs, /docs/faq, /docs/appmap-overview]
 
 ---

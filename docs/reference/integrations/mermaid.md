@@ -18,25 +18,25 @@ Within AppMap Navie the `@diagram` command prefix focuses the AI response to gen
 @diagram the functional steps involved when a new user registers for the service.
 ```
   
-<img class="video-screenshot" src="/assets/img/product/sequence-diagram-navie.webp"/> 
+<img alt="Sequence diagram Navie" class="video-screenshot" src="/assets/img/product/sequence-diagram-navie.webp"/> 
  
 ```
 @diagram the entity relationships between products and other important data objects.
 ```
 
-<img class="video-screenshot" src="/assets/img/product/entity-relationship-navie.webp"/> 
+<img alt="Entity relationship Navie" class="video-screenshot" src="/assets/img/product/entity-relationship-navie.webp"/> 
 
 ```
 @diagram using a flow chart how product sales tax is calculated.
 ```
 
-<img class="video-screenshot" src="/assets/img/product/flow-chart-navie.webp"/> 
+<img alt="Flow chart Navie" class="video-screenshot" src="/assets/img/product/flow-chart-navie.webp"/> 
 
 ```
 @diagram create a detailed class map of the users, stores, products and other associated classes used
 ```
 
-<img class="video-screenshot" src="/assets/img/product/class-map-navie.webp"/> 
+<img alt="Class map Navie" class="video-screenshot" src="/assets/img/product/class-map-navie.webp"/> 
 
 ## Example Diagram Projects
 
