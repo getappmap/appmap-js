@@ -133,7 +133,7 @@ export function resolveAppmap(db: sqlite3.Database, ref: string): AppmapInfo {
 export interface TreeOptions {
   // Focus criteria — multiple may be supplied; results are the union of
   // matches' neighborhoods. Without any focus, the full tree is returned.
-  focusFn?: string;       // exact code_object fqid
+  focusFn?: string;       // code_object fqid; "." may stand for "/"
   focusSql?: string;      // case-insensitive substring of sql_text
   focusRoute?: string;    // normalized_path (or raw path) of a server request
   focusUrl?: string;      // case-insensitive substring of an outbound URL
@@ -446,9 +446,17 @@ function hasFocus(options: TreeOptions): boolean {
   return !!(options.focusFn || options.focusSql || options.focusRoute || options.focusUrl);
 }
 
+// Java and Python functions are commonly written with dots
+// ("org.example.Repo#find"), while fqids spell packages with slashes
+// ("org/example/Repo#find"). Accept either.
+function isSameFunction(fqid: string | null, input: string): boolean {
+  if (fqid === null) return false;
+  return fqid === input || fqid.replace(/\./g, '/') === input.replace(/\./g, '/');
+}
+
 function matchesFocus(node: TreeNode, options: TreeOptions): boolean {
   if (options.focusFn && node.kind === 'function') {
-    return node.fqid === options.focusFn;
+    return isSameFunction(node.fqid, options.focusFn);
   }
   if (options.focusSql && node.kind === 'sql') {
     return node.sql_text.toLowerCase().includes(options.focusSql.toLowerCase());
@@ -623,16 +631,24 @@ export function treeSummary(db: sqlite3.Database, appmapRef: string): TreeSummar
   const httpClients = nodes.filter((n): n is HttpClientNode => n.kind === 'http_client');
   const excs = nodes.filter((n): n is ExceptionNode => n.kind === 'exception');
 
+  // Calls per label, counting both a call's function's labels and its own,
+  // each call once per label.
   const labelRows = db
     .prepare(
-      `SELECT l.label, COUNT(*) AS n
-       FROM function_calls fc
-       JOIN labels l ON l.code_object_id = fc.code_object_id
-       WHERE fc.appmap_id = ?
-       GROUP BY l.label
-       ORDER BY n DESC, l.label`
+      `SELECT label, COUNT(*) AS n
+       FROM (SELECT fc.id, l.label
+             FROM function_calls fc
+             JOIN labels l ON l.code_object_id = fc.code_object_id
+             WHERE fc.appmap_id = ?
+             UNION
+             SELECT fc.id, cl.label
+             FROM function_calls fc
+             JOIN call_labels cl ON cl.function_call_id = fc.id
+             WHERE fc.appmap_id = ?)
+       GROUP BY label
+       ORDER BY n DESC, label`
     )
-    .all(am.id) as { label: string; n: number }[];
+    .all(am.id, am.id) as { label: string; n: number }[];
 
   return {
     appmap_name: am.name,

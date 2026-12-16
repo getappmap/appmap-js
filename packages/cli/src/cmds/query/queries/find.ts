@@ -295,10 +295,12 @@ export function findCalls(db: sqlite3.Database, filter: FindFilter): Page<FindCa
     params.push(...m.params);
   }
   if (filter.label) {
+    // A call has its function's labels and its own.
     where.push(
-      `fc.code_object_id IN (SELECT l.code_object_id FROM labels l WHERE l.label LIKE ?)`
+      `(fc.code_object_id IN (SELECT l.code_object_id FROM labels l WHERE l.label LIKE ?)
+        OR fc.id IN (SELECT cl.function_call_id FROM call_labels cl WHERE cl.label LIKE ?))`
     );
-    params.push(`%${filter.label}%`);
+    params.push(`%${filter.label}%`, `%${filter.label}%`);
   }
   // Exact event_id drill: fetch specific calls (e.g. ids read off a
   // get_call_tree) so their full, untruncated parameters_json /

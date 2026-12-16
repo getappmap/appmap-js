@@ -2,10 +2,13 @@ import { mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 
+import { buildAppMap } from '@appland/models';
+
 import {
   deleteAppmap,
   importAppmap,
 } from '../../../../../../src/cmds/query/db/import/importAppmap';
+import { findCalls } from '../../../../../../src/cmds/query/queries/find';
 import { freshDb } from './helpers';
 
 function writeAppmap(dir: string, name: string, body: object): string {
@@ -152,6 +155,156 @@ describe('importAppmap', () => {
       expect(req.elapsed_ms).toBeCloseTo(4200);
       const exc = db.prepare('SELECT * FROM exceptions').get() as any;
       expect(exc).toMatchObject({ event_id: 1, exception_class: 'Error', message: 'boom' });
+    } finally {
+      db.close();
+    }
+  });
+
+  it('links calls to code objects with the fqids @appland/models gives them', () => {
+    // Guards against the importer's fqid convention drifting from the one
+    // models uses, both for classMap functions and for functions missing
+    // from the classMap (for which both make up a code object).
+    const db = freshDb();
+    try {
+      const body = {
+        metadata: {},
+        classMap: [
+          {
+            type: 'package',
+            name: 'app/models',
+            children: [
+              {
+                type: 'class',
+                name: 'User',
+                children: [
+                  { type: 'function', name: 'save', location: 'app/models/user.rb:10' },
+                  {
+                    type: 'class',
+                    name: 'Finder',
+                    children: [
+                      {
+                        type: 'function',
+                        name: 'find',
+                        static: true,
+                        location: 'app/models/user.rb:20',
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'package',
+            name: 'openssl',
+            children: [
+              {
+                type: 'class',
+                name: 'OpenSSL',
+                children: [
+                  {
+                    type: 'class',
+                    name: 'PKey',
+                    children: [
+                      {
+                        type: 'class',
+                        name: 'PKey',
+                        children: [
+                          { type: 'function', name: 'sign', location: 'OpenSSL::PKey::PKey#sign' },
+                        ],
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        events: [
+          ['User', 'save', 'app/models/user.rb', 10, false],
+          ['User::Finder', 'find', 'app/models/user.rb', 20, true],
+          ['OpenSSL::PKey::PKey', 'sign', 'OpenSSL::PKey::PKey#sign', undefined, false],
+          ['Foo::Baz', 'create', 'lib/foo/baz.rb', 3, true],
+          ['Foo', 'bar', undefined, undefined, false],
+          ['org.example.Repo', 'find', undefined, undefined, false],
+          ['org.example.Outer$Inner', 'go', 'src/Outer.java', 3, false],
+        ].flatMap(([definedClass, methodId, path, lineno, isStatic], i) => [
+          {
+            id: i * 2 + 1,
+            event: 'call',
+            thread_id: 1,
+            defined_class: definedClass,
+            method_id: methodId,
+            path,
+            lineno,
+            static: isStatic,
+          },
+          { id: i * 2 + 2, event: 'return', thread_id: 1, parent_id: i * 2 + 1 },
+        ]),
+      };
+      importAppmap(db, writeAppmap(tmp, 'rec.appmap.json', body));
+
+      const imported = db
+        .prepare(
+          `SELECT co.fqid FROM function_calls fc
+           JOIN code_objects co ON co.id = fc.code_object_id
+           ORDER BY fc.event_id`
+        )
+        .all()
+        .map((row) => (row as { fqid: string }).fqid);
+      const fromModels = buildAppMap(body)
+        .build()
+        .events.filter((e) => e.isCall())
+        .map((e) => e.codeObject.fqid.replace(/^function:/, ''));
+
+      expect(imported).toEqual(fromModels);
+      expect(imported).toEqual([
+        'app/models/User#save',
+        'app/models/User::Finder.find',
+        'openssl/OpenSSL::PKey::PKey#sign',
+        'Foo::Baz.create',
+        'Foo#bar',
+        'org/example/Repo#find',
+        'org/example/Outer$Inner#go',
+      ]);
+    } finally {
+      db.close();
+    }
+  });
+
+  it('finds calls missing from the classMap by --class', () => {
+    // Includes the dot-form name of a Java class, which also finds calls
+    // to functions in the classMap (see scope.spec).
+    const db = freshDb();
+    try {
+      const body = {
+        metadata: {},
+        events: [
+          ['Foo::Baz', 'create', true],
+          ['org.example.Repo', 'find', false],
+        ].flatMap(([definedClass, methodId, isStatic], i) => [
+          {
+            id: i * 2 + 1,
+            event: 'call',
+            thread_id: 1,
+            defined_class: definedClass,
+            method_id: methodId,
+            static: isStatic,
+          },
+          { id: i * 2 + 2, event: 'return', thread_id: 1, parent_id: i * 2 + 1 },
+        ]),
+      };
+      importAppmap(db, writeAppmap(tmp, 'rec.appmap.json', body));
+
+      const found = (className: string) => findCalls(db, { className }).rows.map((row) => row.fqid);
+      expect(found('Foo::Baz')).toEqual(['Foo::Baz.create']);
+      expect(found('Foo::Baz#create')).toEqual(['Foo::Baz.create']);
+      expect(found('Baz')).toEqual(['Foo::Baz.create']);
+      expect(found('Repo')).toEqual(['org/example/Repo#find']);
+      expect(found('org.example.Repo')).toEqual(['org/example/Repo#find']);
+      expect(found('org.example.Repo#find')).toEqual(['org/example/Repo#find']);
+      expect(found('org/example/Repo#find')).toEqual(['org/example/Repo#find']);
+      expect(found('org.other.Repo')).toEqual([]);
     } finally {
       db.close();
     }

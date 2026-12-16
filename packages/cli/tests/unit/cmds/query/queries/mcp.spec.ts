@@ -284,6 +284,33 @@ describe('MCP handler', () => {
     }
   });
 
+  it("list_labels includes calls' own labels", () => {
+    const db = freshDb();
+    try {
+      seedMinimal(db);
+      const logCall = db
+        .prepare(`SELECT id FROM function_calls WHERE method_id = 'error'`)
+        .get() as { id: number };
+      db.prepare(`INSERT INTO call_labels (function_call_id, label) VALUES (?, ?)`).run(
+        logCall.id,
+        'crypto.algorithm.SHA1'
+      );
+      const r = call(buildMcpHandler(db), {
+        jsonrpc: '2.0',
+        id: 91,
+        method: 'tools/call',
+        params: { name: 'list_labels', arguments: {} },
+      });
+      const rows = JSON.parse((r!.result as any).content[0].text);
+      expect(rows).toEqual([
+        { label: 'crypto.algorithm.SHA1', count: 1, sample_fqid: 'app/Logger#error' },
+        { label: 'log', count: 1, sample_fqid: 'app/Logger#error' },
+      ]);
+    } finally {
+      db.close();
+    }
+  });
+
   it('find_logs returns label=log calls and filters by --message', () => {
     const db = freshDb();
     try {

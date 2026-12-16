@@ -118,8 +118,8 @@ describe('parseClassRef', () => {
 
   it('Java/Python dot-form in short form is kept whole (no method split)', () => {
     // We can't unambiguously split "org.example.Foo" without context; treat
-    // the whole input as the class name and let the fallback match it via
-    // defined_class.
+    // the whole input as the class name. classFilterClauses then reads the
+    // prefix as the package.
     expect(parseClassRef('org.example.Foo')).toEqual({ class: 'org.example.Foo' });
   });
 
@@ -262,6 +262,31 @@ describe('classFilterClauses', () => {
       const sql = `SELECT fc.event_id FROM function_calls fc WHERE ${c.where.join(' AND ')}`;
       const eids = (db.prepare(sql).all(...c.params) as { event_id: number }[]).map((r) => r.event_id);
       expect(eids).toEqual([1]);
+    } finally {
+      db.close();
+    }
+  });
+
+  it('Java dot-form input matches the package and class of a code_object', () => {
+    const db = freshDb();
+    try {
+      const aid = seedAppmap(db);
+      const co1 = seedCodeObject(db, 'org/example/Foo#m', 'org/example', ['Foo'], 'm');
+      const co2 = seedCodeObject(db, 'org/other/Foo#m', 'org/other', ['Foo'], 'm');
+      const co3 = seedCodeObject(db, 'org/example/Foo#n', 'org/example', ['Foo'], 'n');
+      seedCall(db, aid, 1, 'org.example.Foo', 'm', co1);
+      seedCall(db, aid, 2, 'org.other.Foo', 'm', co2);
+      seedCall(db, aid, 3, 'org.example.Foo', 'n', co3);
+
+      const eventIds = (input: string) => {
+        const c = classFilterClauses(input, 'fc');
+        const where = c.where.join(' AND ');
+        const sql = `SELECT fc.event_id FROM function_calls fc WHERE ${where} ORDER BY fc.event_id`;
+        const rows = db.prepare(sql).all(...c.params) as { event_id: number }[];
+        return rows.map((r) => r.event_id);
+      };
+      expect(eventIds('org.example.Foo')).toEqual([1, 3]);
+      expect(eventIds('org.example.Foo#m')).toEqual([1]);
     } finally {
       db.close();
     }

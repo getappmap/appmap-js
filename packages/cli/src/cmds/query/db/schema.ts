@@ -4,7 +4,7 @@
 // queries an APM dashboard or LLM agent needs. Ported from appmap-apm
 // (server/db/schema.py); shape preserved unchanged.
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export const SCHEMA = `
 CREATE TABLE IF NOT EXISTS appmaps (
@@ -139,6 +139,15 @@ CREATE TABLE IF NOT EXISTS labels (
     UNIQUE(code_object_id, label)
 );
 
+-- Labels of individual calls (AppMap 1.15.0 call event labels), e.g. the
+-- algorithm a signing call used. A call has these and its function's labels.
+CREATE TABLE IF NOT EXISTS call_labels (
+    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+    function_call_id INTEGER NOT NULL REFERENCES function_calls(id) ON DELETE CASCADE,
+    label            TEXT NOT NULL,
+    UNIQUE(function_call_id, label)
+);
+
 -- Indexes for common APM queries
 CREATE INDEX IF NOT EXISTS idx_http_requests_appmap ON http_requests(appmap_id);
 CREATE INDEX IF NOT EXISTS idx_http_requests_path ON http_requests(normalized_path, method);
@@ -159,6 +168,8 @@ CREATE INDEX IF NOT EXISTS idx_code_objects_method ON code_objects(method);
 CREATE INDEX IF NOT EXISTS idx_code_objects_leaf_method ON code_objects(leaf_class, method);
 CREATE INDEX IF NOT EXISTS idx_labels_label ON labels(label);
 CREATE INDEX IF NOT EXISTS idx_labels_code_object ON labels(code_object_id);
+CREATE INDEX IF NOT EXISTS idx_call_labels_label ON call_labels(label);
+CREATE INDEX IF NOT EXISTS idx_call_labels_function_call ON call_labels(function_call_id);
 CREATE INDEX IF NOT EXISTS idx_appmaps_timestamp ON appmaps(timestamp);
 CREATE INDEX IF NOT EXISTS idx_appmaps_branch ON appmaps(git_branch);
 `;
@@ -173,4 +184,5 @@ export const SCHEMA_TABLES = [
   'function_calls',
   'exceptions',
   'labels',
+  'call_labels',
 ];

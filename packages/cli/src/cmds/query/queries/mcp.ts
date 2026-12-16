@@ -26,6 +26,7 @@ import {
   find,
 } from './find';
 import { hotspots } from './hotspots';
+import { listLabels } from './labels';
 import { related, RelatedFilter } from './related';
 import { FunctionNode, TreeNode, treeWithMeta, TreeOptions } from './tree';
 import { Page } from '../lib/page';
@@ -496,21 +497,10 @@ const TOOLS: ToolImpl[] = [
     spec: {
       name: 'list_labels',
       description:
-        'AppMap labels in the database, ranked by usage. Discovers what semantic anchors exist (canonical examples: "log", "security.authentication", "security.authorization", "deserialize", "system.exec") and project-specific labels (e.g. "bug.<id>"). Pass a returned label to `find_calls --label` to retrieve its calls.',
+        'AppMap labels in the database, ranked by usage. Discovers what semantic anchors exist (canonical examples: "log", "security.authentication", "security.authorization", "deserialize", "system.exec"), project-specific labels (e.g. "bug.<id>"), and labels of individual calls (e.g. "crypto.algorithm.SHA1" for the digest a signing call used). Pass a returned label to `find_calls --label` to retrieve its calls.',
       inputSchema: { type: 'object', properties: {} },
     },
-    handler: (_args, { db }) =>
-      db
-        .prepare(
-          `SELECT l.label                  AS label,
-                  COUNT(DISTINCT co.id)    AS count,
-                  MIN(co.fqid)             AS sample_fqid
-           FROM labels l
-           JOIN code_objects co ON co.id = l.code_object_id
-           GROUP BY l.label
-           ORDER BY count DESC, l.label`
-        )
-        .all(),
+    handler: (_args, { db }) => listLabels(db),
   },
 
   // ----- row-level finders ----------------------------------------------

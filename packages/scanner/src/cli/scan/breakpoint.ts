@@ -54,7 +54,7 @@ export class BreakOnLabel implements Breakpoint {
   condition(context: ExecutionContext): boolean {
     if (!context.event) return false;
 
-    return !![...context.event.codeObject.labels].find((label) => this.label.test(label));
+    return !![...context.event.labels].find((label) => this.label.test(label));
   }
 
   toString(): string {

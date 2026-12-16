@@ -140,8 +140,8 @@ export function httpScopeClauses(filter: RecordingScope, alias = 'h'): Clauses {
 // C++ idiomatic); we treat that as part of the class name, not a split
 // point. The method separator (`#` or `.`) only applies when the input is
 // in canonical form (contains `/`) or uses `#` explicitly. A short-form
-// dot like "org.example.Foo" is kept whole — Java/Python dot-form class
-// names match the defined_class fallback, not the normalized columns.
+// dot like "org.example.Foo" is kept whole; classFilterClauses reads it
+// as package "org/example" and class "Foo".
 export interface ClassMethodParts {
   package?: string;
   class?: string;
@@ -202,6 +202,8 @@ export function parseClassRef(input: string): ClassMethodParts {
 //   - A single-segment short form ("Cipher")  → match `leaf_class`
 //     exactly (hits any chain ending in that class — top-level Cipher
 //     and OpenSSL::Cipher both qualify).
+//   - A Java/Python dot-form name ("org.example.Foo") → match package
+//     "org/example" and `leaf_class` "Foo".
 // Adding a package narrows further: `... AND package = ?`.
 //
 // Falls back to function_calls.defined_class for rows that aren't linked
@@ -220,6 +222,12 @@ export function classFilterClauses(input: string, fcAlias: string): Clauses {
     // Full chain — match classes JSON exactly.
     coWhere.push('classes = ?');
     coParams.push(JSON.stringify(parts.class.split('::')));
+  } else if (!parts.package && parts.class.lastIndexOf('.') > 0) {
+    // Java/Python dot-form ("org.example.Foo") — the prefix is the package,
+    // as in the classMap: match package "org/example" and leaf "Foo".
+    const dotIdx = parts.class.lastIndexOf('.');
+    coWhere.push('package = ?', 'leaf_class = ?');
+    coParams.push(parts.class.slice(0, dotIdx).split('.').join('/'), parts.class.slice(dotIdx + 1));
   } else {
     // Single segment — match the leaf.
     coWhere.push('leaf_class = ?');

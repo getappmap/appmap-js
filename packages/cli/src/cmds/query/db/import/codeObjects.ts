@@ -14,6 +14,39 @@ export interface ClassMapNode {
   children?: ClassMapNode[];
 }
 
+export function buildFqid(
+  packageTokens: readonly string[],
+  classTokens: readonly string[],
+  method: string,
+  isStatic: boolean
+): string {
+  const pkg = packageTokens.join('/');
+  const cls = classTokens.join('::');
+  const methodSep = isStatic ? '.' : '#';
+  if (pkg && cls) return `${pkg}/${cls}${methodSep}${method}`;
+  if (pkg) return `${pkg}${methodSep}${method}`;
+  if (cls) return `${cls}${methodSep}${method}`;
+  return `${methodSep}${method}`;
+}
+
+// The package and class chain of an event's defined_class, shaped the way
+// the classMap would have them: a Ruby/C++ chain splits into classes
+// ("Foo::Bar" → "", ["Foo","Bar"]); a Java/Python dot-form name splits into
+// package and class ("org.example.Foo" → "org/example", ["Foo"]).
+export function splitDefinedClass(definedClass: string): {
+  package: string;
+  classes: string[];
+} {
+  if (definedClass.includes('::')) return { package: '', classes: definedClass.split('::') };
+  const dotIdx = definedClass.lastIndexOf('.');
+  if (dotIdx > 0)
+    return {
+      package: definedClass.slice(0, dotIdx).split('.').join('/'),
+      classes: [definedClass.slice(dotIdx + 1)],
+    };
+  return { package: '', classes: [definedClass] };
+}
+
 // Walk the classMap tree, insert one code_objects row per function node,
 // insert its labels, and return a map of "{location}|{method}" →
 // code_object_id. The method component disambiguates classMap entries
@@ -50,21 +83,6 @@ export function importCodeObjects(
   const insertLabel = db.prepare(
     `INSERT OR IGNORE INTO labels (code_object_id, label) VALUES (?, ?)`
   );
-
-  function buildFqid(
-    packageTokens: readonly string[],
-    classTokens: readonly string[],
-    method: string,
-    isStatic: boolean
-  ): string {
-    const pkg = packageTokens.join('/');
-    const cls = classTokens.join('::');
-    const methodSep = isStatic ? '.' : '#';
-    if (pkg && cls) return `${pkg}/${cls}${methodSep}${method}`;
-    if (pkg) return `${pkg}${methodSep}${method}`;
-    if (cls) return `${cls}${methodSep}${method}`;
-    return `${methodSep}${method}`;
-  }
 
   function walk(
     node: ClassMapNode,

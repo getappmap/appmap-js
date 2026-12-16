@@ -106,7 +106,7 @@ describe('EventNavigator', () => {
     const self = new EventNavigator(event).self();
 
     const evt = self.next().value;
-    expect(evt.hasLabels('provider.authenticate')).toEqual(true);
+    expect(evt.event.labels.has('provider.authenticate')).toEqual(true);
     expect(self.next().done).toEqual(true);
   });
 

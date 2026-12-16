@@ -19,6 +19,7 @@ import { compare } from '../queries/compare';
 import { dashboardTotals } from '../queries/dashboard';
 import { endpoints, EndpointSort, EndpointsFilter } from '../queries/endpoints';
 import { find, FindAppmapRow, FindFilter } from '../queries/find';
+import { listLabels } from '../queries/labels';
 import { hotspots, HotspotsFilter } from '../queries/hotspots';
 import { related, RelatedFilter } from '../queries/related';
 import { treeWithMeta, TreeOptions } from '../queries/tree';
@@ -159,18 +160,7 @@ export function buildUIApp(opts: UIServerOptions): express.Express {
   app.get(
     '/api/labels',
     wrap((_req, res) => {
-      const rows = db
-        .prepare(
-          `SELECT l.label                  AS label,
-                  COUNT(DISTINCT co.id)    AS count,
-                  MIN(co.fqid)             AS sample_fqid
-           FROM labels l
-           JOIN code_objects co ON co.id = l.code_object_id
-           GROUP BY l.label
-           ORDER BY count DESC, l.label`
-        )
-        .all();
-      res.json(rows);
+      res.json(listLabels(db));
     })
   );
 

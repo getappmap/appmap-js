@@ -43,6 +43,7 @@ interface Recording {
     elapsed_ms?: number;
     fqid?: string;
     labels?: string[];
+    call_labels?: string[];
     parameters?: { name: string; class?: string; value: unknown }[];
     return_value?: unknown;
   }[];
@@ -138,7 +139,7 @@ function seed(db: sqlite3.Database, recs: Recording[]): void {
           : typeof c.return_value === 'string'
             ? c.return_value
             : JSON.stringify(c.return_value);
-      insCall.run(
+      const callInfo = insCall.run(
         aid,
         c.event_id,
         c.parent_event_id ?? null,
@@ -149,6 +150,12 @@ function seed(db: sqlite3.Database, recs: Recording[]): void {
         paramsJson,
         returnVal
       );
+      for (const label of c.call_labels ?? []) {
+        db.prepare(`INSERT INTO call_labels (function_call_id, label) VALUES (?, ?)`).run(
+          callInfo.lastInsertRowid,
+          label
+        );
+      }
     }
     for (const e of r.exceptions ?? []) {
       insExc.run(aid, e.event_id, e.exception_class, e.message ?? null);
@@ -606,6 +613,38 @@ describe('findCalls', () => {
       const rows = findCalls(db, { label: 'log' }).rows;
       expect(rows).toHaveLength(1);
       expect(rows[0].defined_class).toBe('Logger');
+    } finally {
+      db.close();
+    }
+  });
+
+  it("--label also matches a call's own labels", () => {
+    const db = freshDb();
+    try {
+      seed(db, [
+        {
+          name: 'a',
+          calls: [
+            {
+              event_id: 1,
+              defined_class: 'OpenSSL::PKey::PKey',
+              method_id: 'sign',
+              labels: ['crypto.pkey'],
+              call_labels: ['crypto.algorithm.RSA', 'crypto.algorithm.SHA1'],
+            },
+            {
+              event_id: 2,
+              defined_class: 'OpenSSL::PKey::PKey',
+              method_id: 'sign',
+              labels: ['crypto.pkey'],
+              call_labels: ['crypto.algorithm.EC', 'crypto.algorithm.SHA256'],
+            },
+          ],
+        },
+      ]);
+      const sha1 = findCalls(db, { label: 'crypto.algorithm.SHA1' }).rows;
+      expect(sha1.map((r) => r.event_id)).toEqual([1]);
+      expect(findCalls(db, { label: 'crypto.pkey' }).rows).toHaveLength(2);
     } finally {
       db.close();
     }
