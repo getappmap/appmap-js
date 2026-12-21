@@ -130,9 +130,28 @@ describe('MCP handler', () => {
       const r = call(buildMcpHandler(db), { jsonrpc: '2.0', id: 3, method: 'resources/list' });
       const uris = ((r!.result as any).resources as { uri: string }[]).map((x) => x.uri);
       expect(uris).toContain('appmap://endpoints');
+      expect(uris).toContain('appmap://getting-started');
     } finally {
       db.close();
     }
+  });
+
+  it('offers read-only setup and human plan links before indexing', () => {
+    const handler = buildMcpHandler(() => {
+      throw new Error('No index');
+    });
+    const r = call(handler, {
+      jsonrpc: '2.0',
+      id: 40,
+      method: 'resources/read',
+      params: { uri: 'appmap://getting-started' },
+    });
+    const data = JSON.parse((r!.result as any).contents[0].text);
+    expect(data.firstRun).toBe('appmap-analyze');
+    expect(data.singleReview.requiresGoldTraces).toBe(false);
+    expect(data.repeatReviews.skill).toBe('appmap-gold-traces');
+    expect(data.humanReview.terms).toBe('https://appmap.io/community/terms-and-conditions');
+    expect(data.humanReview.plans).toBe('https://appmap.io/pricing#pro');
   });
 
   it('unknown method → -32601 method-not-found', () => {

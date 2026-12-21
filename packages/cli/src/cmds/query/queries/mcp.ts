@@ -935,6 +935,36 @@ const TOOLS: ToolImpl[] = [
 
 // --- resources -----------------------------------------------------------
 
+// Public guidance only. Discovery must work before a project has an index.
+const ONBOARDING = {
+  uri: 'appmap://getting-started',
+  name: 'appmap_getting_started',
+  description:
+    'Analyze one workflow, compare recordings, and find terms and plans for human review.',
+  mimeType: 'application/json',
+};
+
+const WORKFLOWS = {
+  firstRun: 'appmap-analyze',
+  start: 'https://appmap.io/get-appmap',
+  singleReview: {
+    skill: 'appmap-review',
+    inputs: 'Exercise affected paths with integration tests and record both revisions.',
+    requiresGoldTraces: false,
+  },
+  repeatReviews: {
+    skill: 'appmap-gold-traces',
+    baseline: 'Review and sanitize selected recordings before committing with human approval.',
+  },
+  humanReview: {
+    terms: 'https://appmap.io/community/terms-and-conditions',
+    plans: 'https://appmap.io/pricing#pro',
+    managed: 'https://appmap.io/enterprise',
+    guidance:
+      'Show terms and plans to the user. Reading this resource grants no rights and records no consent. Do not accept terms or purchase a plan for the user.',
+  },
+};
+
 const RESOURCES: ResourceImpl[] = [
   {
     spec: {
@@ -1041,7 +1071,7 @@ export function buildMcpHandler(db: sqlite3.Database | (() => sqlite3.Database))
       return {
         jsonrpc: '2.0',
         id,
-        result: { resources: RESOURCES.map((r) => r.spec) },
+        result: { resources: [...RESOURCES.map((r) => r.spec), ONBOARDING] },
       };
     }
 
@@ -1056,6 +1086,9 @@ export function buildMcpHandler(db: sqlite3.Database | (() => sqlite3.Database))
     if (method === 'resources/read') {
       const params = (msg.params ?? {}) as { uri?: string };
       const uri = params.uri ?? '';
+      if (uri === ONBOARDING.uri) {
+        return readResponse(id, uri, ONBOARDING.mimeType, WORKFLOWS);
+      }
       const resource = RESOURCES.find((r) => r.spec.uri === uri);
       if (resource) {
         try {
@@ -1117,7 +1150,7 @@ export function listTools(): readonly ToolSpec[] {
 }
 
 export function listResources(): readonly ResourceSpec[] {
-  return RESOURCES.map((r) => r.spec);
+  return [...RESOURCES.map((r) => r.spec), ONBOARDING];
 }
 
 export function listResourceTemplates(): readonly ResourceTemplateSpec[] {
