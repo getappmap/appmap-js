@@ -190,6 +190,6 @@
   },
   "optionalDependencies": {
     "fsevents": "~2.3.2",
-    "puppeteer": "^19.7.5"
+    "puppeteer": "^26.2.0"
   }
 }
