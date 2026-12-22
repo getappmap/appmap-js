@@ -86,7 +86,7 @@
     "js-yaml": "^4.3.2",
     "lru-cache": "^10",
     "minimatch": "^5.1.9",
-    "openapi-diff": "^0.23.6",
+    "openapi-diff": "^0.24.1",
     "ora": "~5",
     "pretty-format": "^27.4.6",
     "read-pkg-up": "^7.0.1",

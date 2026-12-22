@@ -146,7 +146,7 @@
     "minimatch": "^5.1.9",
     "moo": "^0.5.1",
     "open": "^8.2.1",
-    "openapi-diff": "^0.23.6",
+    "openapi-diff": "^0.24.1",
     "openapi-types": "^12.1.3",
     "ora": "^5.4.1",
     "parse-diff": "^0.11.1",
